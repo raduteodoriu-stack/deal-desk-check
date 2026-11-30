@@ -214,7 +214,7 @@ def recommend(totals: dict[str, dict[str, Any]]) -> str:
 def main(argv: list[str] | None = None) -> int:
     text = build_report()
     REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text(text, encoding="utf-8", newline="\n")
+    REPORT.write_text(text, encoding="utf-8")
     print(text)
     return 0
 

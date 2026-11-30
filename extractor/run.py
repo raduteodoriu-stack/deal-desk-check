@@ -249,7 +249,7 @@ def main(argv: list[str] | None = None) -> int:
         print("Nothing written: every queued clause needs a recorded fixture first.", file=sys.stderr)
     elif pending:
         for f, fresh in pending:
-            f.write_text(fresh, encoding="utf-8", newline="\n")
+            f.write_text(fresh, encoding="utf-8")
     if args.live:
         print(f"Project LLM spend so far: {ledger.total:.4f} EUR (limit {ledger.budget} EUR, cap 5 EUR).")
     if stale:

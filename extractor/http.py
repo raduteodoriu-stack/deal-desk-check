@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import socket
+import ssl
 import time
 import urllib.error
 import urllib.request
@@ -33,5 +34,9 @@ def post_json(url: str, body: dict[str, Any], headers: dict[str, str], timeout: 
     except urllib.error.URLError as exc:
         if isinstance(exc.reason, (socket.timeout, TimeoutError)):
             raise ProviderError(f"timeout after {timeout:.0f}s calling {url}", retryable=True) from None
+        if isinstance(exc.reason, ssl.SSLCertVerificationError):
+            raise ProviderError(f"TLS certificate check failed for {url}: this Python can't find root certificates. "
+                                "Use a Homebrew or python.org Python (for python.org, run its "
+                                "'Install Certificates.command' once)", retryable=False) from None
         raise ProviderError(f"cannot reach {url}: {exc.reason}", retryable=False) from None
     return payload, int((time.monotonic() - started) * 1000)

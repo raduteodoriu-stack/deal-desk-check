@@ -93,4 +93,4 @@ class RecordingProvider(Provider):
                 "prompt_version": PROMPT_VERSION, "case_id": case_id, "clause_id": clause_id, "run": run,
                 "recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "synthetic_data": True, "calls": self.calls}
-        path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

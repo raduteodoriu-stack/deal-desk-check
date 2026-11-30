@@ -82,7 +82,7 @@ def main(argv: list[str] | None = None) -> int:
             print("playbook_v1.md is stale: run python -m dealdesk.contracts.render_playbook", file=sys.stderr)
             return 1
         return 0
-    PLAYBOOK_MD.write_text(text, encoding="utf-8", newline="\n")
+    PLAYBOOK_MD.write_text(text, encoding="utf-8")
     print(f"wrote {PLAYBOOK_MD}")
     return 0
 

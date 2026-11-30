@@ -530,3 +530,16 @@ def test_comparison_report_is_current_and_spend_is_under_the_cap():
     spent = Decimal(re.search(r"Recorded fixtures: ([0-9.]+) EUR", text).group(1))
     assert spent < Decimal("5")
     assert "## Recommendation" in text
+
+
+def test_runner_prints_why_a_clause_failed(monkeypatch, capsys):
+    """A pipeline_error must say why (bad key, TLS, timeout), not only 'pipeline_error'."""
+    monkeypatch.setattr(runmod, "live_provider",
+                        lambda *a, **k: Scripted(ProviderError("HTTP 401 from https://api.mistral.ai/v1/chat/completions: "
+                                                               "Unauthorized", retryable=False, status=401)))
+    monkeypatch.setattr(runmod.Settings, "load", classmethod(lambda cls, *a, **k: cls({"LLM_BUDGET_EUR": "4"})))
+    monkeypatch.setattr(runmod, "LOG_DIR", Path("/nonexistent-dd007-logs"))
+    monkeypatch.setattr(runmod, "SPEND_LEDGER", Path("/nonexistent-dd007-logs/spend.jsonl"))
+    assert runmod.main([str(DEALS / "DL-10"), "--live"]) == 0
+    err = capsys.readouterr().err
+    assert "CL-UPL-01: provider error (not retried): HTTP 401" in err

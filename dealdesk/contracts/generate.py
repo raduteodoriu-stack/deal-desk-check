@@ -271,8 +271,8 @@ def generate_deal(deal_dir: Path, *, write: bool = True) -> tuple[str, str]:
     text, manifest = build(deal)
     manifest_text = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
     if write:
-        (deal_dir / "contract.txt").write_text(text, encoding="utf-8", newline="\n")
-        (deal_dir / "contract_manifest.json").write_text(manifest_text, encoding="utf-8", newline="\n")
+        (deal_dir / "contract.txt").write_text(text, encoding="utf-8")
+        (deal_dir / "contract_manifest.json").write_text(manifest_text, encoding="utf-8")
     return text, manifest_text
 
 

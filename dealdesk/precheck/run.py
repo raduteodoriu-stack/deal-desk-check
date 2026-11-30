@@ -294,7 +294,7 @@ def main(argv: list[str] | None = None) -> int:
                 if not f.exists() or f.read_text(encoding="utf-8") != fresh:
                     stale.append(str(f))
             else:
-                f.write_text(fresh, encoding="utf-8", newline="\n")
+                f.write_text(fresh, encoding="utf-8")
         if not args.quiet:
             c, q = report["counts"], report["llm_queue"]
             flags = sorted({f.get("rule") or f["type"] for f in report["flags"]})
