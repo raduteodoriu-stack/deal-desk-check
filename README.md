@@ -21,8 +21,8 @@ As deals get more complex (multi-year terms, step-ups, committed credits, non-st
 | DD-004 | Quote engine (slim) | MVP | Done |
 | DD-006 | Standard contract, clause playbook, generator | MVP | Done |
 | DD-014 | Deterministic pre-check: hash, diff, regex | MVP | Done |
-| DD-007 | LLM extraction for changed clauses | MVP | Built, in review |
-| DD-008 | Comparator & decision | MVP | Built, in review |
+| DD-007 | LLM extraction for changed clauses | MVP | Done |
+| DD-008 | Comparator & decision | MVP | Done |
 | DD-005 | Salesforce thin slice: gate, approvals, Flows | MVP | Not started |
 | DD-013 | Portfolio (slim) | MVP | Not started |
 | DD-012 | Claude skills | Post-MVP | Deferred |
