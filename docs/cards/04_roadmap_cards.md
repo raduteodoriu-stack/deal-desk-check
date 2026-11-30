@@ -124,8 +124,8 @@ Full conventions (non_standard_terms shape, bonus lines, partial years, approver
 - [x] Workings for every deal and case in `tests/workings/`, computed by hand, not by code under test
 - [x] Every JSON file is valid and uses strings for money; every planted error is recorded in its `contract_spec.json`
 - [x] Synthetic identities only: VAT IDs fail the official checksum; no real organisation or person names
-- [ ] Owner reviews and signs off in `tests/SIGNOFF.md` before DD-004 starts
-- [ ] Rules values calibrated against the test set; any change released as the next rules version with a change-log reason (moved from DD-002)
+- [x] Owner reviews and signs off in `tests/SIGNOFF.md` before DD-004 starts
+- [x] Rules values calibrated against the test set; any change released as the next rules version with a change-log reason (moved from DD-002). Result: no change, rules stay v1.4
 
 **Est. days:** 1.5 (was 1; the 15 quote-only cases are new).
 **Proves:** "You notice when numbers don't reconcile"; "check every closed-won deal against the signed contract before it's booked".
