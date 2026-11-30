@@ -1,0 +1,223 @@
+{
+ "schema_version": "contract_check_result/v1",
+ "deal_id": "DL-14",
+ "run_id": "R001",
+ "check_key": "DL-14-R001",
+ "rules_version": "1.4",
+ "template_version": "standard_v1",
+ "playbook_version": "v1",
+ "precheck_version": "v1",
+ "prompt_version": "extract_v2",
+ "llm": {
+  "provider": "mistral",
+  "model": "none (no clause queued)"
+ },
+ "outcome": "REVIEW",
+ "failed_rules": [
+  "C-19",
+  "C-20"
+ ],
+ "security_flag": false,
+ "findings": [
+  {
+   "rule": "C-19",
+   "severity": "REVIEW",
+   "item": "credits.bonus_credits not evaluable",
+   "field": "credits.bonus_credits",
+   "expected": "a readable value",
+   "found": "on a missing page",
+   "page": 4,
+   "snippet": "",
+   "follows_from": "C-20",
+   "note": "needed by C-23; clause CL-BON-01"
+  },
+  {
+   "rule": "C-19",
+   "severity": "REVIEW",
+   "item": "credits.credit_rollover_pct not evaluable",
+   "field": "credits.credit_rollover_pct",
+   "expected": "a readable value",
+   "found": "on a missing page",
+   "page": 4,
+   "snippet": "",
+   "follows_from": "C-20",
+   "note": "needed by C-16; clause CL-CRD-01"
+  },
+  {
+   "rule": "C-19",
+   "severity": "REVIEW",
+   "item": "credits.credits_per_year not evaluable",
+   "field": "credits.credits_per_year",
+   "expected": "a readable value",
+   "found": "on a missing page",
+   "page": 4,
+   "snippet": "",
+   "follows_from": "C-20",
+   "note": "needed by C-09; clause CL-CRD-01"
+  },
+  {
+   "rule": "C-19",
+   "severity": "REVIEW",
+   "item": "exits.opt_out_present not evaluable",
+   "field": "exits.opt_out_present",
+   "expected": "a readable value",
+   "found": "on a missing page",
+   "page": 4,
+   "snippet": "",
+   "follows_from": "C-20",
+   "note": "needed by C-15; clause CL-OPT-01"
+  },
+  {
+   "rule": "C-19",
+   "severity": "REVIEW",
+   "item": "renewal.renewal_uplift_cap_applies_to not evaluable",
+   "field": "renewal.renewal_uplift_cap_applies_to",
+   "expected": "a readable value",
+   "found": "on a missing page",
+   "page": 4,
+   "snippet": "",
+   "follows_from": "C-20",
+   "note": "needed by C-14; clause CL-UPL-01"
+  },
+  {
+   "rule": "C-19",
+   "severity": "REVIEW",
+   "item": "renewal.renewal_uplift_cap_basis not evaluable",
+   "field": "renewal.renewal_uplift_cap_basis",
+   "expected": "a readable value",
+   "found": "on a missing page",
+   "page": 4,
+   "snippet": "",
+   "follows_from": "C-20",
+   "note": "needed by C-14; clause CL-UPL-01"
+  },
+  {
+   "rule": "C-19",
+   "severity": "REVIEW",
+   "item": "renewal.renewal_uplift_cap_cycles not evaluable",
+   "field": "renewal.renewal_uplift_cap_cycles",
+   "expected": "a readable value",
+   "found": "on a missing page",
+   "page": 4,
+   "snippet": "",
+   "follows_from": "C-20",
+   "note": "needed by C-14; clause CL-UPL-01"
+  },
+  {
+   "rule": "C-19",
+   "severity": "REVIEW",
+   "item": "renewal.renewal_uplift_cap_pct not evaluable",
+   "field": "renewal.renewal_uplift_cap_pct",
+   "expected": "a readable value",
+   "found": "on a missing page",
+   "page": 4,
+   "snippet": "",
+   "follows_from": "C-20",
+   "note": "needed by C-14; clause CL-UPL-01"
+  },
+  {
+   "rule": "C-20",
+   "severity": "REVIEW",
+   "item": "page 4",
+   "field": "pages[4]",
+   "expected": "pages 1-6",
+   "found": "page 4 missing",
+   "page": 4,
+   "snippet": ""
+  }
+ ],
+ "not_evaluable": [
+  {
+   "rule": "C-09",
+   "field": "credits.credits_per_year",
+   "reason": "missing_page",
+   "page": 4,
+   "clause_id": "CL-CRD-01"
+  },
+  {
+   "rule": "C-14",
+   "field": "renewal.renewal_uplift_cap_pct",
+   "reason": "missing_page",
+   "page": 4,
+   "clause_id": "CL-UPL-01"
+  },
+  {
+   "rule": "C-14",
+   "field": "renewal.renewal_uplift_cap_basis",
+   "reason": "missing_page",
+   "page": 4,
+   "clause_id": "CL-UPL-01"
+  },
+  {
+   "rule": "C-14",
+   "field": "renewal.renewal_uplift_cap_cycles",
+   "reason": "missing_page",
+   "page": 4,
+   "clause_id": "CL-UPL-01"
+  },
+  {
+   "rule": "C-14",
+   "field": "renewal.renewal_uplift_cap_applies_to",
+   "reason": "missing_page",
+   "page": 4,
+   "clause_id": "CL-UPL-01"
+  },
+  {
+   "rule": "C-15",
+   "field": "exits.opt_out_present",
+   "reason": "missing_page",
+   "page": 4,
+   "clause_id": "CL-OPT-01"
+  },
+  {
+   "rule": "C-16",
+   "field": "credits.credit_rollover_pct",
+   "reason": "missing_page",
+   "page": 4,
+   "clause_id": "CL-CRD-01"
+  },
+  {
+   "rule": "C-23",
+   "field": "credits.bonus_credits",
+   "reason": "missing_page",
+   "page": 4,
+   "clause_id": "CL-BON-01"
+  }
+ ],
+ "reviewer_notes": [],
+ "rule_status": {
+  "C-01": "PASS",
+  "C-02": "PASS",
+  "C-03": "PASS",
+  "C-04": "PASS",
+  "C-05": "PASS",
+  "C-06": "PASS",
+  "C-07": "PASS",
+  "C-08": "PASS",
+  "C-09": "not_evaluable",
+  "C-10": "PASS",
+  "C-11": "PASS",
+  "C-12": "PASS",
+  "C-13": "PASS",
+  "C-14": "not_evaluable",
+  "C-15": "not_evaluable",
+  "C-16": "not_evaluable",
+  "C-17": "PASS",
+  "C-18": "PASS",
+  "C-19": "REVIEW",
+  "C-20": "REVIEW",
+  "C-21": "PASS",
+  "C-22": "PASS",
+  "C-23": "not_evaluable"
+ },
+ "summary": {
+  "rules_checked": 23,
+  "passed": 16,
+  "review": 2,
+  "block": 0,
+  "not_evaluable": 5,
+  "llm_calls": 0,
+  "llm_cost_eur": "0.0000"
+ },
+ "booking": "never automatic: BLOCK and REVIEW need a named Deal Desk user and a reason code (customer_amendment_pending, approved_post_signature, extraction_error, policy_exception_cfo, other); Finance books"
+}

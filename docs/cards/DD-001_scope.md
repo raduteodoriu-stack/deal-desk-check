@@ -16,7 +16,7 @@ The deal desk fixes these with one written policy, an approval path the system w
 | # | Deliverable | Where | What it contains |
 |---|---|---|---|
 | 1 | Scope statement | This card: In scope / Out of scope | The MVP boundary and the deferred list, so every later card can be checked against it |
-| 2 | Decision log | This card: Decisions | DEC-01 to DEC-40 with the option chosen and why. New decisions get the next DEC number here |
+| 2 | Decision log | This card: Decisions | DEC-01 to DEC-43 with the option chosen and why. New decisions get the next DEC number here |
 | 3 | Stakeholder map and RACI | This card: Stakeholders, RACI | Who needs what, and who is Responsible / Accountable / Consulted / Informed at each step |
 | 4 | To-be process map | This card: Process map | The quote-to-booking flow the MVP implements, with the system steps and the human steps |
 | 5 | Glossary | This card: Glossary | Each term links to its definition in DD-002, so there is one definition per term |
@@ -149,6 +149,9 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 | DEC-38 | DD-008 changed clause whose LLM values all equal the standard | A. REVIEW, never PASS / B. Trust the values | **A:** DD-014 saw the words change, so the meaning changed or a person checks. llama3.1:8b read DL-10's "including Compute Credit rates" as platform + support only, which would have passed C-14. Keeps the DD-007 promise that a wrong answer can't become a PASS |
 | DEC-39 | DD-007 Mistral access after HTTP 402 (`billing_no_api_budget_configured`) | A. Add the minimum Mistral credits, Mistral stays default / B. Ollama only for now / C. Switch to another free provider | **A (owner's choice):** the Experiment plan's API needed billing in practice. The owner added the minimum credits; spend is tracked in `logs/llm/spend.jsonl`, guard at 4 EUR, cap 5 EUR. Same method as DEC-31 |
 | DEC-40 | DD-007 renewal cycles missed on DL-10 with prompt v1 | A. Prompt `extract_v2`: general counting rule in the cycles field help, re-record both models / B. Accept the miss and test only the planted rule's fields / C. Code fills cycles from the phrase "On the first renewal" | **A (owner: the tool must be useful):** both models missed it 3 of 3 with v1, which would add a C-19 to DL-10 that the key doesn't have. B moves a known gap to DD-008; C can misread a rewritten clause that keeps the phrase. Rule added after seeing v1 answers, documented; v1 results kept in `reports/model_comparison_extract_v1.md` |
+| DEC-41 | DD-008 UV-01: a value written as words plus digits ("forty-five (45) days") in a changed clause | A. REVIEW under DEC-38 / B. Format-only change exempt from DEC-38: PASS when the value matches / C. Don't score UV-01 in DD-008 | **B (owner's choice; A was recommended):** a number written in words and digits is a drafting convention, not a change of meaning. Carve-out is narrow and deterministic: every diff hunk must be one slot written as number words plus the same digits, the words must spell the number, and the LLM value must equal it; the value is still checked by its own rule (Net 60 written that way still blocks C-11). Any other rewording stays REVIEW under DEC-38. UV-01 key in `tests/extra_keys.csv`, outside K-09 to K-11 |
+| DEC-42 | DD-008 which outputs are committed | A. Per-deal `contract_check_result.json` + `docs/test_report.md`; CSVs in `out/` (git-ignored) / B. Also commit the CSVs with a fixed run time / C. Report only | **A:** same pattern as DEC-30 and DEC-35; findings readable on GitHub, a test fails on stale outputs; CSVs carry a real run time and are rebuilt with one command for DD-005 |
+| DEC-43 | DD-008 signature block present but name or date blank | A. C-01 BLOCK, unsigned / B. C-19 REVIEW like any unreadable field | **A:** matches the planted-error catalogue (customer signature missing → C-01); an unsigned contract never softens to REVIEW. A missing signature page still gives C-19 + C-20 |
 
 ## Glossary
 One definition per term, kept in DD-002. This list only points to it.
@@ -200,7 +203,7 @@ Measured on the synthetic test set. These are not claims about real impact.
 
 ## Acceptance criteria
 - [x] Scope, out of scope and stakeholders agreed
-- [x] DEC-01 to DEC-40 decided and recorded here
+- [x] DEC-01 to DEC-43 decided and recorded here
 - [x] RACI reviewed and agreed by the owner (Finance books and owns the booking; Deal Desk clears)
 - [x] To-be process map reviewed by the owner; it matches the DD-005 Flows (parallel approvals, no placeholder check, separate Review and Blocked, Finance books) and the DD-008 outcomes
 - [x] Glossary terms link to DD-002, with no second definition anywhere else

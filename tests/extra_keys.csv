@@ -1,0 +1,2 @@
+deal_id,rules_version,source,expected_outcome,primary_rule,expected_failed_rules,notes
+UV-01,1.4,DL-03 with "forty-five (45) days" in CL-PAY-01 (DEC-32),PASS,,,"DEC-41 B (owner): a number written as words plus the same digits is a format-only change, exempt from DEC-38; the LLM value 45 equals the approved Net 45, so C-11 passes"
