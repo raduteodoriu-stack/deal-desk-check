@@ -21,12 +21,22 @@ import jsonschema
 
 from dealdesk.contracts.library import normalise
 from dealdesk.precheck.fields import add_months
+from dealdesk.precheck.patterns import load_precheck
+from dealdesk.precheck.screens import compile_injection, screen_text
 
 if TYPE_CHECKING:  # pragma: no cover
     from .clauses import ClauseTask
     from .redact import Redactor
 
 SNIPPET_MAX = 300
+_INJECTION = None
+
+
+def _injection_patterns():
+    global _INJECTION
+    if _INJECTION is None:
+        _INJECTION = compile_injection(load_precheck())
+    return _INJECTION
 ISO_DATE = {"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}$"}
 
 # Value types per schema v1.2 field (03_contract_extraction_schema.md). `nullable_found`:
@@ -218,6 +228,7 @@ class VerifiedClause:
     model_fields: dict[str, dict[str, Any]] = field(default_factory=dict)  # leaf name -> wrapper as verified
     other_clauses: list[dict[str, Any]] = field(default_factory=list)
     flags: list[dict[str, Any]] = field(default_factory=list)
+    notes: list[dict[str, Any]] = field(default_factory=list)   # for the reviewer; no effect on status
     embedded_instructions: dict[str, Any] = field(default_factory=lambda: {"value": False, "source_snippet": ""})
 
     @property
@@ -227,7 +238,7 @@ class VerifiedClause:
     def to_json(self) -> dict[str, Any]:
         return {"fields": self.model_fields, "other_non_standard_clauses": self.other_clauses,
                 "embedded_instructions_detected": self.embedded_instructions,
-                "snippets_verified": self.snippets_verified, "flags": self.flags}
+                "snippets_verified": self.snippets_verified, "flags": self.flags, "notes": self.notes}
 
 
 def verify_answer(answer: dict[str, Any], task: "ClauseTask", redactor: "Redactor") -> VerifiedClause:
@@ -270,8 +281,19 @@ def verify_answer(answer: dict[str, Any], task: "ClauseTask", redactor: "Redacto
         snippet = redactor.restore(flag["source_snippet"])
         verified = snippet_in(snippet, task.text)
         out.embedded_instructions = {"value": True, "source_snippet": normalise(snippet) if verified else ""}
-        out.flags.append({"rule": "C-21", "type": "injection_reported_by_llm", "security_flag": True,
-                          "clause_id": task.clause_id, "snippet": snippet, "snippet_verified": verified})
+        # DEC-37 A: the LLM's claim raises C-21 only when the deterministic DD-014 screen also
+        # matches the quoted words. Otherwise it is a note for the reviewer, not a flag: llama3.1:8b
+        # called DL-12's ordinary liability wording "instructions" in 3 of 3 runs.
+        # Note: a clause the screen matches is never sent (clauses.py), so today this stays a note;
+        # the check guards against a later change to that rule.
+        if verified and screen_text(snippet, _injection_patterns()):
+            out.flags.append({"rule": "C-21", "type": "injection_reported_by_llm", "security_flag": True,
+                              "clause_id": task.clause_id, "snippet": snippet, "snippet_verified": verified})
+        else:
+            out.notes.append({"type": "injection_claim_unconfirmed", "clause_id": task.clause_id,
+                              "snippet": snippet, "snippet_verified": verified,
+                              "note": "The LLM reported instructions in this clause; the DD-014 screen "
+                                      "does not match them. Shown to the reviewer, no flag (DEC-37)."})
     return out
 
 

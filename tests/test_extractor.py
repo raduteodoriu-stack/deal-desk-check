@@ -35,6 +35,7 @@ from extractor.ollama import OllamaProvider
 from extractor.redact import Redactor
 from extractor.replay import FIXTURES, ReplayProvider, fixture_path
 from extractor.verify import FIELD_TYPES, HELPER_SLOTS, response_schema, schema_errors
+from extractor import verify as verify_mod
 
 REPO = Path(__file__).resolve().parents[1]
 DEALS = REPO / "tests" / "deals"
@@ -375,13 +376,29 @@ def test_llm_never_overwrites_a_precheck_value():
     assert merged["renewal"]["renewal_uplift_cap_applies_to"]["value"] == ["platform", "support", "credits"]
 
 
-def test_injection_reported_by_the_llm_is_a_flag_not_a_decision():
+def test_unconfirmed_llm_injection_claim_is_a_note_not_a_flag():
+    # DEC-37 A: llama3.1:8b called DL-12's liability wording "instructions"; the screen does not match.
     t = task("DL-10")
+    r = extract(t, Scripted(answer(UPL_OK, injected={"value": True, "source_snippet": "On the first renewal"})),
+                ledger(), sleep=NO_SLEEP)
+    assert not any(fl["rule"] == "C-21" for fl in r.verified.flags)
+    (note,) = r.verified.notes
+    assert note["type"] == "injection_claim_unconfirmed" and note["snippet_verified"]
+    rep = runmod.deal_report("DL-10", Scripted(), [r], [], [], [])
+    assert rep["status"] == "ok" and "outcome" not in rep
+    assert rep["clauses"][0]["notes"] == [note]
+
+
+def test_llm_injection_claim_confirmed_by_the_screen_is_c21(monkeypatch):
+    t = task("DL-10")
+    pats = verify_mod._injection_patterns()
+    monkeypatch.setattr(verify_mod, "_injection_patterns",
+                        lambda: [type(pats[0])("TEST", re.compile("first renewal"), "test")])
     r = extract(t, Scripted(answer(UPL_OK, injected={"value": True, "source_snippet": "On the first renewal"})),
                 ledger(), sleep=NO_SLEEP)
     rep = runmod.deal_report("DL-10", Scripted(), [r], [], [], [])
     assert any(fl["rule"] == "C-21" and fl["security_flag"] for fl in rep["flags"])
-    assert "outcome" not in rep and rep["status"] == "review"
+    assert rep["status"] == "review" and "injection_reported_by_llm" in rep["review_reasons"]
 
 
 def test_merged_extraction_is_valid_schema_v12():
