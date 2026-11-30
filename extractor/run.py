@@ -237,6 +237,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{case_id} run {run_no}: {len(report['clauses'])} clause(s), {t['calls']} call(s), "
                   f"{t['input_tokens']}+{t['output_tokens']} tokens, {t['cost_eur']} EUR | "
                   f"{report['status']} {report['review_reasons'] or ''}")
+            for c in report["clauses"]:
+                for err in c["errors"]:      # provider / guard / validation messages; never a key or header
+                    print(f"    {c['clause_id']}: {err}", file=sys.stderr)
             if write and run_no == 1 and d is not None:
                 for name, obj in ((OUT_REPORT, report), (OUT_EXTRACTION, merged)):
                     f, fresh = d / name, dumps(obj)

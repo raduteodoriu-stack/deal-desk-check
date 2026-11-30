@@ -211,7 +211,8 @@ def extract(task: ClauseTask, provider: Provider, ledger: Ledger, *,
             result.errors.append(str(exc))
             return result
         except ProviderError as exc:
-            result.errors.append(f"provider error after {MAX_TRIES} tries: {exc}")
+            tries = f"after {MAX_TRIES} tries" if exc.retryable else "not retried"
+            result.errors.append(f"provider error ({tries}): {exc}")
             return result
         result.calls += 1
         result.model = completion.model or result.model
