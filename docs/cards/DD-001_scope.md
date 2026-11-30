@@ -185,11 +185,11 @@ Measured on the synthetic test set. These are not claims about real impact.
 - [x] Scope, out of scope and stakeholders agreed
 - [x] DEC-01 to DEC-23 decided and recorded here
 - [x] RACI reviewed and agreed by the owner (Finance books and owns the booking; Deal Desk clears)
-- [ ] To-be process map reviewed; it matches the DD-005 Flows and the DD-008 outcomes
+- [x] To-be process map reviewed by the owner; it matches the DD-005 Flows (parallel approvals, no placeholder check, separate Review and Blocked, Finance books) and the DD-008 outcomes
 - [x] Glossary terms link to DD-002, with no second definition anywhere else
 - [x] Data protection note reviewed (30-day LLM log retention agreed for now)
 - [x] Definition of done agreed and copied into the PR template checklist
 - [x] Repo `deal-desk-check` created on GitHub with this card as `docs/cards/DD-001_scope.md`
-- [ ] GitHub Project board created with one issue per card (`tools/github/setup_project.sh`)
+- [x] GitHub Project board created with one issue per card (`tools/github/setup_project.sh`)
 
 **Proves:** "Has redesigned at least one commercial process end to end… mapped it, documented it" and "keep runbooks, process maps and the tool inventory up to date".
