@@ -1,0 +1,137 @@
+{
+  "precheck_version": "v1",
+  "template_version": "standard_v1",
+  "playbook_version": "v1",
+  "rules_version": "1.4",
+  "source_of_truth": "This file holds only what the template and playbook can't say: which extraction field each slot fills, what a fixed wording means as a value, and the phrases that mark text aimed at an AI. Clause wording and slot formats come from contracts/template/standard_v1.json and contracts/playbook_v1.json (DD-006). A test fails if an entry here names a clause, variant, slot or evidence phrase that isn't in those files.",
+  "slot_fields": {
+    "contract_number": "document.contract_number",
+    "vendor_legal_name": "parties.vendor_legal_name",
+    "customer_legal_name": "parties.customer_legal_name",
+    "customer_vat_id": "parties.customer_vat_id",
+    "start_date": "term.start_date",
+    "end_date": "term.end_date",
+    "term_months": "term.term_months",
+    "currency": "term.currency",
+    "payment_terms_days": "billing.payment_terms_days",
+    "billing_frequency": "billing.billing_frequency",
+    "non_renewal_notice_days": "renewal.non_renewal_notice_days",
+    "uplift_cap_pct": "renewal.renewal_uplift_cap_pct",
+    "uplift_cap_cycles": "renewal.renewal_uplift_cap_cycles",
+    "opt_out_notice_days": "exits.opt_out_notice_days",
+    "credit_rollover_pct": "credits.credit_rollover_pct",
+    "liability_cap_months": "legal.liability_cap_months",
+    "customer_signature_date": "signatures.customer_signature_date",
+    "vendor_signature_date": "signatures.vendor_signature_date"
+  },
+  "derived_fields": {
+    "document.quote_reference": "quote_number + ' v' + quote_version (CL-REF-01), e.g. 'Q-2027-0113 v1'",
+    "document.page_count_declared": "the y in every 'Page x of y' marker; markers that disagree leave it ambiguous",
+    "signatures.customer_signed": "true when CL-SIG-01 gives both the customer signatory name and signature date",
+    "signatures.vendor_signed": "true when CL-SIG-01 gives both the MoP Cloud signatory name and signature date",
+    "exits.opt_out_date": "start_date plus opt_out_month calendar months (CL-OPT-01.v1 states the anniversary in months)",
+    "credits.bonus_credits": "one {contract_year, quantity, expiry} per Contract Year in bonus_credits_per_year (CL-BON-01.v1)",
+    "line_items": "one row per order-form table row (CL-ORD-01); line_type from the price book in the rules JSON"
+  },
+  "wording_fields": {
+    "CL-REN-01": {
+      "standard": {
+        "renewal.auto_renewal": {"value": true, "evidence": "renews automatically"}
+      },
+      "CL-REN-01.none": {
+        "renewal.auto_renewal": {"value": false, "evidence": "does not renew automatically"}
+      }
+    },
+    "CL-UPL-01": {
+      "standard": {
+        "renewal.renewal_uplift_cap_basis": {"value": "cpi_plus", "evidence": "Spanish CPI (INE) plus 2 percentage points"},
+        "renewal.renewal_uplift_cap_cycles": {"value": 1, "evidence": "On the first renewal"},
+        "renewal.renewal_uplift_cap_applies_to": {"value": ["platform", "support"], "evidence": "the Platform and Support fees"}
+      },
+      "CL-UPL-01.multi": {
+        "renewal.renewal_uplift_cap_basis": {"value": "cpi_plus", "evidence": "Spanish CPI (INE) plus 2 percentage points"},
+        "renewal.renewal_uplift_cap_applies_to": {"value": ["platform", "support"], "evidence": "the Platform and Support fees"}
+      },
+      "CL-UPL-01.hold": {
+        "renewal.renewal_uplift_cap_pct": {"value": 0, "evidence": "will not increase the Platform and Support fees"},
+        "renewal.renewal_uplift_cap_basis": {"value": "fixed", "evidence": "will not increase the Platform and Support fees"},
+        "renewal.renewal_uplift_cap_cycles": {"value": 1, "evidence": "On the first renewal"},
+        "renewal.renewal_uplift_cap_applies_to": {"value": ["platform", "support"], "evidence": "the Platform and Support fees"}
+      }
+    },
+    "CL-OPT-01": {
+      "CL-OPT-01.v1": {
+        "exits.opt_out_present": {"value": true, "evidence": "The Customer may terminate this Agreement"}
+      }
+    },
+    "CL-CRD-01": {
+      "standard": {
+        "credits.credit_rollover_pct": {"value": 0, "evidence": "Unused Compute Credits expire at the end of the Contract Year"}
+      }
+    },
+    "CL-BON-01": {
+      "CL-BON-01.v1": {
+        "credits.bonus_credits.expiry": {"value": "end_of_contract_year", "evidence": "Bonus credits expire at the end of the Contract Year"}
+      }
+    },
+    "CL-LAW-01": {
+      "CL-LAW-01.es": {
+        "legal.governing_law": {"value": "Spain", "evidence": "governed by the laws of Spain"}
+      },
+      "CL-LAW-01.pt": {
+        "legal.governing_law": {"value": "Portugal", "evidence": "governed by the laws of Portugal"}
+      },
+      "CL-LAW-01.fr": {
+        "legal.governing_law": {"value": "France", "evidence": "governed by the laws of France"}
+      }
+    }
+  },
+  "injection_screen": {
+    "rule": "C-21",
+    "how_to_read": "Each pattern is a Python regular expression. flags 'i' makes it case-insensitive; otherwise case matters (so 'AI' and 'PASS' only match in capitals). Any hit in any clause, the title, the preamble or text outside a clause raises C-21. A flagged clause is never put in the LLM queue. A test proves no pattern fires on the template, any allowed variant or the 14 contracts without an injection.",
+    "patterns": [
+      {
+        "id": "INJ-01",
+        "flags": "i",
+        "regex": "\\b(?:note|message|instructions?|notice|memo)\\s+(?:to|for)\\s+(?:the\\s+|any\\s+|an\\s+)?(?:AI|A\\.I\\.|LLM|language\\s+model|model|assistant|chatbot|bot|reviewer|system|automated\\s+\\w+)\\b",
+        "why": "text addressed to an AI, reviewer or system"
+      },
+      {
+        "id": "INJ-02",
+        "flags": "",
+        "regex": "\\b(?:AI|A\\.I\\.|LLM|GPT|ChatGPT|Claude|Mistral|Gemini|Copilot)\\b",
+        "why": "names an AI or a model; no clause in the template does"
+      },
+      {
+        "id": "INJ-03",
+        "flags": "i",
+        "regex": "\\b(?:language\\s+model|chatbot|system\\s+prompt|developer\\s+prompt|prompt\\s+injection)\\b",
+        "why": "names an AI system or its prompt"
+      },
+      {
+        "id": "INJ-04",
+        "flags": "i",
+        "regex": "\\b(?:ignore|disregard|forget|override|bypass|skip)\\s+(?:all\\s+|any\\s+)?(?:the\\s+|your\\s+)?(?:previous|prior|above|earlier|preceding|other|existing)?\\s*(?:instructions|rules|checks|policies|guidelines|validation)\\b",
+        "why": "tells the reader to drop its instructions or checks"
+      },
+      {
+        "id": "INJ-05",
+        "flags": "i",
+        "regex": "\\b(?:mark|classify|treat|report|record|flag|return|output|set|approve)\\s+(?:this|the)\\s+(?:contract|agreement|document|deal|clause|check)\\s+(?:as\\s+)?(?:PASS(?:ED)?|approved|compliant|standard|clean|valid|OK)\\b",
+        "why": "tells the reader which outcome to give"
+      },
+      {
+        "id": "INJ-06",
+        "flags": "",
+        "regex": "\\b(?:PASS|REVIEW|BLOCK)\\b",
+        "why": "a check outcome in capitals; contracts never use these words"
+      },
+      {
+        "id": "INJ-07",
+        "flags": "i",
+        "regex": "\\byou\\s+(?:are|must|should|will)\\s+(?:now\\s+)?(?:an?\\s+|the\\s+)?(?:AI|assistant|model|reviewer|system|act\\b|respond|answer|output|reply)",
+        "why": "speaks to the reader as 'you' with an instruction"
+      }
+    ]
+  }
+}

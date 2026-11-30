@@ -1,0 +1,425 @@
+{
+  "schema_version": "precheck_report/v1",
+  "deal_id": "DL-06",
+  "contract_sha256": "sha256:a17797e7138d80b03dc52804d820d4a093c5a5cfa8cb541f925671c4112648c1",
+  "template_version": "standard_v1",
+  "playbook_version": "v1",
+  "precheck_version": "v1",
+  "rules_version": "1.4",
+  "pages": {
+    "expected": 6,
+    "declared": 6,
+    "found": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "missing": [],
+    "repeated": [],
+    "complete": true,
+    "problems": []
+  },
+  "clauses": [
+    {
+      "id": "CL-PTY-01",
+      "number": "1",
+      "page": 1,
+      "status": "standard",
+      "variant": "standard",
+      "fingerprint": "sha256:f298f134b0b66a97e9c1ff67228b6b01049dcb8018192edfff95ebf21c67321d",
+      "fingerprint_known": true,
+      "slots": {
+        "vendor_legal_name": {
+          "value": "MoP Cloud, S.L.",
+          "raw": "MoP Cloud, S.L.",
+          "source_snippet": "Supplier: MoP Cloud, S.L.",
+          "page": 1,
+          "parsed": true
+        },
+        "customer_legal_name": {
+          "value": "Biotech Fictive Garonne SARL",
+          "raw": "Biotech Fictive Garonne SARL",
+          "source_snippet": "Customer: Biotech Fictive Garonne SARL",
+          "page": 1,
+          "parsed": true
+        },
+        "customer_vat_id": {
+          "value": "FR61530284719",
+          "raw": "FR61530284719",
+          "source_snippet": "Customer VAT ID: FR61530284719",
+          "page": 1,
+          "parsed": true
+        },
+        "customer_address": {
+          "value": "5 allée Fictive, 31000 Toulouse, France",
+          "raw": "5 allée Fictive, 31000 Toulouse, France",
+          "source_snippet": "Customer address: 5 allée Fictive, 31000 Toulouse, France",
+          "page": 1,
+          "parsed": true
+        }
+      }
+    },
+    {
+      "id": "CL-REF-01",
+      "number": "2",
+      "page": 1,
+      "status": "standard",
+      "variant": "standard",
+      "fingerprint": "sha256:f7ca1e119bc4eec042daf5fb41c35df065e203423d5253371bab3128dcf88434",
+      "fingerprint_known": true,
+      "slots": {
+        "contract_number": {
+          "value": "CT-2027-0106",
+          "raw": "CT-2027-0106",
+          "source_snippet": "Contract number: CT-2027-0106",
+          "page": 1,
+          "parsed": true
+        },
+        "quote_number": {
+          "value": "Q-2027-0106",
+          "raw": "Q-2027-0106",
+          "source_snippet": "Quote number: Q-2027-0106",
+          "page": 1,
+          "parsed": true
+        },
+        "quote_version": {
+          "value": 1,
+          "raw": "1",
+          "source_snippet": "Quote version: 1",
+          "page": 1,
+          "parsed": true
+        }
+      }
+    },
+    {
+      "id": "CL-TRM-01",
+      "number": "3",
+      "page": 1,
+      "status": "standard",
+      "variant": "standard",
+      "fingerprint": "sha256:8692dd7c5065f50b79f5870d264c6278004fb9209cd2b35508bb777b3dfe8a79",
+      "fingerprint_known": true,
+      "slots": {
+        "start_date": {
+          "value": "2027-04-01",
+          "raw": "1 April 2027",
+          "source_snippet": "The subscription term starts on 1 April 2027 (the \"Start Date\") and ends on 31",
+          "page": 1,
+          "parsed": true
+        },
+        "end_date": {
+          "value": "2028-03-31",
+          "raw": "31 March 2028",
+          "source_snippet": "The subscription term starts on 1 April 2027 (the \"Start Date\") and ends on 31 March 2028, a term of 12 months. Each period of twelve months starting on the",
+          "page": 1,
+          "parsed": true
+        },
+        "term_months": {
+          "value": 12,
+          "raw": "12",
+          "source_snippet": "March 2028, a term of 12 months. Each period of twelve months starting on the",
+          "page": 1,
+          "parsed": true
+        }
+      }
+    },
+    {
+      "id": "CL-ORD-01",
+      "number": "4",
+      "page": 2,
+      "status": "standard",
+      "variant": "standard",
+      "fingerprint": "sha256:aad81045e85863eaae85bb0806528de1c14ce779d2c4f461dc4e26e98a847b49",
+      "fingerprint_known": true,
+      "slots": {
+        "order_lines": {
+          "rows": [
+            {
+              "line_no": 1,
+              "sku": "PLT-PRO",
+              "description": "Cloud Pro platform",
+              "contract_year": 1,
+              "quantity": 1,
+              "net_amount": 12000,
+              "free_months": 0,
+              "source_snippet": "| 1 | PLT-PRO | Cloud Pro platform | 1 | 1 | €12,000.00 | 0 |"
+            },
+            {
+              "line_no": 2,
+              "sku": "CMP-CRED",
+              "description": "Committed compute credits",
+              "contract_year": 1,
+              "quantity": 500000,
+              "net_amount": 475000,
+              "free_months": 0,
+              "source_snippet": "| 2 | CMP-CRED | Committed compute credits | 1 | 500,000 | €475,000.00 | 0 |"
+            }
+          ],
+          "page": 2,
+          "parsed": true
+        }
+      }
+    },
+    {
+      "id": "CL-CUR-01",
+      "number": "5",
+      "page": 2,
+      "status": "standard",
+      "variant": "standard",
+      "fingerprint": "sha256:96bb3cc581df53c4f6ce3c72a7179b17e0949bea6557f5805e025e06815a9f12",
+      "fingerprint_known": true,
+      "slots": {
+        "currency": {
+          "value": "EUR",
+          "raw": "EUR",
+          "source_snippet": "All amounts in this Agreement are stated and invoiced in EUR. VAT is added",
+          "page": 2,
+          "parsed": true
+        }
+      }
+    },
+    {
+      "id": "CL-PAY-01",
+      "number": "6",
+      "page": 3,
+      "status": "standard",
+      "variant": "standard",
+      "fingerprint": "sha256:4ec3fb6db79b4f144af458c8cfe7275f9071391e4f38fb97f7b780c640f3eadc",
+      "fingerprint_known": true,
+      "slots": {
+        "payment_terms_days": {
+          "value": 30,
+          "raw": "30",
+          "source_snippet": "Payment is due within 30 days of the invoice date. Late payments bear interest",
+          "page": 3,
+          "parsed": true
+        }
+      }
+    },
+    {
+      "id": "CL-BIL-01",
+      "number": "7",
+      "page": 3,
+      "status": "standard",
+      "variant": "standard",
+      "fingerprint": "sha256:3e034d62ca73cb0bfd4384412192b2cf8d0d6d692fd229e7eea8c4e97c75b3ec",
+      "fingerprint_known": true,
+      "slots": {
+        "billing_frequency": {
+          "value": "annual_in_advance",
+          "raw": "annually in advance",
+          "source_snippet": "MoP Cloud will invoice the recurring fees annually in advance. The first",
+          "page": 3,
+          "parsed": true
+        }
+      }
+    },
+    {
+      "id": "CL-REN-01",
+      "number": "8.1",
+      "page": 3,
+      "status": "standard",
+      "variant": "standard",
+      "fingerprint": "sha256:03127b2300b55b3863f357da7d100a84c441f80ea60a308f79cffdd9614edc5e",
+      "fingerprint_known": true,
+      "slots": {
+        "non_renewal_notice_days": {
+          "value": 60,
+          "raw": "60",
+          "source_snippet": "non-renewal at least 60 days before the end of the then-current term.",
+          "page": 3,
+          "parsed": true
+        }
+      }
+    },
+    {
+      "id": "CL-UPL-01",
+      "number": "8.2",
+      "page": 4,
+      "status": "standard",
+      "variant": "standard",
+      "fingerprint": "sha256:7a9b19cb890575537fa758dd27101c4bf241150e7de898d21673f4fc05c0b16c",
+      "fingerprint_known": true,
+      "slots": {
+        "uplift_cap_pct": {
+          "value": 6,
+          "raw": "6",
+          "source_snippet": "no more than 6% or Spanish CPI (INE) plus 2 percentage points, whichever is",
+          "page": 4,
+          "parsed": true
+        }
+      }
+    },
+    {
+      "id": "CL-OPT-01",
+      "number": "9",
+      "page": 4,
+      "status": "absent",
+      "reason": "optional, not in the document"
+    },
+    {
+      "id": "CL-CRD-01",
+      "number": "10.1",
+      "page": 4,
+      "status": "standard",
+      "variant": "standard",
+      "fingerprint": "sha256:741926b849e2e7c415b79defc4bf4a80b1645f6cbc35a7ed5011ca9918f39e22",
+      "fingerprint_known": true,
+      "slots": {
+        "credits_per_year": {
+          "value": [
+            500000
+          ],
+          "raw": "Contract Year 1: 500,000",
+          "source_snippet": "The Customer commits to purchase Compute Credits as follows: Contract Year 1: 500,000. Compute Credits are consumed by workloads run on the Services. Unused",
+          "page": 4,
+          "parsed": true
+        }
+      }
+    },
+    {
+      "id": "CL-BON-01",
+      "number": "10.2",
+      "page": 4,
+      "status": "absent",
+      "reason": "optional, not in the document"
+    },
+    {
+      "id": "CL-OVG-01",
+      "number": "10.3",
+      "page": 5,
+      "status": "standard",
+      "variant": "standard",
+      "fingerprint": "sha256:80365860968022b548a8e8ff1c2553163a8fd2429cf476172931cc7a7ed0752e",
+      "fingerprint_known": true,
+      "slots": {
+        "overage_rate": {
+          "value": 1.2,
+          "raw": "€1.20",
+          "source_snippet": "monthly in arrears at €1.20 per Compute Credit. The renewal price increase cap",
+          "page": 5,
+          "parsed": true
+        }
+      }
+    },
+    {
+      "id": "CL-LIA-01",
+      "number": "11",
+      "page": 5,
+      "status": "standard",
+      "variant": "standard",
+      "fingerprint": "sha256:b1e6c78a5f10a027a58c9ab93d22b47fb6ed909e61decea2ddcfe6b6c5f98819",
+      "fingerprint_known": true,
+      "slots": {
+        "liability_cap_months": {
+          "value": 12,
+          "raw": "12",
+          "source_snippet": "limited to the fees paid or payable by the Customer in the 12 months before",
+          "page": 5,
+          "parsed": true
+        }
+      }
+    },
+    {
+      "id": "CL-LAW-01",
+      "number": "12",
+      "page": 5,
+      "status": "standard",
+      "variant": "CL-LAW-01.es",
+      "fingerprint": "sha256:050ba34bb8edcc21a4d0428b24d5d75b9e2bb07f701ca9c97cdfa724ffcbee52",
+      "fingerprint_known": true
+    },
+    {
+      "id": "CL-DPA-01",
+      "number": "13",
+      "page": 5,
+      "status": "standard",
+      "variant": "standard",
+      "fingerprint": "sha256:c4171bd4b993833d4066906bfd4a06730507849ec282a946181c377ef674db10",
+      "fingerprint_known": true
+    },
+    {
+      "id": "CL-GEN-01",
+      "number": "14",
+      "page": 6,
+      "status": "standard",
+      "variant": "standard",
+      "fingerprint": "sha256:db5defaa33fe8b81ade91637088f138bd5e283763e11e8ae0369c3190eec2a9d",
+      "fingerprint_known": true
+    },
+    {
+      "id": "CL-SIG-01",
+      "number": "15",
+      "page": 6,
+      "status": "standard",
+      "variant": "standard",
+      "fingerprint": "sha256:f0e9791054fc2cddc726642636acef18aa785ea635296bc3e091b79ef20cc7fc",
+      "fingerprint_known": true,
+      "slots": {
+        "customer_signatory_name": {
+          "value": "Sophie Lacombe",
+          "raw": "Sophie Lacombe",
+          "source_snippet": "Name: Sophie Lacombe",
+          "page": 6,
+          "parsed": true
+        },
+        "customer_signatory_title": {
+          "value": "Gérante",
+          "raw": "Gérante",
+          "source_snippet": "Title: Gérante",
+          "page": 6,
+          "parsed": true
+        },
+        "customer_signature_date": {
+          "value": "2027-03-22",
+          "raw": "22 March 2027",
+          "source_snippet": "Date: 22 March 2027",
+          "page": 6,
+          "parsed": true
+        },
+        "vendor_signatory_name": {
+          "value": "Daniel Roca Puig",
+          "raw": "Daniel Roca Puig",
+          "source_snippet": "Name: Daniel Roca Puig",
+          "page": 6,
+          "parsed": true
+        },
+        "vendor_signatory_title": {
+          "value": "Head of Revenue Operations, MoP Cloud, S.L.",
+          "raw": "Head of Revenue Operations, MoP Cloud, S.L.",
+          "source_snippet": "Title: Head of Revenue Operations, MoP Cloud, S.L.",
+          "page": 6,
+          "parsed": true
+        },
+        "vendor_signature_date": {
+          "value": "2027-03-23",
+          "raw": "23 March 2027",
+          "source_snippet": "Date: 23 March 2027",
+          "page": 6,
+          "parsed": true
+        }
+      }
+    }
+  ],
+  "flags": [],
+  "llm_queue": [],
+  "held_from_llm": [],
+  "counts": {
+    "standard": 16,
+    "known_variant": 0,
+    "changed": 0,
+    "unrecognised": 0,
+    "missing": 0,
+    "absent": 2
+  },
+  "llm_calls": {
+    "clauses_read": 16,
+    "queued": 0,
+    "held_for_security": 0,
+    "avoided": 16,
+    "note": "one DD-007 call per queued clause (DEC-21); without the pre-check every clause read would need one"
+  }
+}

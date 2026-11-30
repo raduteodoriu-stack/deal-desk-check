@@ -20,7 +20,7 @@ As deals get more complex (multi-year terms, step-ups, committed credits, non-st
 | DD-003 | Test deal set & answer keys | MVP | Done |
 | DD-004 | Quote engine (slim) | MVP | Done |
 | DD-006 | Standard contract, clause playbook, generator | MVP | Done |
-| DD-014 | Deterministic pre-check: hash, diff, regex | MVP | Next |
+| DD-014 | Deterministic pre-check: hash, diff, regex | MVP | Built, in review |
 | DD-007 | LLM extraction for changed clauses | MVP | Not started |
 | DD-008 | Comparator & decision | MVP | Not started |
 | DD-005 | Salesforce thin slice: gate, approvals, Flows | MVP | Not started |
@@ -74,6 +74,16 @@ python -m dealdesk.contracts.generate --check --all
 python -m dealdesk.contracts.render_playbook
 ```
 The standard template is `contracts/template/standard_v1.txt` (18 clauses, one clause ID per heading); `standard_v1.json` holds page layout, slot formats and masked hashes; `contracts/playbook_v1.json` holds allowed variants and forbidden examples. Every contract starts with `FICTIONAL SAMPLE`.
+
+## Pre-check a contract (DD-014)
+```bash
+# one deal: writes precheck_extraction.json (contract_extraction/v1.2) and precheck_report.json
+python -m dealdesk.precheck tests/deals/DL-10
+# every deal, or check that the committed outputs are current
+python -m dealdesk.precheck --all
+python -m dealdesk.precheck --check --all
+```
+No LLM and no network. Each clause is matched against the standard wording and the playbook's allowed variants (typed slot patterns built from `standard_v1.json` and `playbook_v1.json`), fingerprinted with the masked SHA-256, and its values read with their source line. Only changed or unrecognised clauses, or a value that can't be read, go to `llm_queue` for DD-007. Missing pages (C-20), missing required clauses and text aimed at an AI (C-21) are flagged; a flagged clause is never queued. Field meanings and injection phrases are in `contracts/precheck_v1.json`. On the test set: 238 clauses read, 3 queued, 0 calls for the 3 clean deals.
 
 ## Principles
 Rules before code · hand-written answer keys before code · deterministic checks before AI · the LLM extracts, code decides · a human books · synthetic data only · no secrets in git.
