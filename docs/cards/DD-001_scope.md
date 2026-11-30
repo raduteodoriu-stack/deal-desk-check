@@ -16,7 +16,7 @@ The deal desk fixes these with one written policy, an approval path the system w
 | # | Deliverable | Where | What it contains |
 |---|---|---|---|
 | 1 | Scope statement | This card: In scope / Out of scope | The MVP boundary and the deferred list, so every later card can be checked against it |
-| 2 | Decision log | This card: Decisions | DEC-01 to DEC-25 with the option chosen and why. New decisions get the next DEC number here |
+| 2 | Decision log | This card: Decisions | DEC-01 to DEC-27 with the option chosen and why. New decisions get the next DEC number here |
 | 3 | Stakeholder map and RACI | This card: Stakeholders, RACI | Who needs what, and who is Responsible / Accountable / Consulted / Informed at each step |
 | 4 | To-be process map | This card: Process map | The quote-to-booking flow the MVP implements, with the system steps and the human steps |
 | 5 | Glossary | This card: Glossary | Each term links to its definition in DD-002, so there is one definition per term |
@@ -134,6 +134,8 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 | DEC-23 | DD-005 Salesforce thin slice | Per decision: A / B / C (see DD-005) | **B for decision 1, A for decisions 2 to 6:** parallel approvals, one `Quote_Approval__c` per required role, each with a one-step Approval Process on that role's queue, quote Approved only when all are approved and Rejected if any is; DD-008 results loaded by Salesforce CLI bulk upsert on `Check_Key__c` / `Finding_Key__c`, with `Deal_Id__c` (External ID) on Opportunity; Closed Won only sets Booking Status = Checking, the import creates the check record (no placeholder); Deal Desk alone clears REVIEW / BLOCK through the `Clear_Contract_Check` custom permission with a reason code, never the Opportunity owner, and Finance books with `Book_Deal`; thresholds generated from the rules JSON into `Deal_Desk_Rule__mdt`; scripted parity test of Flow approvers against DD-004 | Approvals run in parallel as the rules require, so a quote waits for the slowest approver, not the sum (DL-01: 2 business days, not 5); re-imports never duplicate; the JSON stays the only rules source; two people (Deal Desk, then Finance) see every cleared BLOCK before it is booked. About half a day more build (DD-005 3.5 days) |
 | DEC-24 | DD-003 drafting: credit discount beyond the tier, sub-5% cap with CPI wording, figures for invalid quotes | Per decision: A / B / C (see DD-003) | **C, A, A:** a credit discount beyond the tier is a % off the applicable list (DL-05 year 3 = 171,000); CPI is unknown at quote time, so the fixed cap % decides N-05 (DL-03 → Deal Desk + Finance); invalid quotes carry no figures |
 | DEC-25 | DD-004 engine edge cases the card didn't cover | Per decision: A / B (/ C) (see DD-004) | **A for all three:** an expansion with its own platform line but no `amended_contract_ref` blocks under Q-07 (nothing to co-term against); a SKU not in the price book is a Q-02 warning, counted in TCV as a one-off at stated net and kept out of ARR; a term the engine can't classify goes to Legal only and doesn't trigger A-04 (not an N-rule) |
+| DEC-26 | DD-006 page layout | A. Each clause on a fixed page, pages padded to 55 lines / B. Clauses flow onto the next page | **A:** the same page always holds the same clauses, so a missing page always loses the same fields (DL-14 page 4: CL-UPL-01, CL-OPT-01, CL-CRD-01, CL-BON-01) and inserting or removing a clause never moves another |
+| DEC-27 | DD-006 generated contracts in git | A. Commit `contract.txt` and `contract_manifest.json` per deal / B. Generate them in tests only | **A:** DD-014 and DD-007 read stable files, wording changes show as diffs in review, and a test fails if a committed contract is stale |
 
 ## Glossary
 One definition per term, kept in DD-002. This list only points to it.
@@ -185,7 +187,7 @@ Measured on the synthetic test set. These are not claims about real impact.
 
 ## Acceptance criteria
 - [x] Scope, out of scope and stakeholders agreed
-- [x] DEC-01 to DEC-25 decided and recorded here
+- [x] DEC-01 to DEC-27 decided and recorded here
 - [x] RACI reviewed and agreed by the owner (Finance books and owns the booking; Deal Desk clears)
 - [x] To-be process map reviewed by the owner; it matches the DD-005 Flows (parallel approvals, no placeholder check, separate Review and Blocked, Finance books) and the DD-008 outcomes
 - [x] Glossary terms link to DD-002, with no second definition anywhere else
