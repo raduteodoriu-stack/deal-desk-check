@@ -16,9 +16,9 @@ As deals get more complex (multi-year terms, step-ups, committed credits, non-st
 | Card | Title | Phase | Status |
 |---|---|---|---|
 | DD-001 | Scope & governance | MVP | Done |
-| DD-002 | Policy & rules v1.4 | MVP | Draft (proposed values) |
-| DD-003 | Test deal set & answer keys | MVP | Next |
-| DD-004 | Quote engine (slim) | MVP | Not started |
+| DD-002 | Policy & rules v1.4 | MVP | Done |
+| DD-003 | Test deal set & answer keys | MVP | Done |
+| DD-004 | Quote engine (slim) | MVP | Built, in review |
 | DD-006 | Standard contract, clause playbook, generator | MVP | Not started |
 | DD-014 | Deterministic pre-check: hash, diff, regex | MVP | Not started |
 | DD-007 | LLM extraction for changed clauses | MVP | Not started |
@@ -53,6 +53,15 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pytest -q
 ```
+
+## Review a quote (DD-004)
+```bash
+# one quote: prints quote_review_result/v1 (ARR schedule, ACV, TCV, approvers, warnings)
+python -m dealdesk.review tests/deals/DL-01 --rules rules/deal_desk_rules_v1.4.json
+# every test case: one CSV row per quote (used by the DD-005 Flow parity check)
+python -m dealdesk.review --batch tests/deals tests/quotes --rules rules/deal_desk_rules_v1.4.json --csv out.csv
+```
+Q-11 / Q-12 discount warnings are also appended to `records/discount_warnings.csv` (git-ignored).
 
 ## Principles
 Rules before code · hand-written answer keys before code · deterministic checks before AI · the LLM extracts, code decides · a human books · synthetic data only · no secrets in git.
