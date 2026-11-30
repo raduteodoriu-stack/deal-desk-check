@@ -1,0 +1,13 @@
+{
+  "account_ref": "ACC-1013",
+  "legal_name": "Investigação Fictícia Tejo, S.A.",
+  "vat_id": "PT509627314",
+  "country": "PT",
+  "address": "Praça Fictícia 2, 1100-001 Lisboa, Portugal",
+  "billing_contact": {
+    "name": "Inês Carvalhal",
+    "email": "financeiro@tejo-investigacao.example"
+  },
+  "academic_verified": false,
+  "contracts": []
+}

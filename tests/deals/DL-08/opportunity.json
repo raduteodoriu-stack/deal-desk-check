@@ -1,0 +1,21 @@
+{
+  "opportunity_ref": "OPP-2027-0108",
+  "deal_id": "DL-08",
+  "account_ref": "ACC-1008",
+  "stage": "Closed Won",
+  "close_date": "2027-05-18",
+  "booking_status": "Checking",
+  "quote_ref": "Q-2027-0108",
+  "quote_version": 1,
+  "amended_contract_ref": null,
+  "currency": "EUR",
+  "term_months": 24,
+  "booked_arr": "56380.00",
+  "acv": "56380.00",
+  "tcv": "112760.00",
+  "concession_value": "0.00",
+  "arr_schedule": [
+    "56380.00",
+    "56380.00"
+  ]
+}

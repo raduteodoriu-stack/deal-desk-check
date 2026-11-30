@@ -1,0 +1,13 @@
+{
+  "account_ref": "ACC-1010",
+  "legal_name": "Biocomputación Ficticia Guadalquivir, S.L.",
+  "vat_id": "ESB41896502",
+  "country": "ES",
+  "address": "Calle Ficticia 21, 41001 Sevilla, Spain",
+  "billing_contact": {
+    "name": "Rocío Carmona Vela",
+    "email": "facturas@guadalquivir-bio.example"
+  },
+  "academic_verified": false,
+  "contracts": []
+}

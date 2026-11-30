@@ -1,0 +1,13 @@
+{
+  "account_ref": "ACC-1001",
+  "legal_name": "Centro Ficticio de Bioinformática Duero, S.L.",
+  "vat_id": "ESB47210583",
+  "country": "ES",
+  "address": "Calle Ficticia 12, 47001 Valladolid, Spain",
+  "billing_contact": {
+    "name": "Marta Ibarra Solís",
+    "email": "facturacion@duero-bio.example"
+  },
+  "academic_verified": false,
+  "contracts": []
+}

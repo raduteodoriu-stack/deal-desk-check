@@ -1,0 +1,13 @@
+{
+  "account_ref": "ACC-1004",
+  "legal_name": "Instituto Fictício de Biologia Mondego, Lda.",
+  "vat_id": "PT508214636",
+  "country": "PT",
+  "address": "Rua Fictícia 7, 3000-001 Coimbra, Portugal",
+  "billing_contact": {
+    "name": "Rita Albuquerque",
+    "email": "faturacao@mondego-bio.example"
+  },
+  "academic_verified": false,
+  "contracts": []
+}

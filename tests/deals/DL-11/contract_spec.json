@@ -1,0 +1,136 @@
+{
+  "deal_id": "DL-11",
+  "template_version": "standard_v1",
+  "playbook_version": "v1",
+  "rules_version": "1.4",
+  "contract_number": "CT-2027-0111",
+  "clause_variants": {
+    "CL-PTY-01": "standard",
+    "CL-REF-01": "standard",
+    "CL-TRM-01": "standard",
+    "CL-ORD-01": "standard",
+    "CL-CUR-01": "standard",
+    "CL-PAY-01": "standard",
+    "CL-BIL-01": "standard",
+    "CL-REN-01": "standard",
+    "CL-UPL-01": "standard",
+    "CL-OPT-01": "absent",
+    "CL-CRD-01": "CL-CRD-01.rollover",
+    "CL-BON-01": "absent",
+    "CL-OVG-01": "standard",
+    "CL-LIA-01": "standard",
+    "CL-LAW-01": "CL-LAW-01.es",
+    "CL-DPA-01": "standard",
+    "CL-GEN-01": "standard",
+    "CL-SIG-01": "standard"
+  },
+  "slot_values": {
+    "vendor_legal_name": "MoP Cloud, S.L.",
+    "customer_legal_name": "Calcul Scientifique Fictif Seine SAS",
+    "customer_vat_id": "FR52384071965",
+    "customer_address": "18 boulevard Fictif, 75013 Paris, France",
+    "quote_number": "Q-2027-0111",
+    "quote_version": 1,
+    "start_date": "2027-09-01",
+    "end_date": "2030-08-31",
+    "term_months": 36,
+    "currency": "EUR",
+    "order_lines": [
+      {
+        "line_no": 1,
+        "sku": "PLT-ENT-SH",
+        "description": "Enterprise platform, self-hosted",
+        "contract_year": 1,
+        "quantity": 1,
+        "net_amount": "64800.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 2,
+        "sku": "CMP-CRED",
+        "description": "Committed compute credits",
+        "contract_year": 1,
+        "quantity": 150000,
+        "net_amount": "142500.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 3,
+        "sku": "PLT-ENT-SH",
+        "description": "Enterprise platform, self-hosted",
+        "contract_year": 2,
+        "quantity": 1,
+        "net_amount": "64800.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 4,
+        "sku": "CMP-CRED",
+        "description": "Committed compute credits",
+        "contract_year": 2,
+        "quantity": 150000,
+        "net_amount": "142500.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 5,
+        "sku": "PLT-ENT-SH",
+        "description": "Enterprise platform, self-hosted",
+        "contract_year": 3,
+        "quantity": 1,
+        "net_amount": "64800.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 6,
+        "sku": "CMP-CRED",
+        "description": "Committed compute credits",
+        "contract_year": 3,
+        "quantity": 150000,
+        "net_amount": "142500.00",
+        "free_months": 0
+      }
+    ],
+    "payment_terms_days": 30,
+    "billing_frequency": "annual_in_advance",
+    "auto_renewal": true,
+    "non_renewal_notice_days": 60,
+    "uplift_cap_pct": "6",
+    "uplift_cap_cycles": 1,
+    "credits_per_year": [
+      150000,
+      150000,
+      150000
+    ],
+    "credit_rollover_pct": "20",
+    "bonus_credits_per_year": null,
+    "overage_rate": "1.20",
+    "liability_cap_months": 12,
+    "opt_out_month": null,
+    "opt_out_notice_days": null,
+    "governing_law": "Spain",
+    "signatures": {
+      "customer": {
+        "name": "Antoine Leclerc",
+        "title": "Directeur Général",
+        "date": "2027-08-16"
+      },
+      "vendor": {
+        "name": "Daniel Roca Puig",
+        "title": "Head of Revenue Operations, MoP Cloud, S.L.",
+        "date": "2027-08-17"
+      }
+    },
+    "page_count": 6
+  },
+  "planted_error": {
+    "rule": "C-15",
+    "type": "clause_text",
+    "clause_id": "CL-OPT-01",
+    "field": "opt_out_present",
+    "quote_value": "no opt-out",
+    "contract_value": "opt-out at end of year 1, 30 days' notice",
+    "text": "The Customer may terminate this Agreement for convenience at the end of the first Contract Year by giving MoP Cloud 30 days' written notice.",
+    "description": "An early-termination clause is inserted (CL-OPT-01 is absent in the clean contract); the quote has no approved opt-out"
+  }
+}

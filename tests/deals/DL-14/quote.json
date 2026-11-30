@@ -1,0 +1,197 @@
+{
+  "quote_number": "Q-2027-0114",
+  "version": 1,
+  "quote_date": "2027-11-08",
+  "valid_until": "2027-12-08",
+  "start_date": "2027-12-01",
+  "end_date": "2030-11-30",
+  "term_months": 36,
+  "currency": "EUR",
+  "deal_type": "new",
+  "account_ref": "ACC-1014",
+  "payment_terms_days": 30,
+  "billing_frequency": "annual_in_advance",
+  "amended_contract_ref": null,
+  "non_standard_terms": {
+    "auto_renewal": true,
+    "non_renewal_notice_days": 60,
+    "renewal_uplift": {
+      "cap_pct": "6",
+      "basis": "cpi_plus",
+      "cpi_plus_pp": "2",
+      "cycles": 1,
+      "applies_to": [
+        "platform",
+        "support"
+      ]
+    },
+    "opt_out": {
+      "at_month": 24,
+      "notice_days": 90
+    },
+    "credit_rollover_pct": "0",
+    "liability_cap_months": 12,
+    "uncapped_liability": false,
+    "mfn": false,
+    "custom_sla_credits": false,
+    "custom_data_residency": false,
+    "governing_law": "Spain"
+  },
+  "lines": [
+    {
+      "line_no": 1,
+      "sku": "PLT-PRO",
+      "contract_year": 1,
+      "quantity": 1,
+      "list_price": "12000.00",
+      "applicable_list": "12000.00",
+      "discount_pct": "5",
+      "net_amount": "11400.00",
+      "discount_approved_by": "CPQ auto-approval",
+      "cpq_approval_ref": "CPQ-APR-0114",
+      "free_months": 0,
+      "bonus": false
+    },
+    {
+      "line_no": 2,
+      "sku": "PLT-PRO-USER",
+      "contract_year": 1,
+      "quantity": 15,
+      "list_price": "900.00",
+      "applicable_list": "900.00",
+      "discount_pct": "5",
+      "net_amount": "12825.00",
+      "discount_approved_by": "CPQ auto-approval",
+      "cpq_approval_ref": "CPQ-APR-0114",
+      "free_months": 0,
+      "bonus": false
+    },
+    {
+      "line_no": 3,
+      "sku": "CMP-CRED",
+      "contract_year": 1,
+      "quantity": 30000,
+      "list_price": "1.00",
+      "applicable_list": "1.00",
+      "discount_pct": "0",
+      "net_amount": "30000.00",
+      "discount_approved_by": null,
+      "cpq_approval_ref": null,
+      "free_months": 0,
+      "bonus": false
+    },
+    {
+      "line_no": 4,
+      "sku": "PLT-PRO",
+      "contract_year": 2,
+      "quantity": 1,
+      "list_price": "12000.00",
+      "applicable_list": "12000.00",
+      "discount_pct": "5",
+      "net_amount": "11400.00",
+      "discount_approved_by": "CPQ auto-approval",
+      "cpq_approval_ref": "CPQ-APR-0114",
+      "free_months": 0,
+      "bonus": false
+    },
+    {
+      "line_no": 5,
+      "sku": "PLT-PRO-USER",
+      "contract_year": 2,
+      "quantity": 15,
+      "list_price": "900.00",
+      "applicable_list": "900.00",
+      "discount_pct": "5",
+      "net_amount": "12825.00",
+      "discount_approved_by": "CPQ auto-approval",
+      "cpq_approval_ref": "CPQ-APR-0114",
+      "free_months": 0,
+      "bonus": false
+    },
+    {
+      "line_no": 6,
+      "sku": "CMP-CRED",
+      "contract_year": 2,
+      "quantity": 30000,
+      "list_price": "1.00",
+      "applicable_list": "1.00",
+      "discount_pct": "0",
+      "net_amount": "30000.00",
+      "discount_approved_by": null,
+      "cpq_approval_ref": null,
+      "free_months": 0,
+      "bonus": false
+    },
+    {
+      "line_no": 7,
+      "sku": "PLT-PRO",
+      "contract_year": 3,
+      "quantity": 1,
+      "list_price": "12000.00",
+      "applicable_list": "12000.00",
+      "discount_pct": "5",
+      "net_amount": "11400.00",
+      "discount_approved_by": "CPQ auto-approval",
+      "cpq_approval_ref": "CPQ-APR-0114",
+      "free_months": 0,
+      "bonus": false
+    },
+    {
+      "line_no": 8,
+      "sku": "PLT-PRO-USER",
+      "contract_year": 3,
+      "quantity": 15,
+      "list_price": "900.00",
+      "applicable_list": "900.00",
+      "discount_pct": "5",
+      "net_amount": "12825.00",
+      "discount_approved_by": "CPQ auto-approval",
+      "cpq_approval_ref": "CPQ-APR-0114",
+      "free_months": 0,
+      "bonus": false
+    },
+    {
+      "line_no": 9,
+      "sku": "CMP-CRED",
+      "contract_year": 3,
+      "quantity": 30000,
+      "list_price": "1.00",
+      "applicable_list": "1.00",
+      "discount_pct": "0",
+      "net_amount": "30000.00",
+      "discount_approved_by": null,
+      "cpq_approval_ref": null,
+      "free_months": 0,
+      "bonus": false
+    }
+  ],
+  "approvals": [
+    {
+      "role": "Deal Desk",
+      "rules": [
+        "A-04"
+      ],
+      "status": "Approved",
+      "quote_version": 1,
+      "approved_on": "2027-11-09"
+    },
+    {
+      "role": "CFO",
+      "rules": [
+        "N-07"
+      ],
+      "status": "Approved",
+      "quote_version": 1,
+      "approved_on": "2027-11-10"
+    },
+    {
+      "role": "Legal",
+      "rules": [
+        "N-07"
+      ],
+      "status": "Approved",
+      "quote_version": 1,
+      "approved_on": "2027-11-10"
+    }
+  ]
+}

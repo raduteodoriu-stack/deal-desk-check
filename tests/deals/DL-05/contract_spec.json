@@ -1,0 +1,136 @@
+{
+  "deal_id": "DL-05",
+  "template_version": "standard_v1",
+  "playbook_version": "v1",
+  "rules_version": "1.4",
+  "contract_number": "CT-2027-0105",
+  "clause_variants": {
+    "CL-PTY-01": "standard",
+    "CL-REF-01": "standard",
+    "CL-TRM-01": "standard",
+    "CL-ORD-01": "standard",
+    "CL-CUR-01": "standard",
+    "CL-PAY-01": "standard",
+    "CL-BIL-01": "standard",
+    "CL-REN-01": "standard",
+    "CL-UPL-01": "standard",
+    "CL-OPT-01": "absent",
+    "CL-CRD-01": "standard",
+    "CL-BON-01": "absent",
+    "CL-OVG-01": "standard",
+    "CL-LIA-01": "standard",
+    "CL-LAW-01": "CL-LAW-01.es",
+    "CL-DPA-01": "standard",
+    "CL-GEN-01": "standard",
+    "CL-SIG-01": "standard"
+  },
+  "slot_values": {
+    "vendor_legal_name": "MoP Cloud, S.L.",
+    "customer_legal_name": "Plataforma Ficticia de Proteómica Ebro, S.A.",
+    "customer_vat_id": "ESA50981326",
+    "customer_address": "Avenida Ficticia 40, 50001 Zaragoza, Spain",
+    "quote_number": "Q-2027-0105",
+    "quote_version": 1,
+    "start_date": "2027-03-01",
+    "end_date": "2030-02-28",
+    "term_months": 36,
+    "currency": "EUR",
+    "order_lines": [
+      {
+        "line_no": 1,
+        "sku": "PLT-ENT-SH",
+        "description": "Enterprise platform, self-hosted",
+        "contract_year": 1,
+        "quantity": 1,
+        "net_amount": "54000.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 2,
+        "sku": "PLT-ENT-SH",
+        "description": "Enterprise platform, self-hosted",
+        "contract_year": 2,
+        "quantity": 1,
+        "net_amount": "54000.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 3,
+        "sku": "PLT-ENT-SH",
+        "description": "Enterprise platform, self-hosted",
+        "contract_year": 3,
+        "quantity": 1,
+        "net_amount": "54000.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 4,
+        "sku": "CMP-CRED",
+        "description": "Committed compute credits",
+        "contract_year": 1,
+        "quantity": 100000,
+        "net_amount": "95000.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 5,
+        "sku": "CMP-CRED",
+        "description": "Committed compute credits",
+        "contract_year": 2,
+        "quantity": 150000,
+        "net_amount": "142500.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 6,
+        "sku": "CMP-CRED",
+        "description": "Committed compute credits",
+        "contract_year": 3,
+        "quantity": 200000,
+        "net_amount": "171000.00",
+        "free_months": 0
+      }
+    ],
+    "payment_terms_days": 30,
+    "billing_frequency": "annual_in_advance",
+    "auto_renewal": true,
+    "non_renewal_notice_days": 60,
+    "uplift_cap_pct": "6",
+    "uplift_cap_cycles": 1,
+    "credits_per_year": [
+      100000,
+      150000,
+      200000
+    ],
+    "credit_rollover_pct": "0",
+    "bonus_credits_per_year": null,
+    "overage_rate": "1.20",
+    "liability_cap_months": 12,
+    "opt_out_month": null,
+    "opt_out_notice_days": null,
+    "governing_law": "Spain",
+    "signatures": {
+      "customer": {
+        "name": "Beatriz Campos Urrutia",
+        "title": "Consejera Delegada",
+        "date": "2027-02-22"
+      },
+      "vendor": {
+        "name": "Daniel Roca Puig",
+        "title": "Head of Revenue Operations, MoP Cloud, S.L.",
+        "date": "2027-02-23"
+      }
+    },
+    "page_count": 6
+  },
+  "planted_error": {
+    "rule": "C-08",
+    "type": "slot_value",
+    "clause_id": "CL-ORD-01",
+    "field": "order_lines[CMP-CRED, year 3].net_amount",
+    "quote_value": "171000.00",
+    "contract_value": "180000.00",
+    "text": null,
+    "description": "Order form shows year-3 credits at the tier price only (200,000 x 0.90 = 180,000.00) instead of the quoted 171,000.00"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "account_ref": "ACC-1009",
+  "legal_name": "Institut Fictif de Recherche Rhône SAS",
+  "vat_id": "FR09417250836",
+  "country": "FR",
+  "address": "30 quai Fictif, 69002 Lyon, France",
+  "billing_contact": {
+    "name": "Mathieu Garnier",
+    "email": "achats@rhone-recherche.example"
+  },
+  "academic_verified": false,
+  "contracts": []
+}

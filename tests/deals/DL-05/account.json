@@ -1,0 +1,13 @@
+{
+  "account_ref": "ACC-1005",
+  "legal_name": "Plataforma Ficticia de Proteómica Ebro, S.A.",
+  "vat_id": "ESA50981326",
+  "country": "ES",
+  "address": "Avenida Ficticia 40, 50001 Zaragoza, Spain",
+  "billing_contact": {
+    "name": "Sergio Lahoz Gil",
+    "email": "cuentas@ebro-proteomica.example"
+  },
+  "academic_verified": false,
+  "contracts": []
+}

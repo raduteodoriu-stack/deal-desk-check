@@ -1,0 +1,88 @@
+{
+  "case_id": "QT-03",
+  "rules_version": "1.4",
+  "quote": {
+    "quote_number": "Q-2027-0203",
+    "version": 1,
+    "quote_date": "2027-03-15",
+    "valid_until": "2027-04-14",
+    "start_date": "2027-04-01",
+    "end_date": "2028-03-31",
+    "term_months": 12,
+    "currency": "EUR",
+    "deal_type": "new",
+    "account_ref": "ACC-2003",
+    "payment_terms_days": 30,
+    "billing_frequency": "annual_in_advance",
+    "amended_contract_ref": null,
+    "non_standard_terms": {
+      "auto_renewal": true,
+      "non_renewal_notice_days": 60,
+      "renewal_uplift": {
+        "cap_pct": "6",
+        "basis": "cpi_plus",
+        "cpi_plus_pp": "2",
+        "cycles": 1,
+        "applies_to": [
+          "platform",
+          "support"
+        ]
+      },
+      "opt_out": {
+        "at_month": 6,
+        "notice_days": 90
+      },
+      "credit_rollover_pct": "0",
+      "liability_cap_months": 12,
+      "uncapped_liability": false,
+      "mfn": false,
+      "custom_sla_credits": false,
+      "custom_data_residency": false,
+      "governing_law": "Spain"
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "sku": "PLT-PRO",
+        "contract_year": 1,
+        "quantity": 1,
+        "list_price": "12000.00",
+        "applicable_list": "12000.00",
+        "discount_pct": "0",
+        "net_amount": "12000.00",
+        "discount_approved_by": null,
+        "cpq_approval_ref": null,
+        "free_months": 0,
+        "bonus": false
+      },
+      {
+        "line_no": 2,
+        "sku": "CMP-CRED",
+        "contract_year": 1,
+        "quantity": 10000,
+        "list_price": "1.00",
+        "applicable_list": "1.00",
+        "discount_pct": "0",
+        "net_amount": "10000.00",
+        "discount_approved_by": null,
+        "cpq_approval_ref": null,
+        "free_months": 0,
+        "bonus": false
+      }
+    ],
+    "approvals": []
+  },
+  "account": {
+    "account_ref": "ACC-2003",
+    "legal_name": "Laboratoire Fictif d'Imagerie Vienne SAS",
+    "vat_id": "FR38602719485",
+    "country": "FR",
+    "address": "7 place Fictive, 86000 Poitiers, France",
+    "billing_contact": {
+      "name": "Hugo Bernier",
+      "email": "compta@vienne-imagerie.example"
+    },
+    "academic_verified": false,
+    "contracts": []
+  }
+}

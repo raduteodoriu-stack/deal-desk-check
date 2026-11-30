@@ -1,0 +1,13 @@
+{
+  "account_ref": "ACC-1006",
+  "legal_name": "Biotech Fictive Garonne SARL",
+  "vat_id": "FR61530284719",
+  "country": "FR",
+  "address": "5 allée Fictive, 31000 Toulouse, France",
+  "billing_contact": {
+    "name": "Julien Ferrand",
+    "email": "factures@garonne-biotech.example"
+  },
+  "academic_verified": false,
+  "contracts": []
+}

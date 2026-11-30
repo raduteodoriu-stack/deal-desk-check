@@ -1,0 +1,13 @@
+{
+  "account_ref": "ACC-1012",
+  "legal_name": "Análisis Genómico Ficticio Júcar, S.L.",
+  "vat_id": "ESB46723190",
+  "country": "ES",
+  "address": "Calle Ficticia 9, 46001 Valencia, Spain",
+  "billing_contact": {
+    "name": "Vicente Llorens Mas",
+    "email": "proveedores@jucar-genomico.example"
+  },
+  "academic_verified": false,
+  "contracts": []
+}

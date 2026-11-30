@@ -1,0 +1,13 @@
+{
+  "account_ref": "ACC-1011",
+  "legal_name": "Calcul Scientifique Fictif Seine SAS",
+  "vat_id": "FR52384071965",
+  "country": "FR",
+  "address": "18 boulevard Fictif, 75013 Paris, France",
+  "billing_contact": {
+    "name": "Camille Roussel",
+    "email": "fournisseurs@seine-calcul.example"
+  },
+  "academic_verified": false,
+  "contracts": []
+}

@@ -1,0 +1,13 @@
+{
+  "account_ref": "ACC-1014",
+  "legal_name": "Laboratorio Ficticio Miño, S.L.U.",
+  "vat_id": "ESB32580914",
+  "country": "ES",
+  "address": "Rúa Ficticia 14, 32001 Ourense, Spain",
+  "billing_contact": {
+    "name": "Xoán Figueiras Pazos",
+    "email": "contabilidade@mino-lab.example"
+  },
+  "academic_verified": false,
+  "contracts": []
+}

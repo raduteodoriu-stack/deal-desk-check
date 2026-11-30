@@ -1,0 +1,13 @@
+{
+  "account_ref": "ACC-1008",
+  "legal_name": "Centro Fictício de Genómica Douro, S.A.",
+  "vat_id": "PT507391248",
+  "country": "PT",
+  "address": "Avenida Fictícia 88, 4000-001 Porto, Portugal",
+  "billing_contact": {
+    "name": "Tiago Mesquita",
+    "email": "contas@douro-genomica.example"
+  },
+  "academic_verified": false,
+  "contracts": []
+}

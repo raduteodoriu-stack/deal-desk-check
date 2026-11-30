@@ -1,0 +1,86 @@
+{
+  "case_id": "QT-14",
+  "rules_version": "1.4",
+  "quote": {
+    "quote_number": "Q-2027-0214",
+    "version": 1,
+    "quote_date": "2027-09-06",
+    "valid_until": "2027-10-06",
+    "start_date": "2027-10-01",
+    "end_date": "2028-09-30",
+    "term_months": 12,
+    "currency": "EUR",
+    "deal_type": "renewal",
+    "account_ref": "ACC-2014",
+    "payment_terms_days": 30,
+    "billing_frequency": "annual_in_advance",
+    "amended_contract_ref": "CT-QT14-C",
+    "non_standard_terms": {
+      "auto_renewal": true,
+      "non_renewal_notice_days": 75,
+      "renewal_uplift": {
+        "cap_pct": "6",
+        "basis": "cpi_plus",
+        "cpi_plus_pp": "2",
+        "cycles": 1,
+        "applies_to": [
+          "platform",
+          "support"
+        ]
+      },
+      "opt_out": null,
+      "credit_rollover_pct": "0",
+      "liability_cap_months": 12,
+      "uncapped_liability": false,
+      "mfn": false,
+      "custom_sla_credits": false,
+      "custom_data_residency": false,
+      "governing_law": "Spain"
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "sku": "CMP-CRED",
+        "contract_year": 1,
+        "quantity": 60000,
+        "list_price": "1.00",
+        "applicable_list": "0.95",
+        "discount_pct": "0",
+        "net_amount": "57000.00",
+        "discount_approved_by": null,
+        "cpq_approval_ref": null,
+        "free_months": 0,
+        "bonus": false
+      }
+    ],
+    "approvals": []
+  },
+  "account": {
+    "account_ref": "ACC-2014",
+    "legal_name": "Institut Fictif de Génomique Marne SAS",
+    "vat_id": "FR46375918204",
+    "country": "FR",
+    "address": "14 avenue Fictive, 51100 Reims, France",
+    "billing_contact": {
+      "name": "Nicolas Petit",
+      "email": "factures@marne-genomique.example"
+    },
+    "academic_verified": false,
+    "contracts": [
+      {
+        "contract_ref": "CT-QT14-C",
+        "platform_sku": "PLT-ENT-CLD",
+        "start_date": "2025-02-01",
+        "end_date": "2028-01-31",
+        "status": "Active"
+      },
+      {
+        "contract_ref": "CT-QT14-D",
+        "platform_sku": "PLT-PRO",
+        "start_date": "2027-10-01",
+        "end_date": "2028-09-30",
+        "status": "Draft"
+      }
+    ]
+  }
+}

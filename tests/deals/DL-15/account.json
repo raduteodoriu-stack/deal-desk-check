@@ -1,0 +1,13 @@
+{
+  "account_ref": "ACC-1015",
+  "legal_name": "Bioinformática Fictícia Guadiana, Lda.",
+  "vat_id": "PT506148293",
+  "country": "PT",
+  "address": "Rua Fictícia 31, 7000-001 Évora, Portugal",
+  "billing_contact": {
+    "name": "Joana Teixeira",
+    "email": "faturas@guadiana-bio.example"
+  },
+  "academic_verified": false,
+  "contracts": []
+}

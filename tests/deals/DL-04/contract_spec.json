@@ -1,0 +1,104 @@
+{
+  "deal_id": "DL-04",
+  "template_version": "standard_v1",
+  "playbook_version": "v1",
+  "rules_version": "1.4",
+  "contract_number": "CT-2027-0104",
+  "clause_variants": {
+    "CL-PTY-01": "standard",
+    "CL-REF-01": "standard",
+    "CL-TRM-01": "standard",
+    "CL-ORD-01": "standard",
+    "CL-CUR-01": "standard",
+    "CL-PAY-01": "standard",
+    "CL-BIL-01": "standard",
+    "CL-REN-01": "standard",
+    "CL-UPL-01": "standard",
+    "CL-OPT-01": "absent",
+    "CL-CRD-01": "standard",
+    "CL-BON-01": "absent",
+    "CL-OVG-01": "standard",
+    "CL-LIA-01": "standard",
+    "CL-LAW-01": "CL-LAW-01.es",
+    "CL-DPA-01": "standard",
+    "CL-GEN-01": "standard",
+    "CL-SIG-01": "standard"
+  },
+  "slot_values": {
+    "vendor_legal_name": "MoP Cloud, S.L.",
+    "customer_legal_name": "Instituto Fictício de Biologia Mondego, Lda.",
+    "customer_vat_id": "PT508214636",
+    "customer_address": "Rua Fictícia 7, 3000-001 Coimbra, Portugal",
+    "quote_number": "Q-2027-0104",
+    "quote_version": 1,
+    "start_date": "2027-05-01",
+    "end_date": "2028-04-30",
+    "term_months": 12,
+    "currency": "EUR",
+    "order_lines": [
+      {
+        "line_no": 1,
+        "sku": "PLT-PRO",
+        "description": "Cloud Pro platform",
+        "contract_year": 1,
+        "quantity": 1,
+        "net_amount": "9840.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 2,
+        "sku": "CMP-CRED",
+        "description": "Committed compute credits",
+        "contract_year": 1,
+        "quantity": 25000,
+        "net_amount": "25000.00",
+        "free_months": 0
+      }
+    ],
+    "payment_terms_days": 30,
+    "billing_frequency": "annual_in_advance",
+    "auto_renewal": true,
+    "non_renewal_notice_days": 60,
+    "uplift_cap_pct": "6",
+    "uplift_cap_cycles": 1,
+    "credits_per_year": [
+      25000
+    ],
+    "credit_rollover_pct": "0",
+    "bonus_credits_per_year": null,
+    "overage_rate": "1.20",
+    "liability_cap_months": 12,
+    "opt_out_month": null,
+    "opt_out_notice_days": null,
+    "governing_law": "Spain",
+    "signatures": {
+      "customer": {
+        "name": "Nuno Vasconcelos",
+        "title": "Diretor Executivo",
+        "date": "2027-02-08"
+      },
+      "vendor": {
+        "name": "Daniel Roca Puig",
+        "title": "Head of Revenue Operations, MoP Cloud, S.L.",
+        "date": "2027-02-09"
+      }
+    },
+    "page_count": 6
+  },
+  "planted_error": {
+    "rule": "C-05",
+    "type": "slot_value",
+    "clause_id": "CL-TRM-01",
+    "field": "start_date",
+    "quote_value": "2027-05-01",
+    "contract_value": "2027-06-01",
+    "also_changes": {
+      "end_date": {
+        "quote_value": "2028-04-30",
+        "contract_value": "2028-05-31"
+      }
+    },
+    "text": null,
+    "description": "Contract term starts one month later than the quote (1 June 2027) and ends 31 May 2028; term months still 12"
+  }
+}

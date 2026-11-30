@@ -1,0 +1,13 @@
+{
+  "account_ref": "ACC-1002",
+  "legal_name": "Universidad Ficticia del Segura",
+  "vat_id": "ESQ3012457D",
+  "country": "ES",
+  "address": "Campus Ficticio s/n, 30001 Murcia, Spain",
+  "billing_contact": {
+    "name": "Andrés Molina Paredes",
+    "email": "compras@segura-uni.example"
+  },
+  "academic_verified": true,
+  "contracts": []
+}

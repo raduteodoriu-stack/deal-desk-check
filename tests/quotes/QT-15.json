@@ -1,0 +1,86 @@
+{
+  "case_id": "QT-15",
+  "rules_version": "1.4",
+  "quote": {
+    "quote_number": "Q-2027-0215",
+    "version": 1,
+    "quote_date": "2027-11-08",
+    "valid_until": "2027-12-08",
+    "start_date": "2027-12-01",
+    "end_date": "2028-02-29",
+    "term_months": 3,
+    "currency": "EUR",
+    "deal_type": "expansion",
+    "account_ref": "ACC-2015",
+    "payment_terms_days": 30,
+    "billing_frequency": "annual_in_advance",
+    "amended_contract_ref": null,
+    "non_standard_terms": {
+      "auto_renewal": true,
+      "non_renewal_notice_days": 60,
+      "renewal_uplift": {
+        "cap_pct": "6",
+        "basis": "cpi_plus",
+        "cpi_plus_pp": "2",
+        "cycles": 1,
+        "applies_to": [
+          "platform",
+          "support"
+        ]
+      },
+      "opt_out": null,
+      "credit_rollover_pct": "0",
+      "liability_cap_months": 12,
+      "uncapped_liability": false,
+      "mfn": false,
+      "custom_sla_credits": false,
+      "custom_data_residency": false,
+      "governing_law": "Spain"
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "sku": "CMP-CRED",
+        "contract_year": 1,
+        "quantity": 12500,
+        "list_price": "1.00",
+        "applicable_list": "1.00",
+        "discount_pct": "0",
+        "net_amount": "12500.00",
+        "discount_approved_by": null,
+        "cpq_approval_ref": null,
+        "free_months": 0,
+        "bonus": false
+      }
+    ],
+    "approvals": []
+  },
+  "account": {
+    "account_ref": "ACC-2015",
+    "legal_name": "Biociencias Ficticias Bidasoa, S.L.",
+    "vat_id": "ESB20573981",
+    "country": "ES",
+    "address": "Calle Ficticia 15, 20001 San Sebastián, Spain",
+    "billing_contact": {
+      "name": "Ane Etxeberria Lasa",
+      "email": "fakturazioa@bidasoa-bio.example"
+    },
+    "academic_verified": false,
+    "contracts": [
+      {
+        "contract_ref": "CT-QT15-A",
+        "platform_sku": "PLT-PRO",
+        "start_date": "2027-03-01",
+        "end_date": "2028-02-29",
+        "status": "Active"
+      },
+      {
+        "contract_ref": "CT-QT15-B",
+        "platform_sku": "PLT-ENT-SH",
+        "start_date": "2027-06-01",
+        "end_date": "2029-05-31",
+        "status": "Active"
+      }
+    ]
+  }
+}

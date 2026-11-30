@@ -1,0 +1,86 @@
+{
+  "case_id": "QT-13",
+  "rules_version": "1.4",
+  "quote": {
+    "quote_number": "Q-2027-0213",
+    "version": 1,
+    "quote_date": "2027-12-06",
+    "valid_until": "2028-01-05",
+    "start_date": "2028-01-01",
+    "end_date": "2028-12-31",
+    "term_months": 12,
+    "currency": "EUR",
+    "deal_type": "expansion",
+    "account_ref": "ACC-2013",
+    "payment_terms_days": 30,
+    "billing_frequency": "annual_in_advance",
+    "amended_contract_ref": "CT-QT13-B",
+    "non_standard_terms": {
+      "auto_renewal": true,
+      "non_renewal_notice_days": 45,
+      "renewal_uplift": {
+        "cap_pct": "6",
+        "basis": "cpi_plus",
+        "cpi_plus_pp": "2",
+        "cycles": 1,
+        "applies_to": [
+          "platform",
+          "support"
+        ]
+      },
+      "opt_out": null,
+      "credit_rollover_pct": "0",
+      "liability_cap_months": 12,
+      "uncapped_liability": false,
+      "mfn": false,
+      "custom_sla_credits": false,
+      "custom_data_residency": false,
+      "governing_law": "Spain"
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "sku": "CMP-CRED",
+        "contract_year": 1,
+        "quantity": 100000,
+        "list_price": "1.00",
+        "applicable_list": "0.95",
+        "discount_pct": "0",
+        "net_amount": "95000.00",
+        "discount_approved_by": null,
+        "cpq_approval_ref": null,
+        "free_months": 0,
+        "bonus": false
+      }
+    ],
+    "approvals": []
+  },
+  "account": {
+    "account_ref": "ACC-2013",
+    "legal_name": "Grupo Fictício de Ciências da Vida Cávado, S.A.",
+    "vat_id": "PT502946187",
+    "country": "PT",
+    "address": "Rua Fictícia 13, 4700-001 Braga, Portugal",
+    "billing_contact": {
+      "name": "André Lobo",
+      "email": "contas@cavado-ciencias.example"
+    },
+    "academic_verified": false,
+    "contracts": [
+      {
+        "contract_ref": "CT-QT13-A",
+        "platform_sku": "PLT-PRO",
+        "start_date": "2027-04-01",
+        "end_date": "2029-03-31",
+        "status": "Active"
+      },
+      {
+        "contract_ref": "CT-QT13-B",
+        "platform_sku": "PLT-ENT-CLD",
+        "start_date": "2027-01-01",
+        "end_date": "2028-12-31",
+        "status": "Active"
+      }
+    ]
+  }
+}

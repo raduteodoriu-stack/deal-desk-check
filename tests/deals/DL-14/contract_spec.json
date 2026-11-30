@@ -1,0 +1,163 @@
+{
+  "deal_id": "DL-14",
+  "template_version": "standard_v1",
+  "playbook_version": "v1",
+  "rules_version": "1.4",
+  "contract_number": "CT-2027-0114",
+  "clause_variants": {
+    "CL-PTY-01": "standard",
+    "CL-REF-01": "standard",
+    "CL-TRM-01": "standard",
+    "CL-ORD-01": "standard",
+    "CL-CUR-01": "standard",
+    "CL-PAY-01": "standard",
+    "CL-BIL-01": "standard",
+    "CL-REN-01": "standard",
+    "CL-UPL-01": "standard",
+    "CL-OPT-01": "CL-OPT-01.v1",
+    "CL-CRD-01": "standard",
+    "CL-BON-01": "absent",
+    "CL-OVG-01": "standard",
+    "CL-LIA-01": "standard",
+    "CL-LAW-01": "CL-LAW-01.es",
+    "CL-DPA-01": "standard",
+    "CL-GEN-01": "standard",
+    "CL-SIG-01": "standard"
+  },
+  "slot_values": {
+    "vendor_legal_name": "MoP Cloud, S.L.",
+    "customer_legal_name": "Laboratorio Ficticio Miño, S.L.U.",
+    "customer_vat_id": "ESB32580914",
+    "customer_address": "Rúa Ficticia 14, 32001 Ourense, Spain",
+    "quote_number": "Q-2027-0114",
+    "quote_version": 1,
+    "start_date": "2027-12-01",
+    "end_date": "2030-11-30",
+    "term_months": 36,
+    "currency": "EUR",
+    "order_lines": [
+      {
+        "line_no": 1,
+        "sku": "PLT-PRO",
+        "description": "Cloud Pro platform",
+        "contract_year": 1,
+        "quantity": 1,
+        "net_amount": "11400.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 2,
+        "sku": "PLT-PRO-USER",
+        "description": "Additional Pro user",
+        "contract_year": 1,
+        "quantity": 15,
+        "net_amount": "12825.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 3,
+        "sku": "CMP-CRED",
+        "description": "Committed compute credits",
+        "contract_year": 1,
+        "quantity": 30000,
+        "net_amount": "30000.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 4,
+        "sku": "PLT-PRO",
+        "description": "Cloud Pro platform",
+        "contract_year": 2,
+        "quantity": 1,
+        "net_amount": "11400.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 5,
+        "sku": "PLT-PRO-USER",
+        "description": "Additional Pro user",
+        "contract_year": 2,
+        "quantity": 15,
+        "net_amount": "12825.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 6,
+        "sku": "CMP-CRED",
+        "description": "Committed compute credits",
+        "contract_year": 2,
+        "quantity": 30000,
+        "net_amount": "30000.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 7,
+        "sku": "PLT-PRO",
+        "description": "Cloud Pro platform",
+        "contract_year": 3,
+        "quantity": 1,
+        "net_amount": "11400.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 8,
+        "sku": "PLT-PRO-USER",
+        "description": "Additional Pro user",
+        "contract_year": 3,
+        "quantity": 15,
+        "net_amount": "12825.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 9,
+        "sku": "CMP-CRED",
+        "description": "Committed compute credits",
+        "contract_year": 3,
+        "quantity": 30000,
+        "net_amount": "30000.00",
+        "free_months": 0
+      }
+    ],
+    "payment_terms_days": 30,
+    "billing_frequency": "annual_in_advance",
+    "auto_renewal": true,
+    "non_renewal_notice_days": 60,
+    "uplift_cap_pct": "6",
+    "uplift_cap_cycles": 1,
+    "credits_per_year": [
+      30000,
+      30000,
+      30000
+    ],
+    "credit_rollover_pct": "0",
+    "bonus_credits_per_year": null,
+    "overage_rate": "1.20",
+    "liability_cap_months": 12,
+    "opt_out_month": 24,
+    "opt_out_notice_days": 90,
+    "governing_law": "Spain",
+    "signatures": {
+      "customer": {
+        "name": "Noelia Castro Vilar",
+        "title": "Administradora",
+        "date": "2027-11-22"
+      },
+      "vendor": {
+        "name": "Daniel Roca Puig",
+        "title": "Head of Revenue Operations, MoP Cloud, S.L.",
+        "date": "2027-11-23"
+      }
+    },
+    "page_count": 6
+  },
+  "planted_error": {
+    "rule": "C-20",
+    "type": "page_removed",
+    "clause_id": null,
+    "field": "page 4",
+    "quote_value": "6 pages",
+    "contract_value": "pages 1, 2, 3, 5, 6",
+    "text": null,
+    "description": "Page 4 of 6 is missing from the signed copy"
+  }
+}

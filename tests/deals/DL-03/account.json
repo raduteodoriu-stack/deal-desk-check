@@ -1,0 +1,13 @@
+{
+  "account_ref": "ACC-1003",
+  "legal_name": "Laboratoire Fictif de Génomique Loire SAS",
+  "vat_id": "FR27845120397",
+  "country": "FR",
+  "address": "12 rue Fictive, 44000 Nantes, France",
+  "billing_contact": {
+    "name": "Claire Dubreuil",
+    "email": "comptabilite@loire-genomique.example"
+  },
+  "academic_verified": false,
+  "contracts": []
+}

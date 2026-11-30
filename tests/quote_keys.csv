@@ -1,0 +1,16 @@
+quote_id,rules_version,expected_valid,expected_blocking_rule,expected_warnings,expected_approvers,expected_segment,expected_booked_arr,expected_acv,expected_tcv,expected_concession_value,notes
+QT-01,1.4,true,,,Deal Desk [A-04] | CFO [N-01],SMB / Mid-Market,22000.00,22000.00,22000.00,0.00,
+QT-02,1.4,false,N-08,,none (not routed),Enterprise,,,,,"Not allowed, not routed"
+QT-03,1.4,false,N-07,,none (not routed),SMB / Mid-Market,,,,,"Not allowed, not routed"
+QT-04,1.4,true,,,Deal Desk [N-05 A-04] | Finance [N-05],Enterprise,107500.00,107500.00,215000.00,0.00,
+QT-05,1.4,true,,,Deal Desk [N-03 A-04] | CFO [N-03],Enterprise,60000.00,60000.00,240000.00,0.00,Key follows the JSON: Deal Desk carries N-03 as well as A-04
+QT-06,1.4,true,,,Deal Desk [N-03 A-04] | CFO [N-02],Enterprise,80000.00,80000.00,120000.00,0.00,"Partial year written as quantity 0.5 of a yearly unit, so Q-11 holds without a rule change"
+QT-07,1.4,true,,,Deal Desk [A-04] | Legal [N-09 N-11],SMB / Mid-Market,22000.00,22000.00,22000.00,0.00,
+QT-08,1.4,false,N-10,,none (not routed),Enterprise,,,,,"Not allowed, not routed"
+QT-09,1.4,true,,,Deal Desk [N-13 A-04] | Finance [N-13] | CFO [A-03] | CRO [A-02],Enterprise,330000.00,330000.00,660000.00,43200.00,"Bonus credits excluded from ARR, ACV and TCV; valued at the applicable list as concession"
+QT-10,1.4,false,Q-08,,none (not routed),SMB / Mid-Market,,,,,"Invalid, not routed"
+QT-11,1.4,false,Q-10,,none (not routed),,,,,,"No Q-rule covers SUP-PREM's requires PLT-PRO, so no extra warning is expected"
+QT-12,1.4,true,,Q-11:2;Q-12:3,none,SMB / Mid-Market,33649.50,33649.50,33649.50,0.00,Valid; warnings only
+QT-13,1.4,true,,,Deal Desk [N-06 A-04],Enterprise,95000.00,95000.00,95000.00,0.00,"Segment from CT-QT13-B only, never an account-wide lookup"
+QT-14,1.4,true,,,none,Enterprise,57000.00,57000.00,57000.00,0.00,Segment from CT-QT14-C only
+QT-15,1.4,false,Q-10,,none (not routed),,,,,,"Invalid, not routed"

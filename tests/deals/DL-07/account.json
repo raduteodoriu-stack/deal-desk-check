@@ -1,0 +1,13 @@
+{
+  "account_ref": "ACC-1007",
+  "legal_name": "Laboratorio Ficticio Tajo, S.L.",
+  "vat_id": "ESB12345678",
+  "country": "ES",
+  "address": "Calle Ficticia 3, 45001 Toledo, Spain",
+  "billing_contact": {
+    "name": "Lucía Benítez Prado",
+    "email": "administracion@tajo-lab.example"
+  },
+  "academic_verified": false,
+  "contracts": []
+}

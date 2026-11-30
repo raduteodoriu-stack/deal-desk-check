@@ -1,0 +1,152 @@
+{
+  "quote_number": "Q-2027-0105",
+  "version": 1,
+  "quote_date": "2027-02-08",
+  "valid_until": "2027-03-10",
+  "start_date": "2027-03-01",
+  "end_date": "2030-02-28",
+  "term_months": 36,
+  "currency": "EUR",
+  "deal_type": "new",
+  "account_ref": "ACC-1005",
+  "payment_terms_days": 30,
+  "billing_frequency": "annual_in_advance",
+  "amended_contract_ref": null,
+  "non_standard_terms": {
+    "auto_renewal": true,
+    "non_renewal_notice_days": 60,
+    "renewal_uplift": {
+      "cap_pct": "6",
+      "basis": "cpi_plus",
+      "cpi_plus_pp": "2",
+      "cycles": 1,
+      "applies_to": [
+        "platform",
+        "support"
+      ]
+    },
+    "opt_out": null,
+    "credit_rollover_pct": "0",
+    "liability_cap_months": 12,
+    "uncapped_liability": false,
+    "mfn": false,
+    "custom_sla_credits": false,
+    "custom_data_residency": false,
+    "governing_law": "Spain"
+  },
+  "lines": [
+    {
+      "line_no": 1,
+      "sku": "PLT-ENT-SH",
+      "contract_year": 1,
+      "quantity": 1,
+      "list_price": "72000.00",
+      "applicable_list": "72000.00",
+      "discount_pct": "25",
+      "net_amount": "54000.00",
+      "discount_approved_by": "VP Sales",
+      "cpq_approval_ref": "CPQ-APR-0105",
+      "free_months": 0,
+      "bonus": false
+    },
+    {
+      "line_no": 2,
+      "sku": "PLT-ENT-SH",
+      "contract_year": 2,
+      "quantity": 1,
+      "list_price": "72000.00",
+      "applicable_list": "72000.00",
+      "discount_pct": "25",
+      "net_amount": "54000.00",
+      "discount_approved_by": "VP Sales",
+      "cpq_approval_ref": "CPQ-APR-0105",
+      "free_months": 0,
+      "bonus": false
+    },
+    {
+      "line_no": 3,
+      "sku": "PLT-ENT-SH",
+      "contract_year": 3,
+      "quantity": 1,
+      "list_price": "72000.00",
+      "applicable_list": "72000.00",
+      "discount_pct": "25",
+      "net_amount": "54000.00",
+      "discount_approved_by": "VP Sales",
+      "cpq_approval_ref": "CPQ-APR-0105",
+      "free_months": 0,
+      "bonus": false
+    },
+    {
+      "line_no": 4,
+      "sku": "CMP-CRED",
+      "contract_year": 1,
+      "quantity": 100000,
+      "list_price": "1.00",
+      "applicable_list": "0.95",
+      "discount_pct": "0",
+      "net_amount": "95000.00",
+      "discount_approved_by": null,
+      "cpq_approval_ref": null,
+      "free_months": 0,
+      "bonus": false
+    },
+    {
+      "line_no": 5,
+      "sku": "CMP-CRED",
+      "contract_year": 2,
+      "quantity": 150000,
+      "list_price": "1.00",
+      "applicable_list": "0.95",
+      "discount_pct": "0",
+      "net_amount": "142500.00",
+      "discount_approved_by": null,
+      "cpq_approval_ref": null,
+      "free_months": 0,
+      "bonus": false
+    },
+    {
+      "line_no": 6,
+      "sku": "CMP-CRED",
+      "contract_year": 3,
+      "quantity": 200000,
+      "list_price": "1.00",
+      "applicable_list": "0.90",
+      "discount_pct": "5",
+      "net_amount": "171000.00",
+      "discount_approved_by": "Deal Desk",
+      "cpq_approval_ref": "CPQ-APR-0105C",
+      "free_months": 0,
+      "bonus": false
+    }
+  ],
+  "approvals": [
+    {
+      "role": "Deal Desk",
+      "rules": [
+        "A-04"
+      ],
+      "status": "Approved",
+      "quote_version": 1,
+      "approved_on": "2027-02-09"
+    },
+    {
+      "role": "CFO",
+      "rules": [
+        "A-03"
+      ],
+      "status": "Approved",
+      "quote_version": 1,
+      "approved_on": "2027-02-10"
+    },
+    {
+      "role": "CRO",
+      "rules": [
+        "A-02"
+      ],
+      "status": "Approved",
+      "quote_version": 1,
+      "approved_on": "2027-02-10"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "deal_id": "DL-01",
+  "template_version": "standard_v1",
+  "playbook_version": "v1",
+  "rules_version": "1.4",
+  "contract_number": "CT-2027-0101",
+  "clause_variants": {
+    "CL-PTY-01": "standard",
+    "CL-REF-01": "standard",
+    "CL-TRM-01": "standard",
+    "CL-ORD-01": "standard",
+    "CL-CUR-01": "standard",
+    "CL-PAY-01": "standard",
+    "CL-BIL-01": "standard",
+    "CL-REN-01": "standard",
+    "CL-UPL-01": "standard",
+    "CL-OPT-01": "absent",
+    "CL-CRD-01": "standard",
+    "CL-BON-01": "absent",
+    "CL-OVG-01": "standard",
+    "CL-LIA-01": "standard",
+    "CL-LAW-01": "CL-LAW-01.es",
+    "CL-DPA-01": "standard",
+    "CL-GEN-01": "standard",
+    "CL-SIG-01": "standard"
+  },
+  "slot_values": {
+    "vendor_legal_name": "MoP Cloud, S.L.",
+    "customer_legal_name": "Centro Ficticio de Bioinformática Duero, S.L.",
+    "customer_vat_id": "ESB47210583",
+    "customer_address": "Calle Ficticia 12, 47001 Valladolid, Spain",
+    "quote_number": "Q-2027-0101",
+    "quote_version": 1,
+    "start_date": "2027-02-01",
+    "end_date": "2030-01-31",
+    "term_months": 36,
+    "currency": "EUR",
+    "order_lines": [
+      {
+        "line_no": 1,
+        "sku": "PLT-ENT-CLD",
+        "description": "Enterprise platform, cloud",
+        "contract_year": 1,
+        "quantity": 1,
+        "net_amount": "51000.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 2,
+        "sku": "PLT-ENT-CLD",
+        "description": "Enterprise platform, cloud",
+        "contract_year": 2,
+        "quantity": 1,
+        "net_amount": "51000.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 3,
+        "sku": "PLT-ENT-CLD",
+        "description": "Enterprise platform, cloud",
+        "contract_year": 3,
+        "quantity": 1,
+        "net_amount": "51000.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 4,
+        "sku": "CMP-CRED",
+        "description": "Committed compute credits",
+        "contract_year": 1,
+        "quantity": 100000,
+        "net_amount": "95000.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 5,
+        "sku": "CMP-CRED",
+        "description": "Committed compute credits",
+        "contract_year": 2,
+        "quantity": 150000,
+        "net_amount": "142500.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 6,
+        "sku": "CMP-CRED",
+        "description": "Committed compute credits",
+        "contract_year": 3,
+        "quantity": 200000,
+        "net_amount": "180000.00",
+        "free_months": 0
+      },
+      {
+        "line_no": 7,
+        "sku": "SVC-ONB",
+        "description": "Onboarding package",
+        "contract_year": 1,
+        "quantity": 1,
+        "net_amount": "8000.00",
+        "free_months": 0
+      }
+    ],
+    "payment_terms_days": 30,
+    "billing_frequency": "annual_in_advance",
+    "auto_renewal": true,
+    "non_renewal_notice_days": 60,
+    "uplift_cap_pct": "6",
+    "uplift_cap_cycles": 1,
+    "credits_per_year": [
+      100000,
+      150000,
+      200000
+    ],
+    "credit_rollover_pct": "0",
+    "bonus_credits_per_year": null,
+    "overage_rate": "1.20",
+    "liability_cap_months": 12,
+    "opt_out_month": null,
+    "opt_out_notice_days": null,
+    "governing_law": "Spain",
+    "signatures": {
+      "customer": {
+        "name": "Javier Ortega Llamas",
+        "title": "Director General",
+        "date": "2027-01-25"
+      },
+      "vendor": {
+        "name": "Daniel Roca Puig",
+        "title": "Head of Revenue Operations, MoP Cloud, S.L.",
+        "date": "2027-01-26"
+      }
+    },
+    "page_count": 6
+  },
+  "planted_error": null
+}
