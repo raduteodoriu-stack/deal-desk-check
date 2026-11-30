@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Academic__c</fullName>
+    <label>Academic Price Book</label>
+    <description>P-12 / Q-08: quotes on this price book need Account.Academic_Verified__c.</description>
+    <inlineHelpText>P-12 / Q-08: quotes on this price book need Account.Academic_Verified__c.</inlineHelpText>
+    <defaultValue>false</defaultValue>
+    <type>Checkbox</type>
+</CustomField>

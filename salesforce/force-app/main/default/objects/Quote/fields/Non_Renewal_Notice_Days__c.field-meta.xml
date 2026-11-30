@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Non_Renewal_Notice_Days__c</fullName>
+    <label>Non-Renewal Notice (days)</label>
+    <description>N-06: standard band by segment (Pro 30-60, Enterprise 60-90).</description>
+    <inlineHelpText>N-06: standard band by segment (Pro 30-60, Enterprise 60-90).</inlineHelpText>
+    <precision>3</precision>
+    <scale>0</scale>
+    <required>false</required>
+    <type>Number</type>
+</CustomField>

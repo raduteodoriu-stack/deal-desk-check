@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MFN__c</fullName>
+    <label>MFN Clause</label>
+    <description>N-09: most-favoured-nation clause, needs Legal.</description>
+    <inlineHelpText>N-09: most-favoured-nation clause, needs Legal.</inlineHelpText>
+    <defaultValue>false</defaultValue>
+    <type>Checkbox</type>
+</CustomField>

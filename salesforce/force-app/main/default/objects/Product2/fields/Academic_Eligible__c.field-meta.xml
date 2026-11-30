@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Academic_Eligible__c</fullName>
+    <label>Academic Eligible</label>
+    <description>P-12: academic factor applies to this SKU.</description>
+    <inlineHelpText>P-12: academic factor applies to this SKU.</inlineHelpText>
+    <defaultValue>false</defaultValue>
+    <type>Checkbox</type>
+</CustomField>

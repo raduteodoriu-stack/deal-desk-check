@@ -23,7 +23,7 @@ As deals get more complex (multi-year terms, step-ups, committed credits, non-st
 | DD-014 | Deterministic pre-check: hash, diff, regex | MVP | Done |
 | DD-007 | LLM extraction for changed clauses | MVP | Done |
 | DD-008 | Comparator & decision | MVP | Done |
-| DD-005 | Salesforce thin slice: gate, approvals, Flows | MVP | Not started |
+| DD-005 | Salesforce thin slice: gate, approvals, Flows | MVP | In progress (source and runbooks built; org steps next) |
 | DD-013 | Portfolio (slim) | MVP | Not started |
 | DD-012 | Claude skills | Post-MVP | Deferred |
 | DD-009 | n8n orchestration | Post-MVP | Deferred |

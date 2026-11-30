@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Uplift_Cap_Pct__c</fullName>
+    <label>Uplift Cap %</label>
+    <description>N-05: renewal uplift cap. Below 5% needs Deal Desk + Finance.</description>
+    <inlineHelpText>N-05: renewal uplift cap. Below 5% needs Deal Desk + Finance.</inlineHelpText>
+    <precision>5</precision>
+    <scale>2</scale>
+    <required>false</required>
+    <type>Percent</type>
+</CustomField>

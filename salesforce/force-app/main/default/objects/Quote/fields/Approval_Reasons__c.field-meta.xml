@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approval_Reasons__c</fullName>
+    <label>Approval Reasons</label>
+    <description>Set by the routing Flow: one line per role with the rules that put it there.</description>
+    <inlineHelpText>Set by the routing Flow: one line per role with the rules that put it there.</inlineHelpText>
+    <length>4000</length>
+    <visibleLines>6</visibleLines>
+    <type>LongTextArea</type>
+</CustomField>

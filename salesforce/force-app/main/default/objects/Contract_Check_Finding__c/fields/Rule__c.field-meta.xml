@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rule__c</fullName>
+    <label>Rule</label>
+    <description>C-rule ID.</description>
+    <inlineHelpText>C-rule ID.</inlineHelpText>
+    <length>10</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

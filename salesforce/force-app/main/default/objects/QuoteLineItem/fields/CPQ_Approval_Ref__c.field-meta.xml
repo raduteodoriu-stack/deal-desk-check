@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CPQ_Approval_Ref__c</fullName>
+    <label>CPQ Approval Ref</label>
+    <description>Q-12: CPQ approval reference (data only).</description>
+    <inlineHelpText>Q-12: CPQ approval reference (data only).</inlineHelpText>
+    <length>40</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Follows_From__c</fullName>
+    <label>Follows From</label>
+    <description>Rule this finding follows from (e.g. C-09 follows from C-08).</description>
+    <inlineHelpText>Rule this finding follows from (e.g. C-09 follows from C-08).</inlineHelpText>
+    <length>40</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

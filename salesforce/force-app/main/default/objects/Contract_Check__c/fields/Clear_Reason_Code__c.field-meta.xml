@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Clear_Reason_Code__c</fullName>
+    <label>Clear Reason Code</label>
+    <description>DD-002 override code. 'other' needs free text.</description>
+    <inlineHelpText>DD-002 override code. 'other' needs free text.</inlineHelpText>
+    <required>false</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>customer_amendment_pending</fullName>
+                <default>false</default>
+                <label>customer_amendment_pending</label>
+            </value>
+            <value>
+                <fullName>approved_post_signature</fullName>
+                <default>false</default>
+                <label>approved_post_signature</label>
+            </value>
+            <value>
+                <fullName>extraction_error</fullName>
+                <default>false</default>
+                <label>extraction_error</label>
+            </value>
+            <value>
+                <fullName>policy_exception_cfo</fullName>
+                <default>false</default>
+                <label>policy_exception_cfo</label>
+            </value>
+            <value>
+                <fullName>other</fullName>
+                <default>false</default>
+                <label>other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <type>Picklist</type>
+    <trackHistory>true</trackHistory>
+</CustomField>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DD_Block_N07</fullName>
+    <active>true</active>
+    <description>N-07 (block / not allowed): the quote can't leave Draft while Blocking_Rule__c = N-07. The condition lives in the Blocking_Rule__c formula (or the routing Flow for Q-10 / N-13), so drafts show the problem and parity can read it.</description>
+    <errorDisplayField>Opt_Out_At_Month__c</errorDisplayField>
+    <errorConditionFormula>AND(NOT(ISPICKVAL(Status, "Draft")), Blocking_Rule__c = "N-07")</errorConditionFormula>
+    <errorMessage>N-07: this opt-out shape isn't allowed. Only an opt-out at an anniversary inside a multi-year term, with at least 90 days' notice.</errorMessage>
+</ValidationRule>

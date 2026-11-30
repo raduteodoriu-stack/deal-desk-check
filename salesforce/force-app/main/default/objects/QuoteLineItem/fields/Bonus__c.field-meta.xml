@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bonus__c</fullName>
+    <label>Bonus Credits</label>
+    <description>N-13: bonus credits line (net 0, outside ARR/TCV).</description>
+    <inlineHelpText>N-13: bonus credits line (net 0, outside ARR/TCV).</inlineHelpText>
+    <defaultValue>false</defaultValue>
+    <type>Checkbox</type>
+</CustomField>

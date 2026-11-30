@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Segment__c</fullName>
+    <label>Segment</label>
+    <description>Set by the routing Flow from the platform SKU on the quote, or from Amended_Contract__c (Q-10).</description>
+    <inlineHelpText>Set by the routing Flow from the platform SKU on the quote, or from Amended_Contract__c (Q-10).</inlineHelpText>
+    <length>40</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

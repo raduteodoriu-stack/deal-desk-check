@@ -1,0 +1,203 @@
+# DD-005 C: Flow and Approval Process build spec
+
+Build these in Setup (DEC-44 A), in this order, then retrieve them (`salesforce/README.md` step 5).
+Every threshold comes from `Deal_Desk_Rule__mdt` (generated from the rules JSON); no number is typed
+into a Flow. Element names below are the API names to use, so the retrieved XML reads the same as this spec.
+
+| # | Flow (API name) | Type | Card line it delivers |
+|---|---|---|---|
+| 1 | `DD_Route_Quote` | Autolaunched (subflow) | C: sets Applicable List, Required Approvers, Segment, Q-10 / N-13 blocks |
+| 2 | `DD_Quote_After_Save` | Record-triggered, Quote, after save | C: runs 1 on every save (DEC-46 A preview); creates `Quote_Approval__c` on submit; B: A-05 |
+| 3 | `DD_Quote_Line_After_Save` | Record-triggered, Quote Line Item, after save + after delete | C: runs 1 when lines change; B: A-05 |
+| 4 | `DD_Quote_Approval_Decided` | Record-triggered, Quote Approval, after save | C: all approved → Approved, any rejected → Rejected; B: A-06 |
+| 5 | `DD_Contract_Check_Latest` | Record-triggered, Contract Check, after save | C: latest check, copy to Opportunity, Booking Status |
+| 6 | `DD_Opportunity_Closed_Won` | Record-triggered, Opportunity, before save | C: Closed Won → Checking |
+| AP | `DD_Approve_<Role>` × 5 | Approval Process on Quote Approval | B: one queue per role, parallel |
+
+Why Flows here and not validation rules: routing needs the quote lines and the Custom Metadata bands,
+and the latest-check copy needs child records; a validation rule can read neither. Why not Apex: an
+admin can open and change every step in Flow Builder.
+
+Conventions: "Get" = Get Records, "Assign" = Assignment, "Decide" = Decision, "Update" = Update Records.
+Percent fields read in a Flow as the number shown (3 = 3%). Text variables for reasons hold one line per
+rule, e.g. `N-01: Net 75`.
+
+---
+
+## Flow 1. `DD_Route_Quote` (autolaunched subflow)
+
+**Input variable:** `recordId` (Text, available for input). **Runs in:** system context without sharing.
+
+### 1.1 Read the quote, its lines and the bands
+
+| Element | Settings |
+|---|---|
+| Get `getQuote` | Quote where Id = `recordId`; first record; all fields |
+| Get `getLines` | Quote Line Item where QuoteId = `recordId`; all records; sort by `Contract_Year__c` ascending |
+| Get `getRule_<NAME>` | One Get per Custom Metadata record used below, Deal Desk Rule where DeveloperName = `<NAME>` (A_02, A_03, A_04, N_01_STD, N_01_B1, N_01_B2, N_02_QUARTERLY, N_02_MONTHLY, N_03_MAX, N_03_STD, N_04, N_05_MIN_CAP, N_05_CYCLES, N_09, N_11, N_12, N_13_B1, N_13_B2, N_13_B3, P_06_T1..T3, P_12). Custom Metadata Gets don't count against query limits |
+
+Variables: `varDealDesk`, `varFinance`, `varCFO`, `varCRO`, `varLegal` (Text, reasons per role);
+`varNFired` (Boolean); `varBlock` (Text); `varPlatformSku` (Text); `varSegment` (Text);
+`varTCV`, `varInvRecurring`, `varARR1`, `varPrevYearARR`, `varYearARR` (Currency); `varYear` (Number);
+`varStepDown` (Boolean); `varCommitted`, `varBonus`, `varBonusPctMax` (Number).
+
+### 1.2 Loop the lines once (`loopLines` over `getLines`)
+
+Inside the loop, in order:
+
+1. **Applicable list (P-06, P-12).** Decide on `Line_SKU__c`:
+   - `CMP-CRED` and not `Bonus__c`: find the tier where `Quantity` (summed for that contract year, see note) ≥ `P_06_Tn.Lower__c` and (`Upper__c` blank or ≤ `Upper__c`); applicable = `ListPrice × (1 − P_06_Tn.Number_Value__c / 100)`.
+   - Academic price book (`getQuote.Pricebook2.Is_Academic__c`) and the product is academic eligible in a `P_12.Text_Value__c` family: applicable = the price book entry price (already 0.60 × list).
+   - Otherwise applicable = `ListPrice`.
+   Add the line to a collection `colLinesToUpdate` with `Applicable_List__c` set **only if it changed** (avoids an endless save loop with Flow 3).
+   *Note:* DD-003 has one CMP-CRED line per contract year, so the line's own quantity is the year's commit. If a quote ever splits a year's credits over two lines, tier on the year's sum (same as DD-004 `committed_credits_by_year`).
+2. **Platform (Q-10).** If `Is_Base_Platform__c`: if `varPlatformSku` is blank set it to `Line_SKU__c`; else if it differs set `varPlatformSku = "MULTI"`.
+3. **TCV / ACV.** `varTCV += Invoiced_Amount__c`; if `Line_Kind__c = "recurring"` then `varInvRecurring += Invoiced_Amount__c`.
+4. **ARR by year (N-04).** If `Line_Kind__c = "recurring"`: when `Contract_Year__c ≠ varYear` (a new year starts): if `varYear > 0` and `varYearARR < varPrevYearARR` then `varStepDown = true`; then `varPrevYearARR = varYearARR` (only when `varYear > 0`), `varYearARR = 0`, `varYear = Contract_Year__c`. Then `varYearARR += Annual_Run_Rate__c`; if `Contract_Year__c = 1`, `varARR1 += Annual_Run_Rate__c`.
+   (Lines are sorted by year, so one pass compares each year with the one before.)
+5. **Bonus credits (N-13).** Keep a per-year pair: when the year changes, close the previous year first: if `varBonus > 0` then (if `varCommitted = 0` → `varBlock = "N-13"`, else `pct = varBonus / varCommitted × 100`, `varBonusPctMax = MAX(varBonusPctMax, pct)`); reset both. Then if `Line_SKU__c = "CMP-CRED"`: `Bonus__c` ? `varBonus += Quantity` : `varCommitted += Quantity`.
+
+After the loop: close the last year for both steps 4 and 5 (same assignments once more).
+
+### 1.3 Segment and Q-10 binding (DEC-18)
+
+| Case | Result |
+|---|---|
+| `Deal_Type__c = new` | `varPlatformSku` must be one SKU (not blank, not MULTI), else `varBlock = "Q-10"` |
+| expansion / renewal, one platform SKU on the quote | use it |
+| expansion / renewal, no single platform SKU | Get `getAmended`: Contract where Id = `getQuote.Amended_Contract__c`. Q-10 if: not found, `Status ≠ "Activated"`, `AccountId ≠ getQuote.AccountId`, or `Platform_SKU__c` blank. Else `varPlatformSku = getAmended.Platform_SKU__c` |
+
+Never query the account's contracts: only the one contract named on the quote (DEC-18).
+Then Get `getSegment`: Deal Desk Rule where DeveloperName = `"N_06_" & SUBSTITUTE(varPlatformSku, "-", "_")`;
+`varSegment = getSegment.Text_Value__c`.
+
+### 1.4 Non-standard terms (N-rules)
+
+Each "flag" below means: `varNFired = true` and append `"<rule>: <detail>"` to each approver variable named in the record's `Approvers__c` (Decide on `CONTAINS(Approvers__c, "Finance")` etc.).
+
+| Rule | Condition (Decide) | Approvers from |
+|---|---|---|
+| N-01 | `Payment_Terms_Days__c ≠ N_01_STD.Number_Value__c` and inside `N_01_B1` (> Lower, ≤ Upper) or `N_01_B2` (> Lower) | the band's record |
+| N-02 | `Billing_Frequency__c` = `N_02_QUARTERLY.Text_Value__c` or `N_02_MONTHLY.Text_Value__c` | that record |
+| N-03 (a) | `Term_Months__c > N_03_MAX.Number_Value__c` | `N_03_MAX` |
+| N-03 (b) | `Term_Months__c` not in `N_03_STD.Text_Value__c` (`NOT(CONTAINS(";" & Text_Value__c & ";", ";" & TEXT(Term_Months__c) & ";"))`) and not a co-term expansion (`Deal_Type__c = "expansion"` and `End_Date__c = getAmended.EndDate`) | `N_03_STD` |
+| N-04 | `varInvRecurring > 0` and (`varARR1 / (varInvRecurring / (Term_Months__c / 12)) < N_04.Number_Value__c` or `varStepDown`) | `N_04` |
+| N-05 | `Uplift_Cap_Pct__c` not blank and (`Uplift_Cap_Pct__c < N_05_MIN_CAP.Number_Value__c` or `Uplift_Cap_Cycles__c ≠ N_05_CYCLES.Number_Value__c` (blank counts as ≠: every renewal) or `Uplift_Cap_On_Usage__c`) | `N_05_MIN_CAP` (each true condition adds its own reason line) |
+| N-06 | `NOT(Auto_Renewal__c)`, or `varSegment` set and `Non_Renewal_Notice_Days__c` outside `N_06_<sku>` Lower..Upper | `getSegment` |
+| N-07 | `Opt_Out__c` (allowed shape only; other shapes are stopped by `Blocking_Rule__c`) | `N_07` (Get it too) |
+| N-08 | `Credit_Rollover_Pct__c > 0` and ≤ `N_08.Upper__c` | `N_08` (Get it too) |
+| N-09 | `Liability_Cap_Months__c > N_09.Number_Value__c`, or `Uncapped_Liability__c`, `MFN__c`, `Custom_SLA_Credits__c`, `Custom_Data_Residency__c` (one reason line each) | `N_09` |
+| N-11 | `Governing_Law__c` not blank and `≠ N_11.Text_Value__c` | `N_11` |
+| N-12 | `Start_Date__c − Quote_Date__c > N_12.Number_Value__c` | `N_12` |
+| N-13 | `varBonusPctMax > 0`: band `N_13_B1` (> 0, ≤ 5), `N_13_B2` (> 5, ≤ 10), `N_13_B3` (> 10, `Allowed__c = false` → `varBlock = "N-13"`) | the band |
+
+### 1.5 Deal size and Deal Desk (A-02, A-03, A-04)
+
+- A-02: `varTCV ≥ A_02.Lower__c` → add `"A-02: TCV {varTCV} ≥ {A_02.Lower__c}"` to CRO; set `varAFired`.
+- A-03: `varTCV ≥ A_03.Lower__c` → add to CFO; set `varAFired`.
+- A-04: `varNFired` or `varAFired` → add `"A-04: <rules> triggered"` to Deal Desk.
+
+### 1.6 Write the result
+
+Formula `fxApprovers` (Text): join the role names whose variable is not blank with `;`, in the rules
+order Deal Desk; Finance; CFO; CRO; Legal.
+
+Decide `isBlocked`: `getQuote.Blocking_Rule__c` not blank (formula rules Q-01, Q-08, N-10, N-07, N-08) or `varBlock` not blank.
+
+| Branch | Update the quote (`recordId`) |
+|---|---|
+| blocked | `Flow_Blocking_Rule__c = varBlock`, `Required_Approvers__c = ""`, `Approval_Reasons__c = "not routed: blocked"`, `Segment__c = varSegment` |
+| not blocked | `Flow_Blocking_Rule__c = ""`, `Required_Approvers__c = fxApprovers`, `Approval_Reasons__c` = one line per role "Role: reasons", `Segment__c = varSegment` |
+
+Then Update `colLinesToUpdate` if it isn't empty. Matches DD-004: an invalid quote is not routed (DEC-24 decision 3).
+
+---
+
+## Flow 2. `DD_Quote_After_Save` (Quote, after save, create and update)
+
+**Entry:** formula `ISNEW() || ISCHANGED(Payment_Terms_Days__c) || ISCHANGED(Billing_Frequency__c) || ISCHANGED(Term_Months__c) || ISCHANGED(Start_Date__c) || ISCHANGED(End_Date__c) || ISCHANGED(Quote_Date__c) || ISCHANGED(Deal_Type__c) || ISCHANGED(Amended_Contract__c) || ISCHANGED(Auto_Renewal__c) || ISCHANGED(Non_Renewal_Notice_Days__c) || ISCHANGED(Uplift_Cap_Pct__c) || ISCHANGED(Uplift_Cap_Cycles__c) || ISCHANGED(Uplift_Cap_On_Usage__c) || ISCHANGED(Opt_Out__c) || ISCHANGED(Credit_Rollover_Pct__c) || ISCHANGED(Liability_Cap_Months__c) || ISCHANGED(Uncapped_Liability__c) || ISCHANGED(MFN__c) || ISCHANGED(Custom_SLA_Credits__c) || ISCHANGED(Custom_Data_Residency__c) || ISCHANGED(Governing_Law__c) || ISCHANGED(Currency_Code__c) || ISCHANGED(Status)`.
+The outputs of Flow 1 (`Required_Approvers__c` etc.) are not in the list, so Flow 1's update doesn't re-trigger this Flow.
+
+Paths:
+
+1. **Route (always):** Subflow `DD_Route_Quote` with `recordId = $Record.Id`.
+2. **A-05 supersede:** Decide `isApprovedVersionChanged`: `TEXT(PRIOR($Record.Status))` in ("In Review", "Approved") and any of term, start, end or quote date changed and Status did not change in this save → Get the quote's `Quote_Approval__c` with `Status__c` in (Pending, Approved) → set each to Superseded (Update) → Update the quote `Status = "Draft"`. The AE resubmits; new approval records are created.
+3. **Submit:** Decide `isSubmitted`: `ISCHANGED(Status)` and `Status = "Needs Review"`. Get the quote again (fresh Flow 1 output).
+   - Required Approvers blank → Update quote `Status = "Approved"` (no non-standard terms; DL-08 walkthrough step 1).
+   - Otherwise loop the five roles (a Text collection Deal Desk, Finance, CFO, CRO, Legal); for each role contained in `Required_Approvers__c`, create a `Quote_Approval__c`: `Quote__c`, `Role__c`, `Status__c = Pending`, `Rules__c` = that role's line from `Approval_Reasons__c`, `Submitted_At__c = NOW()`, `Target_Business_Days__c` from `A_08_<role>`. Create all records in one Create Records (collection). Then the Action "Submit for Approval" for each new record (one Action call per record inside a loop; process name `DD_Approve_<role>`, skip entry criteria = false). Update the quote `Status = "In Review"`.
+
+The validation rules `DD_Block_*` stop the Status change in step 3 if `Blocking_Rule__c` is set, so a blocked quote can't be submitted.
+
+## Flow 3. `DD_Quote_Line_After_Save` (Quote Line Item, after save create/update + a second Flow on after delete)
+
+**Entry (update):** `ISNEW() || ISCHANGED(Quantity) || ISCHANGED(UnitPrice) || ISCHANGED(Discount) || ISCHANGED(Contract_Year__c) || ISCHANGED(Bonus__c) || ISCHANGED(Free_Months__c)`. `Applicable_List__c` is not in the list (Flow 1 writes it).
+
+1. Subflow `DD_Route_Quote` with `recordId = $Record.QuoteId`.
+2. A-05: if the parent quote's Status is In Review or Approved, run the same supersede steps as Flow 2 path 2.
+
+Build a second record-triggered Flow `DD_Quote_Line_After_Delete` (after delete) with the same two steps, using `$Record.QuoteId`.
+
+## Flow 4. `DD_Quote_Approval_Decided` (Quote Approval, after save, update)
+
+**Entry:** `ISCHANGED(Status__c)` and `Status__c` in (Approved, Rejected).
+
+1. **A-06 no self-approval:** Decide `$User.Id = $Record.Quote__r.OwnerId` → Custom Error "A-06: you own this quote, so you can't approve it. The standing deputy approves on your behalf." (rolls the approval back).
+2. Update `$Record`: `Approver__c = $User.Id`, `Decided_At__c = NOW()`.
+3. Get siblings: `Quote_Approval__c` where `Quote__c = $Record.Quote__c` and `Status__c ≠ Superseded`.
+4. Decide:
+   - any sibling Rejected → Update quote `Status = "Rejected"`.
+   - none Pending (all Approved) → Update quote `Status = "Approved"`.
+   - otherwise: nothing (the quote stays In Review; never Approved while a child is Pending).
+
+*To verify in the test script (T-B6):* that the Approval Process field update fires this Flow and the
+Custom Error stops the owner's approval. If the org doesn't run the Flow on approval field updates,
+the fallback is queue membership (the AE is in no approval queue) and the README says so.
+
+## Flow 5. `DD_Contract_Check_Latest` (Contract Check, after save, create and update)
+
+**Entry:** `ISNEW() || ISCHANGED(Run_At__c) || ISCHANGED(Outcome__c) || ISCHANGED(Cleared_At__c) || ISCHANGED(Clear_Reason_Code__c)`.
+
+1. Get `getChecks`: Contract Check where `Opportunity__c = $Record.Opportunity__c`, sort `Run_At__c` descending, then `Check_Key__c` descending (tie-break for the same run time).
+2. Loop: first record → `Is_Latest__c = true`; every other record with `Is_Latest__c = true` → false. Collect changed records only, Update once.
+3. Get the latest (first) record's outcome and `Is_Cleared__c`. Update the Opportunity:
+   `Latest_Check_Outcome__c` = outcome; `Latest_Check_Cleared__c` = `Is_Cleared__c`;
+   `Booking_Status__c` (only if it isn't already Booked): cleared → Ready to Book; else PASS → Ready to Book, REVIEW → Review, BLOCK → Blocked.
+
+A validation rule can't read child records, which is why this copy exists (card A).
+
+## Flow 6. `DD_Opportunity_Closed_Won` (Opportunity, before save, create and update)
+
+**Entry:** `IsWon = true` and (`ISNEW()` or `ISCHANGED(IsWon)`), and `Booking_Status__c` is Not Ready or blank.
+Assign `$Record.Booking_Status__c = "Checking"`. No check record is created here (DEC-23 decision 3); the import creates it.
+
+---
+
+## Approval Processes `DD_Approve_<Role>` (one per role, on Quote Approval)
+
+Build five, identical except the role and queue: Deal Desk, Finance, CFO, CRO, Legal.
+Setup → Approval Processes → Manage Approval Processes for: Quote Approval → Create New → Use Standard Setup Wizard.
+
+| Wizard step | Setting |
+|---|---|
+| Name / Unique Name | `DD Approve Deal Desk` / `DD_Approve_Deal_Desk` |
+| Entry criteria | `Role` equals `Deal Desk` AND `Status` equals `Pending` |
+| Approver field / record editability | Administrators only |
+| Approval page fields | Quote, Role, Rules, Submitted At, Target Business Days |
+| Initial submitters | Owner of the record, plus the Flow's running user (System Administrator role); the Flow submits |
+| Step 1 | Name "Role decision"; all records enter; approver = Automatically assign to queue `Deal Desk Approvals` |
+| Final approval actions | Field update `Status__c` = Approved; unlock record |
+| Final rejection actions | Field update `Status__c` = Rejected; unlock record |
+| Recall actions | Field update `Status__c` = Superseded |
+
+Activate each. Approvals then start together, one per role, which is DEC-23 decision 1 B: the quote
+waits for the slowest approver, not the sum (DL-01: 2 business days, not 5).
+
+A-07 (approval expires with quote validity): the quote's `ExpirationDate` is set 30 days after the
+quote date by the loader and the AE; Setup → Quote Settings has no expiry action, so the manual test
+script checks that an expired quote can't be submitted. Proposed follow-up (not in this card): a
+scheduled Flow that rejects Pending approvals on expired quotes.
+
+## After building
+
+Run `tools/sf/load_test_data.md` steps 7 to 9 again (re-saves every quote, so the Flows run) and
+paste the parity table into the thread. Then retrieve (`salesforce/README.md` step 5).

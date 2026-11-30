@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Severity__c</fullName>
+    <label>Severity</label>
+    <description>BLOCK or REVIEW.</description>
+    <inlineHelpText>BLOCK or REVIEW.</inlineHelpText>
+    <required>false</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>BLOCK</fullName>
+                <default>false</default>
+                <label>BLOCK</label>
+            </value>
+            <value>
+                <fullName>REVIEW</fullName>
+                <default>false</default>
+                <label>REVIEW</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <type>Picklist</type>
+</CustomField>

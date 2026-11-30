@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Required_Approvers__c</fullName>
+    <label>Required Approvers</label>
+    <description>Set by the Quote routing Flow from the N-rules and A-02/A-03 (DEC-46: recalculated on every save).</description>
+    <inlineHelpText>Set by the Quote routing Flow from the N-rules and A-02/A-03 (DEC-46: recalculated on every save).</inlineHelpText>
+    <required>false</required>
+    <visibleLines>5</visibleLines>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Deal Desk</fullName>
+                <default>false</default>
+                <label>Deal Desk</label>
+            </value>
+            <value>
+                <fullName>Finance</fullName>
+                <default>false</default>
+                <label>Finance</label>
+            </value>
+            <value>
+                <fullName>CFO</fullName>
+                <default>false</default>
+                <label>CFO</label>
+            </value>
+            <value>
+                <fullName>CRO</fullName>
+                <default>false</default>
+                <label>CRO</label>
+            </value>
+            <value>
+                <fullName>Legal</fullName>
+                <default>false</default>
+                <label>Legal</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <type>MultiselectPicklist</type>
+</CustomField>

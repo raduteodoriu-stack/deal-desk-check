@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DD_Block_Q10</fullName>
+    <active>true</active>
+    <description>Q-10 (block / not allowed): the quote can't leave Draft while Blocking_Rule__c = Q-10. The condition lives in the Blocking_Rule__c formula (or the routing Flow for Q-10 / N-13), so drafts show the problem and parity can read it.</description>
+    <errorDisplayField>Amended_Contract__c</errorDisplayField>
+    <errorConditionFormula>AND(NOT(ISPICKVAL(Status, "Draft")), Blocking_Rule__c = "Q-10")</errorConditionFormula>
+    <errorMessage>Q-10: the platform can't be identified. New business needs exactly one platform SKU; an expansion or renewal needs Amended Contract set to an active contract of this account with one platform SKU.</errorMessage>
+</ValidationRule>

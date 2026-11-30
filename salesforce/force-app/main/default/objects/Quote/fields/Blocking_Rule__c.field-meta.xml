@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Blocking_Rule__c</fullName>
+    <label>Blocking Rule</label>
+    <description>First blocking Q-rule or not-allowed N-rule on this quote (Q-01, Q-08, N-10, N-07, N-08, then the Flow-only checks Q-10 / N-13). Shown on drafts; the validation rules stop submission while it is set.</description>
+    <inlineHelpText>First blocking Q-rule or not-allowed N-rule on this quote (Q-01, Q-08, N-10, N-07, N-08, then the Flow-only checks Q-10 / N-13). Shown on drafts; the validation rules stop submission while it is set.</inlineHelpText>
+    <formula>IF(AND(NOT(ISBLANK(Start_Date__c)), OR(AND(NOT(ISBLANK(Quote_Date__c)), Start_Date__c &lt; Quote_Date__c), ISBLANK(End_Date__c), ISBLANK(Term_Months__c), End_Date__c &lt;&gt; ADDMONTHS(Start_Date__c, Term_Months__c) - 1)), "Q-01",
+ IF(AND(Pricebook2.Is_Academic__c, NOT(Account.Academic_Verified__c)), "Q-08",
+ IF(AND(NOT(ISBLANK(Currency_Code__c)), UPPER(Currency_Code__c) &lt;&gt; $CustomMetadata.Deal_Desk_Rule__mdt.N_10.Text_Value__c), "N-10",
+ IF(AND(Opt_Out__c, OR(Term_Months__c &lt;= 12, ISBLANK(Opt_Out_At_Month__c), MOD(Opt_Out_At_Month__c, 12) &lt;&gt; 0, Opt_Out_At_Month__c &lt;= 0, Opt_Out_At_Month__c &gt;= Term_Months__c, ISBLANK(Opt_Out_Notice_Days__c), Opt_Out_Notice_Days__c &lt; $CustomMetadata.Deal_Desk_Rule__mdt.N_07.Number_Value__c)), "N-07",
+ IF(Credit_Rollover_Pct__c * 100 &gt; $CustomMetadata.Deal_Desk_Rule__mdt.N_08.Upper__c, "N-08",
+ Flow_Blocking_Rule__c)))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <type>Text</type>
+</CustomField>

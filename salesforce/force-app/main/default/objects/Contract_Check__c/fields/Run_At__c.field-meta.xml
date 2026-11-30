@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Run_At__c</fullName>
+    <label>Run At</label>
+    <description>When the DD-008 run produced this result (UTC).</description>
+    <inlineHelpText>When the DD-008 run produced this result (UTC).</inlineHelpText>
+    <required>false</required>
+    <type>DateTime</type>
+</CustomField>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opt_Out__c</fullName>
+    <label>Opt-Out</label>
+    <description>N-07: customer may leave before the end of the term.</description>
+    <inlineHelpText>N-07: customer may leave before the end of the term.</inlineHelpText>
+    <defaultValue>false</defaultValue>
+    <type>Checkbox</type>
+</CustomField>

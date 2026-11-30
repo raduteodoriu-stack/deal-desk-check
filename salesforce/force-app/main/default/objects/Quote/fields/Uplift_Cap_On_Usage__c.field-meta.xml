@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Uplift_Cap_On_Usage__c</fullName>
+    <label>Uplift Cap on Credits/Usage</label>
+    <description>N-05: the cap also covers credits or usage rates.</description>
+    <inlineHelpText>N-05: the cap also covers credits or usage rates.</inlineHelpText>
+    <defaultValue>false</defaultValue>
+    <type>Checkbox</type>
+</CustomField>

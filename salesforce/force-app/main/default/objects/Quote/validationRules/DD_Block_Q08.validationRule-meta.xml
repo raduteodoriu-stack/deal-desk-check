@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DD_Block_Q08</fullName>
+    <active>true</active>
+    <description>Q-08 (block / not allowed): the quote can't leave Draft while Blocking_Rule__c = Q-08. The condition lives in the Blocking_Rule__c formula (or the routing Flow for Q-10 / N-13), so drafts show the problem and parity can read it.</description>
+    <errorConditionFormula>AND(NOT(ISPICKVAL(Status, "Draft")), Blocking_Rule__c = "Q-08")</errorConditionFormula>
+    <errorMessage>Q-08: this account isn't academic-verified, so it can't use the MoP Academic price book.</errorMessage>
+</ValidationRule>

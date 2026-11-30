@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Latest_Check_Cleared__c</fullName>
+    <label>Latest Check Cleared</label>
+    <description>Copied by the Contract Check Flow: the latest REVIEW/BLOCK was cleared by Deal Desk with a reason.</description>
+    <inlineHelpText>Copied by the Contract Check Flow: the latest REVIEW/BLOCK was cleared by Deal Desk with a reason.</inlineHelpText>
+    <defaultValue>false</defaultValue>
+    <type>Checkbox</type>
+    <trackHistory>true</trackHistory>
+</CustomField>

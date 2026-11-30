@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Latest__c</fullName>
+    <label>Is Latest</label>
+    <description>Set by the Contract Check Flow: newest Run_At__c for this opportunity.</description>
+    <inlineHelpText>Set by the Contract Check Flow: newest Run_At__c for this opportunity.</inlineHelpText>
+    <defaultValue>false</defaultValue>
+    <type>Checkbox</type>
+</CustomField>

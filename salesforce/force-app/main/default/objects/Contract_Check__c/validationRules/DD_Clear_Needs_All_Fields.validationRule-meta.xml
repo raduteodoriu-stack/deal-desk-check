@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DD_Clear_Needs_All_Fields</fullName>
+    <active>true</active>
+    <description>DD-005 A: a clearance needs Cleared By (yourself), Cleared At and a reason code, and only REVIEW or BLOCK can be cleared.</description>
+    <errorConditionFormula>AND(OR(AND(ISNEW(), OR(NOT(ISBLANK(Cleared_By__c)), NOT(ISBLANK(Cleared_At__c)), NOT(ISPICKVAL(Clear_Reason_Code__c, "")), NOT(ISBLANK(Clear_Reason__c)))), AND(NOT(ISNEW()), OR(ISCHANGED(Cleared_By__c), ISCHANGED(Cleared_At__c), ISCHANGED(Clear_Reason_Code__c), ISCHANGED(Clear_Reason__c)))), OR(NOT(ISBLANK(Cleared_By__c)), NOT(ISBLANK(Cleared_At__c)), NOT(ISPICKVAL(Clear_Reason_Code__c, "")), NOT(ISBLANK(Clear_Reason__c))), OR(ISBLANK(Cleared_By__c), Cleared_By__c &lt;&gt; $User.Id, ISBLANK(Cleared_At__c), ISPICKVAL(Clear_Reason_Code__c, ""), ISPICKVAL(Outcome__c, "PASS")))</errorConditionFormula>
+    <errorMessage>A clearance needs Cleared By (yourself), Cleared At and a Reason Code, and only a REVIEW or BLOCK can be cleared.</errorMessage>
+</ValidationRule>

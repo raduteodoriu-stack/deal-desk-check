@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>A-08 Target business days CFO</label>
+    <protected>false</protected>
+    <values>
+        <field>Rule_Id__c</field>
+        <value xsi:type="xsd:string">A-08</value>
+    </values>
+    <values>
+        <field>Rules_Version__c</field>
+        <value xsi:type="xsd:string">1.4</value>
+    </values>
+    <values>
+        <field>Description__c</field>
+        <value xsi:type="xsd:string">Target business days CFO</value>
+    </values>
+    <values>
+        <field>Lower__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Lower_Inclusive__c</field>
+        <value xsi:type="xsd:boolean">false</value>
+    </values>
+    <values>
+        <field>Upper__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Number_Value__c</field>
+        <value xsi:type="xsd:double">2</value>
+    </values>
+    <values>
+        <field>Text_Value__c</field>
+        <value xsi:type="xsd:string">CFO</value>
+    </values>
+    <values>
+        <field>Approvers__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Allowed__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+</CustomMetadata>

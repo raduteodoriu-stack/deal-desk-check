@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Uplift_Cap_Basis__c</fullName>
+    <label>Uplift Cap Basis</label>
+    <description>N-05: fixed or cpi_plus.</description>
+    <inlineHelpText>N-05: fixed or cpi_plus.</inlineHelpText>
+    <required>false</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>fixed</fullName>
+                <default>false</default>
+                <label>fixed</label>
+            </value>
+            <value>
+                <fullName>cpi_plus</fullName>
+                <default>false</default>
+                <label>cpi_plus</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <type>Picklist</type>
+</CustomField>

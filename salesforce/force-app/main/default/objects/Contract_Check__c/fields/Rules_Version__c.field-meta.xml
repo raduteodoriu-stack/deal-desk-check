@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rules_Version__c</fullName>
+    <label>Rules Version</label>
+    <description>Rules JSON version the check ran with.</description>
+    <inlineHelpText>Rules JSON version the check ran with.</inlineHelpText>
+    <length>10</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

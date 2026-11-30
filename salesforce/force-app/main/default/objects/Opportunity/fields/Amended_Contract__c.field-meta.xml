@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Amended_Contract__c</fullName>
+    <label>Amended Contract</label>
+    <description>Expansion / renewal: the specific contract amended or renewed (stand-in for the CPQ amendment lookup, DEC-18).</description>
+    <inlineHelpText>Expansion / renewal: the specific contract amended or renewed (stand-in for the CPQ amendment lookup, DEC-18).</inlineHelpText>
+    <referenceTo>Contract</referenceTo>
+    <relationshipName>Amending_Opportunities</relationshipName>
+    <relationshipLabel>Amending Opportunities</relationshipLabel>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

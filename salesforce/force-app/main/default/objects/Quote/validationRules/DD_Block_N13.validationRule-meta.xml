@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DD_Block_N13</fullName>
+    <active>true</active>
+    <description>N-13 (block / not allowed): the quote can't leave Draft while Blocking_Rule__c = N-13. The condition lives in the Blocking_Rule__c formula (or the routing Flow for Q-10 / N-13), so drafts show the problem and parity can read it.</description>
+    <errorConditionFormula>AND(NOT(ISPICKVAL(Status, "Draft")), Blocking_Rule__c = "N-13")</errorConditionFormula>
+    <errorMessage>N-13: bonus credits above 10% of the year's committed credits (or without committed credits) aren't allowed.</errorMessage>
+</ValidationRule>

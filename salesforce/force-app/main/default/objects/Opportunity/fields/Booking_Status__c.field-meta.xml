@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Booking_Status__c</fullName>
+    <label>Booking Status</label>
+    <description>Booking gate (DEC-10). Set by Flows except Booked, which only Finance sets.</description>
+    <inlineHelpText>Booking gate (DEC-10). Set by Flows except Booked, which only Finance sets.</inlineHelpText>
+    <required>false</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Not Ready</fullName>
+                <default>true</default>
+                <label>Not Ready</label>
+            </value>
+            <value>
+                <fullName>Checking</fullName>
+                <default>false</default>
+                <label>Checking</label>
+            </value>
+            <value>
+                <fullName>Review</fullName>
+                <default>false</default>
+                <label>Review</label>
+            </value>
+            <value>
+                <fullName>Blocked</fullName>
+                <default>false</default>
+                <label>Blocked</label>
+            </value>
+            <value>
+                <fullName>Ready to Book</fullName>
+                <default>false</default>
+                <label>Ready to Book</label>
+            </value>
+            <value>
+                <fullName>Booked</fullName>
+                <default>false</default>
+                <label>Booked</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <type>Picklist</type>
+    <trackHistory>true</trackHistory>
+</CustomField>

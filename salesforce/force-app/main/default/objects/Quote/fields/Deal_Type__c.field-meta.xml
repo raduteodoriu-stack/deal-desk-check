@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deal_Type__c</fullName>
+    <label>Deal Type</label>
+    <description>new / expansion / renewal. Expansion and renewal bind to Amended_Contract__c (Q-10, DEC-18).</description>
+    <inlineHelpText>new / expansion / renewal. Expansion and renewal bind to Amended_Contract__c (Q-10, DEC-18).</inlineHelpText>
+    <required>false</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>new</fullName>
+                <default>true</default>
+                <label>new</label>
+            </value>
+            <value>
+                <fullName>expansion</fullName>
+                <default>false</default>
+                <label>expansion</label>
+            </value>
+            <value>
+                <fullName>renewal</fullName>
+                <default>false</default>
+                <label>renewal</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <type>Picklist</type>
+</CustomField>

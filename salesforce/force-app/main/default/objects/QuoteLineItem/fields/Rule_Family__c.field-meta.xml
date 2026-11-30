@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rule_Family__c</fullName>
+    <label>Rule Family</label>
+    <description>From Product2.Rule_Family__c.</description>
+    <inlineHelpText>From Product2.Rule_Family__c.</inlineHelpText>
+    <formula>TEXT(Product2.Rule_Family__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <type>Text</type>
+</CustomField>

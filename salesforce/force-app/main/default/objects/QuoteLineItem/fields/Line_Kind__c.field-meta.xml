@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Line_Kind__c</fullName>
+    <label>Line Kind</label>
+    <description>bonus, recurring, usage or one_off: how the line counts in ARR / ACV / TCV (DD-002).</description>
+    <inlineHelpText>bonus, recurring, usage or one_off: how the line counts in ARR / ACV / TCV (DD-002).</inlineHelpText>
+    <formula>IF(Bonus__c, "bonus", TEXT(Product2.Line_Type__c))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <type>Text</type>
+</CustomField>

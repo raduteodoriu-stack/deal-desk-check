@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Clear Contract Check</label>
+    <description>Deal Desk: clear a REVIEW or BLOCK contract check with a reason code (DEC-23 decision 4).</description>
+    <isLicensed>false</isLicensed>
+</CustomPermission>

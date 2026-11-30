@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cleared_By__c</fullName>
+    <label>Cleared By</label>
+    <description>Deal Desk user who cleared this REVIEW / BLOCK.</description>
+    <inlineHelpText>Deal Desk user who cleared this REVIEW / BLOCK.</inlineHelpText>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Contract_Checks_Cleared</relationshipName>
+    <relationshipLabel>Contract Checks Cleared</relationshipLabel>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <required>false</required>
+    <type>Lookup</type>
+    <trackHistory>true</trackHistory>
+</CustomField>

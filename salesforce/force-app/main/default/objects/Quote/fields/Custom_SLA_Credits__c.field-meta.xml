@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Custom_SLA_Credits__c</fullName>
+    <label>Custom SLA Credits</label>
+    <description>N-09: needs Legal.</description>
+    <inlineHelpText>N-09: needs Legal.</inlineHelpText>
+    <defaultValue>false</defaultValue>
+    <type>Checkbox</type>
+</CustomField>

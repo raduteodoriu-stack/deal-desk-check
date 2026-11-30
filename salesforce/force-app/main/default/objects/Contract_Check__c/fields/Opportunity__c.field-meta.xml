@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity__c</fullName>
+    <label>Opportunity</label>
+    <description>Deal this check belongs to. The import links it by Opportunity__r.Deal_Id__c.</description>
+    <inlineHelpText>Deal this check belongs to. The import links it by Opportunity__r.Deal_Id__c.</inlineHelpText>
+    <referenceTo>Opportunity</referenceTo>
+    <relationshipName>Contract_Checks</relationshipName>
+    <relationshipLabel>Contract Checks</relationshipLabel>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>

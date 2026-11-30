@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Failed_Rules__c</fullName>
+    <label>Failed Rules</label>
+    <description>C-rules that failed, semicolon separated.</description>
+    <inlineHelpText>C-rules that failed, semicolon separated.</inlineHelpText>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

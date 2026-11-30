@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DD_Booked_Needs_Passed_Check</fullName>
+    <active>true</active>
+    <description>DD-005 A booking gate (DEC-10): Booked only if the latest contract check is PASS or cleared, only at Closed Won, and only by a user with the Book_Deal custom permission (Finance).</description>
+    <errorDisplayField>Booking_Status__c</errorDisplayField>
+    <errorConditionFormula>AND(
+  ISCHANGED(Booking_Status__c),
+  ISPICKVAL(Booking_Status__c, "Booked"),
+  OR(
+    NOT($Permission.Book_Deal),
+    NOT(IsWon),
+    NOT(OR(ISPICKVAL(Latest_Check_Outcome__c, "PASS"), Latest_Check_Cleared__c))
+  )
+)</errorConditionFormula>
+    <errorMessage>Can't book: the latest contract check must be PASS or cleared by Deal Desk, the opportunity must be Closed Won, and you need the Book Deal permission (Finance).</errorMessage>
+</ValidationRule>

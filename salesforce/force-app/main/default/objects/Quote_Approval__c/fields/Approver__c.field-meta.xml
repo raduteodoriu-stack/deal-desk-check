@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approver__c</fullName>
+    <label>Approver</label>
+    <description>User who approved or rejected (set by Flow).</description>
+    <inlineHelpText>User who approved or rejected (set by Flow).</inlineHelpText>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Quote_Approvals_Decided</relationshipName>
+    <relationshipLabel>Quote Approvals Decided</relationshipLabel>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <required>false</required>
+    <type>Lookup</type>
+    <trackHistory>true</trackHistory>
+</CustomField>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Security_Flag__c</fullName>
+    <label>Security Flag</label>
+    <description>A C-21 finding (instruction-like text in the contract) was raised.</description>
+    <inlineHelpText>A C-21 finding (instruction-like text in the contract) was raised.</inlineHelpText>
+    <defaultValue>false</defaultValue>
+    <type>Checkbox</type>
+</CustomField>

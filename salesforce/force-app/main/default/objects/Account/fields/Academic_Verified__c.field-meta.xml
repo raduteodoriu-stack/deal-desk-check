@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Academic_Verified__c</fullName>
+    <label>Academic Verified</label>
+    <description>P-12 / Q-08: the academic price book may be used only when this is ticked.</description>
+    <inlineHelpText>P-12 / Q-08: the academic price book may be used only when this is ticked.</inlineHelpText>
+    <defaultValue>false</defaultValue>
+    <type>Checkbox</type>
+    <trackHistory>true</trackHistory>
+</CustomField>

@@ -940,7 +940,7 @@ The `<…>` values come from the DD-003 hand workings; they aren't invented here
 - [ ] Quotes enabled; Product2 for every price-book SKU (P-01 to P-11); Pricebooks "MoP Standard" and "MoP Academic" (P-12)
 - [ ] CMP-CRED has one PricebookEntry at €1.00; the tier price is stored on the line as `Applicable_List__c` (standard price books have no volume tiers)
 - [ ] QuoteLineItem fields: `Contract_Year__c`, `Applicable_List__c`, `Rule_Family__c`, `Discount_Approved_By__c`, `CPQ_Approval_Ref__c` (discount fields stay as data; price approval is upstream in CPQ)
-- [ ] Quote fields for the N-rule terms: `Payment_Terms_Days__c`, `Billing_Frequency__c`, `Auto_Renewal__c`, `Non_Renewal_Notice_Days__c`, `Uplift_Cap_Pct__c`, `Uplift_Cap_Basis__c`, `Uplift_Cap_Cycles__c`, `Uplift_Cap_On_Usage__c`, `Opt_Out__c`, `Opt_Out_Notice_Days__c`, `Credit_Rollover_Pct__c`, `Liability_Cap_Months__c`, `Governing_Law__c`, plus `Required_Approvers__c` (multi-select: Deal Desk, Finance, CFO, CRO, Legal) and `Amended_Contract__c` (lookup to Contract; also on Opportunity), standing in for the CPQ amendment / renewal lookup
+- [ ] Quote fields for the N-rule terms: `Payment_Terms_Days__c`, `Billing_Frequency__c`, `Auto_Renewal__c`, `Non_Renewal_Notice_Days__c`, `Uplift_Cap_Pct__c`, `Uplift_Cap_Basis__c`, `Uplift_Cap_Cycles__c`, `Uplift_Cap_On_Usage__c`, `Opt_Out__c`, `Opt_Out_Notice_Days__c`, `Credit_Rollover_Pct__c`, `Liability_Cap_Months__c`, `Governing_Law__c`, plus `Required_Approvers__c` (multi-select: Deal Desk, Finance, CFO, CRO, Legal) and `Amended_Contract__c` (lookup to Contract; also on Opportunity), standing in for the CPQ amendment / renewal lookup. Added by DEC-45 A: `Quote_Key__c`, `Quote_Date__c`, `Start_Date__c`, `End_Date__c`, `Term_Months__c`, `Deal_Type__c`, `Opt_Out_At_Month__c`, `Uncapped_Liability__c`, `MFN__c`, `Custom_SLA_Credits__c`, `Custom_Data_Residency__c`, `Currency_Code__c`; line `Bonus__c`, `Free_Months__c`, `Line_No__c`, `Line_Key__c`; Contract `Contract_Ref__c`, `Platform_SKU__c`; Account `Account_Ref__c`, `Academic_Verified__c`
 - [ ] Validation rules for the blocking Q-rules Salesforce can see on the quote (Q-01 dates, Q-08 academic eligibility) and the "not allowed" terms (N-07 other opt-out shapes, N-08 rollover > 25%, N-10 non-EUR). Q-10 is checked by the Quote Flow in C, reading the segment from `Amended_Contract__c`, never from an account-wide query. Product-setup checks (Q-02 to Q-05, Q-09) stay in CPQ (DEC-16)
 - [ ] Custom object `Quote_Approval__c` (master-detail to Quote): `Role__c`, `Status__c` (Pending, Approved, Rejected, Superseded), `Rules__c` (the rules and reasons that put the role there), `Approver__c`, `Decided_At__c`, `Business_Days__c`
 - [ ] One queue per role, and a one-step Approval Process on `Quote_Approval__c` per role assigned to that queue; owner of the quote can't approve (A-06)
@@ -958,6 +958,30 @@ The `<…>` values come from the DD-003 hand workings; they aren't invented here
 **Shared**
 - [ ] Metadata retrieved into `salesforce/` with the Salesforce CLI, plus a README of Setup steps for anything not retrieved
 - [ ] Test data loaded from DD-003 only (small volume)
+
+**Build notes** (owner approved DEC-44 A, DEC-45 A and DEC-46 A)
+
+| Deliverable | Where | State |
+|---|---|---|
+| Data model source: 5 objects (`Contract_Check__c`, `Contract_Check_Finding__c`, `Quote_Approval__c`, `Deal_Desk_Rule__mdt`, plus fields on Account, Contract, Product2, Pricebook2, Opportunity, Quote, QuoteLineItem), 12 validation rules, 2 custom permissions, 5 permission sets, 5 queues | `salesforce/force-app/main/default/` | Written; converts with `sf project convert source`; not yet deployed |
+| Rules-to-metadata script, 37 records for rules v1.4 | `tools/sf/rules_to_cmdt.py` | Done; `--check` guards staleness |
+| Setup and deploy runbook | `salesforce/README.md` | Done |
+| Test data builder + runbook (30 accounts, 6 contracts, 11 products, 2 price books, 30 opportunities, 15 quotes, 43 lines) | `tools/sf/build_test_data.py`, `tools/sf/load_test_data.md` | Done |
+| DD-008 import runbook | `tools/sf/import_checks.md` | Done |
+| Flow and Approval Process spec (6 Flows, 5 Approval Processes) | `docs/sf_flow_spec.md` | Written; owner builds in Setup |
+| Parity script | `tools/sf/parity_check.py` → section in `docs/test_report.md` | Done; runs after the Flows exist |
+| Manual test script | `docs/sf_test_script.md` | Written; screenshots when run |
+| Offline tests (CMDT current, every CSV column and formula field exists, nets reproduce, parity logic) | `tests/test_sf_tools.py` | 16 tests pass offline |
+
+Design points settled while building (no options needed):
+- Blocking rules: one formula field `Quote.Blocking_Rule__c` (Q-01, Q-08, N-10, N-07, N-08, then the Flow-set Q-10 / N-13) and one validation rule per rule that stops the quote leaving Draft (DEC-46 A).
+- `Contract_Check__c.Is_Cleared__c` (formula): a named user, a time and a reason code; Flow 5 copies it to `Latest_Check_Cleared__c`. A clearance must be in the clearer's own name and only on REVIEW or BLOCK.
+- QuoteLineItem formula fields `Line_SKU__c`, `Line_Kind__c`, `Is_Base_Platform__c`, `Months_In_Year__c`, `Invoiced_Amount__c`, `Annual_Run_Rate__c` give the routing Flow the DD-002 figures without cross-object lookups in loops; Product2 gets `SKU__c` (External ID) and `Is_Base_Platform__c`, Pricebook2 gets `Pricebook_Key__c` and `Is_Academic__c` for keyed loads and Q-08.
+- `Deal_Desk_Rule.N_06_<SKU>` carries the segment name in `Text_Value__c`, so Q-10 and N-06 read one record.
+- A-06: the card's "entry criteria" can't stop the owner approving (entry criteria are checked at submission, as the submitter). Flow 4 raises a Custom Error when the approver owns the quote; the test script checks it fires on an Approval Process field update, with queue membership as the fallback.
+- A-08 `Business_Days__c` counts weekdays; Spanish holidays aren't excluded (a formula has no holiday calendar).
+- Billing contacts aren't loaded: nothing in the slice needs them (GDPR data minimisation).
+- QT-12 line 2 (the Q-11 warning case) loads at the consistent net: Q-11 is a CPQ data check, outside the slice (DEC-16).
 
 **Est. days:** 3.5 (A 1, B 1.5 including the parallel approvals, C 1).
 **Proves:** "Salesforce admin changes: fields, page layouts, validation rules, flows"; "price books and SKUs"; "keep approvals moving"; "check every closed-won deal against the signed contract before it's booked".

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rule_Id__c</fullName>
+    <label>Price Rule ID</label>
+    <description>Price-book rule ID in the rules JSON (P-01 to P-11).</description>
+    <inlineHelpText>Price-book rule ID in the rules JSON (P-01 to P-11).</inlineHelpText>
+    <length>10</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

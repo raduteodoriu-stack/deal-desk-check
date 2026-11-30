@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Rule_Family__c</fullName>
+    <label>Rule Family</label>
+    <description>Family used by the rules: platform, credits, support, services.</description>
+    <inlineHelpText>Family used by the rules: platform, credits, support, services.</inlineHelpText>
+    <required>false</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>platform</fullName>
+                <default>false</default>
+                <label>platform</label>
+            </value>
+            <value>
+                <fullName>credits</fullName>
+                <default>false</default>
+                <label>credits</label>
+            </value>
+            <value>
+                <fullName>support</fullName>
+                <default>false</default>
+                <label>support</label>
+            </value>
+            <value>
+                <fullName>services</fullName>
+                <default>false</default>
+                <label>services</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <type>Picklist</type>
+</CustomField>

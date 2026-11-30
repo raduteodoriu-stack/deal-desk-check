@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Cleared__c</fullName>
+    <label>Is Cleared</label>
+    <description>True when a named user, a time and a reason code are recorded.</description>
+    <inlineHelpText>True when a named user, a time and a reason code are recorded.</inlineHelpText>
+    <formula>AND(NOT(ISBLANK(Cleared_By__c)), NOT(ISBLANK(Cleared_At__c)), NOT(ISPICKVAL(Clear_Reason_Code__c, "")))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <type>Checkbox</type>
+</CustomField>
