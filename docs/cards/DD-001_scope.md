@@ -16,7 +16,7 @@ The deal desk fixes these with one written policy, an approval path the system w
 | # | Deliverable | Where | What it contains |
 |---|---|---|---|
 | 1 | Scope statement | This card: In scope / Out of scope | The MVP boundary and the deferred list, so every later card can be checked against it |
-| 2 | Decision log | This card: Decisions | DEC-01 to DEC-27 with the option chosen and why. New decisions get the next DEC number here |
+| 2 | Decision log | This card: Decisions | DEC-01 to DEC-30 with the option chosen and why. New decisions get the next DEC number here |
 | 3 | Stakeholder map and RACI | This card: Stakeholders, RACI | Who needs what, and who is Responsible / Accountable / Consulted / Informed at each step |
 | 4 | To-be process map | This card: Process map | The quote-to-booking flow the MVP implements, with the system steps and the human steps |
 | 5 | Glossary | This card: Glossary | Each term links to its definition in DD-002, so there is one definition per term |
@@ -136,6 +136,9 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 | DEC-25 | DD-004 engine edge cases the card didn't cover | Per decision: A / B (/ C) (see DD-004) | **A for all three:** an expansion with its own platform line but no `amended_contract_ref` blocks under Q-07 (nothing to co-term against); a SKU not in the price book is a Q-02 warning, counted in TCV as a one-off at stated net and kept out of ARR; a term the engine can't classify goes to Legal only and doesn't trigger A-04 (not an N-rule) |
 | DEC-26 | DD-006 page layout | A. Each clause on a fixed page, pages padded to 55 lines / B. Clauses flow onto the next page | **A:** the same page always holds the same clauses, so a missing page always loses the same fields (DL-14 page 4: CL-UPL-01, CL-OPT-01, CL-CRD-01, CL-BON-01) and inserting or removing a clause never moves another |
 | DEC-27 | DD-006 generated contracts in git | A. Commit `contract.txt` and `contract_manifest.json` per deal / B. Generate them in tests only | **A:** DD-014 and DD-007 read stable files, wording changes show as diffs in review, and a test fails if a committed contract is stale |
+| DEC-28 | Not used | — | Number skipped: the DD-014 build decisions were raised as DEC-29 and DEC-30, and the owner approved them under those IDs. Left empty so the IDs in the DD-014 card and the approval stay the same |
+| DEC-29 | DD-014 pre-check reference data (which field a slot fills, what a fixed wording means as a value, injection phrases) | A. New `contracts/precheck_v1.json` / B. Add to `playbook_v1.json` (playbook v1.1) / C. In code | **A:** kept as data, not code, and the signed-off playbook and the 15 specs stay at v1; a test fails if the file names a clause, variant, slot, field or phrase that isn't in the DD-006 files or schema v1.2 |
+| DEC-30 | DD-014 pre-check outputs in git | A. Commit `precheck_extraction.json` and `precheck_report.json` per deal / B. Generate them in tests only | **A:** same as DEC-27: DD-007 and DD-008 read stable files, behaviour changes show as diffs in review, and a test fails if a committed output is stale |
 
 ## Glossary
 One definition per term, kept in DD-002. This list only points to it.
@@ -187,7 +190,7 @@ Measured on the synthetic test set. These are not claims about real impact.
 
 ## Acceptance criteria
 - [x] Scope, out of scope and stakeholders agreed
-- [x] DEC-01 to DEC-27 decided and recorded here
+- [x] DEC-01 to DEC-30 decided and recorded here
 - [x] RACI reviewed and agreed by the owner (Finance books and owns the booking; Deal Desk clears)
 - [x] To-be process map reviewed by the owner; it matches the DD-005 Flows (parallel approvals, no placeholder check, separate Review and Blocked, Finance books) and the DD-008 outcomes
 - [x] Glossary terms link to DD-002, with no second definition anywhere else
