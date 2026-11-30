@@ -16,7 +16,7 @@ The deal desk fixes these with one written policy, an approval path the system w
 | # | Deliverable | Where | What it contains |
 |---|---|---|---|
 | 1 | Scope statement | This card: In scope / Out of scope | The MVP boundary and the deferred list, so every later card can be checked against it |
-| 2 | Decision log | This card: Decisions | DEC-01 to DEC-30 with the option chosen and why. New decisions get the next DEC number here |
+| 2 | Decision log | This card: Decisions | DEC-01 to DEC-36 with the option chosen and why. New decisions get the next DEC number here |
 | 3 | Stakeholder map and RACI | This card: Stakeholders, RACI | Who needs what, and who is Responsible / Accountable / Consulted / Informed at each step |
 | 4 | To-be process map | This card: Process map | The quote-to-booking flow the MVP implements, with the system steps and the human steps |
 | 5 | Glossary | This card: Glossary | Each term links to its definition in DD-002, so there is one definition per term |
@@ -139,6 +139,12 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 | DEC-28 | Not used | — | Number skipped: the DD-014 build decisions were raised as DEC-29 and DEC-30, and the owner approved them under those IDs. Left empty so the IDs in the DD-014 card and the approval stay the same |
 | DEC-29 | DD-014 pre-check reference data (which field a slot fills, what a fixed wording means as a value, injection phrases) | A. New `contracts/precheck_v1.json` / B. Add to `playbook_v1.json` (playbook v1.1) / C. In code | **A:** kept as data, not code, and the signed-off playbook and the 15 specs stay at v1; a test fails if the file names a clause, variant, slot, field or phrase that isn't in the DD-006 files or schema v1.2 |
 | DEC-30 | DD-014 pre-check outputs in git | A. Commit `precheck_extraction.json` and `precheck_report.json` per deal / B. Generate them in tests only | **A:** same as DEC-27: DD-007 and DD-008 read stable files, behaviour changes show as diffs in review, and a test fails if a committed output is stale |
+| DEC-31 | DD-007 comparison model and LLM cost | A. Small Claude model (DEC-21 decision 5) / B. Free setup: Mistral free "Experiment" API plan by default, a local Ollama model as the comparison | **B (owner's choice):** 0 EUR in practice; the Ollama run never leaves the computer; the Experiment plan may use requests for training, acceptable only because all data is synthetic. Same comparison method (3 runs, accuracy, snippets, stability, cost, latency); `extractor/ollama.py` replaces `anthropic.py`; the €4 spend guard stays |
+| DEC-32 | DD-007 unreadable-value test case | A. UV-01 built in memory from DL-03 ("forty-five (45) days") / B. New DL-16 deal | **A:** DL-03 already has 45-day terms, so only the format changes; no new deal and the signed-off DD-003 set and keys stay closed |
+| DEC-33 | DD-007 opt-out date (DL-11) | A. LLM reads `opt_out_month`, code derives the date / B. LLM computes the date from the start date / C. Leave the date empty | **A:** same rule as DD-014 (`precheck_v1.json`); the LLM never does date arithmetic |
+| DEC-34 | DD-007 expected values for scoring | A. `tests/llm_expected.json`, hand-written from the signed specs / B. Score on the DD-008 outcome only | **A:** gives per-field accuracy for the model comparison; adds values, changes no key |
+| DEC-35 | DD-007 outputs in git | A. Commit `llm_report.json` and `extraction.json` per deal with a staleness test / B. Generate in tests only | **A:** same as DEC-30: DD-008 reads stable files and changes show as diffs |
+| DEC-36 | DD-007 Ollama comparison model | A. `llama3.1:8b` / B. `llama3.2` (3B) / C. `mistral` (7B) | **A:** a different vendor from the default, so the comparison says more; set in `.env` as `OLLAMA_MODEL` |
 
 ## Glossary
 One definition per term, kept in DD-002. This list only points to it.
@@ -190,7 +196,7 @@ Measured on the synthetic test set. These are not claims about real impact.
 
 ## Acceptance criteria
 - [x] Scope, out of scope and stakeholders agreed
-- [x] DEC-01 to DEC-30 decided and recorded here
+- [x] DEC-01 to DEC-36 decided and recorded here
 - [x] RACI reviewed and agreed by the owner (Finance books and owns the booking; Deal Desk clears)
 - [x] To-be process map reviewed by the owner; it matches the DD-005 Flows (parallel approvals, no placeholder check, separate Review and Blocked, Finance books) and the DD-008 outcomes
 - [x] Glossary terms link to DD-002, with no second definition anywhere else

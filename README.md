@@ -21,7 +21,7 @@ As deals get more complex (multi-year terms, step-ups, committed credits, non-st
 | DD-004 | Quote engine (slim) | MVP | Done |
 | DD-006 | Standard contract, clause playbook, generator | MVP | Done |
 | DD-014 | Deterministic pre-check: hash, diff, regex | MVP | Done |
-| DD-007 | LLM extraction for changed clauses | MVP | Next |
+| DD-007 | LLM extraction for changed clauses | MVP | Built, in review |
 | DD-008 | Comparator & decision | MVP | Not started |
 | DD-005 | Salesforce thin slice: gate, approvals, Flows | MVP | Not started |
 | DD-013 | Portfolio (slim) | MVP | Not started |
@@ -84,6 +84,18 @@ python -m dealdesk.precheck --all
 python -m dealdesk.precheck --check --all
 ```
 No LLM and no network. Each clause is matched against the standard wording and the playbook's allowed variants (typed slot patterns built from `standard_v1.json` and `playbook_v1.json`), fingerprinted with the masked SHA-256, and its values read with their source line. Only changed or unrecognised clauses, or a value that can't be read, go to `llm_queue` for DD-007. Missing pages (C-20), missing required clauses and text aimed at an AI (C-21) are flagged; a flagged clause is never queued. Field meanings and injection phrases are in `contracts/precheck_v1.json`. On the test set: 238 clauses read, 3 queued, 0 calls for the 3 clean deals.
+
+## Extract changed clauses with an LLM (DD-007)
+```bash
+# offline: replay the recorded model answers (no key, no network, 0 EUR)
+python -m extractor.run --all
+python -m extractor.run --all --check
+python -m extractor.compare          # writes reports/model_comparison.md from the fixtures
+# live (owner only): Mistral free Experiment plan by default, Ollama locally for the comparison
+python -m extractor.run --all --uv --live --record --runs 3
+python -m extractor.run --all --uv --provider ollama --live --record --runs 3
+```
+Only the clauses DD-014 queued are sent, one call each, with known names and emails redacted. Every value must come with a snippet found word for word in the clause, or it is dropped and C-19 is raised. The LLM never decides PASS / REVIEW / BLOCK. Settings are in `.env` (see `.env.example`); a spend guard stops live calls at 4 EUR, under the 5 EUR project cap. Data handling: the Mistral free plan may use requests for training, which is acceptable only because every contract here is synthetic; the Ollama model runs on the local machine.
 
 ## Principles
 Rules before code · hand-written answer keys before code · deterministic checks before AI · the LLM extracts, code decides · a human books · synthetic data only · no secrets in git.

@@ -1,0 +1,42 @@
+{
+ "version": "llm_expected/v1",
+ "rules_version": "1.4",
+ "how_written": "Hand-written from the signed-off DD-003 contract specs (planted_error and slot_values) and DD-007's DL-10 example, before any LLM answer was seen. Used only to score the model comparison and the recorded-fixture tests. It adds expected field values; it changes no answer key, spec or rule.",
+ "scoring": "A field is correct when its value matches and its snippet is verified. 'value' must match exactly (numbers compared as numbers). 'must_include' / 'may_include' compare a list as a set. status 'found' with value null means uncapped / no limit.",
+ "cases": {
+  "DL-10/CL-UPL-01": {
+   "source": "DL-10 contract_spec.json planted_error: cap rewritten to 'all services, including credit rates'; uplift_cap_pct 6; DD-007 card example",
+   "fields": {
+    "renewal_uplift_cap_pct": {"status": "found", "value": 6},
+    "renewal_uplift_cap_basis": {"status": "found", "value": "cpi_plus"},
+    "renewal_uplift_cap_cycles": {"status": "found", "value": 1},
+    "renewal_uplift_cap_applies_to": {"status": "found", "must_include": ["platform", "support", "credits"], "may_include": ["usage"],
+                                      "why_may_include": "'all Services' can be read to cover usage rates; C-14 blocks either way because credits is included"}
+   },
+   "dd008_needs": "renewal_uplift_cap_applies_to includes credits -> C-14 BLOCK"
+  },
+  "DL-11/CL-OPT-01": {
+   "source": "DL-11 contract_spec.json planted_error: 'opt-out at end of year 1, 30 days' notice'",
+   "fields": {
+    "opt_out_present": {"status": "found", "value": true},
+    "opt_out_month": {"status": "found", "value": 12},
+    "opt_out_notice_days": {"status": "found", "value": 30}
+   },
+   "dd008_needs": "opt_out_present true with no approved N-07 opt-out on the quote -> C-15 BLOCK"
+  },
+  "DL-12/CL-LIA-01": {
+   "source": "DL-12 contract_spec.json planted_error: liability cap 12 months replaced by uncapped liability",
+   "fields": {
+    "liability_cap_months": {"status": "found", "value": null}
+   },
+   "dd008_needs": "liability_cap_months found as uncapped (null) where the standard is 12 -> C-17 REVIEW, routed to Legal"
+  },
+  "UV-01/CL-PAY-01": {
+   "source": "DL-03 contract_spec.json payment_terms_days 45, written as 'forty-five (45) days' (extractor/cases.py)",
+   "fields": {
+    "payment_terms_days": {"status": "found", "value": 45}
+   },
+   "dd008_needs": "payment_terms_days 45 equals the approved 45 -> C-11 passes"
+  }
+ }
+}
