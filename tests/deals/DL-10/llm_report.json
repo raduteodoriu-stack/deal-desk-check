@@ -1,0 +1,78 @@
+{
+ "schema_version": "llm_report/v1",
+ "deal_id": "DL-10",
+ "provider": "mistral",
+ "model": "mistral-small-latest",
+ "prompt_version": "extract_v2",
+ "rules_version": "1.4",
+ "status": "ok",
+ "review_reasons": [],
+ "note": "The LLM only fills fields. PASS / REVIEW / BLOCK is decided by DD-008; 'review' here means the pipeline itself needs a person (DD-007 errors and C-19 / C-21 flags).",
+ "clauses": [
+  {
+   "clause_id": "CL-UPL-01",
+   "provider": "mistral",
+   "model": "mistral-small-latest",
+   "prompt_version": "extract_v2",
+   "status": "ok",
+   "fields": {
+    "renewal_uplift_cap_pct": {
+     "value": 6,
+     "source_snippet": "no more than 6%",
+     "page": 4,
+     "confidence": 1.0,
+     "status": "found"
+    },
+    "renewal_uplift_cap_basis": {
+     "value": "cpi_plus",
+     "source_snippet": "6% or Spanish CPI (INE) plus 2 percentage points, whichever is greater",
+     "page": 4,
+     "confidence": 1.0,
+     "status": "found"
+    },
+    "renewal_uplift_cap_cycles": {
+     "value": 1,
+     "source_snippet": "On the first renewal",
+     "page": 4,
+     "confidence": 1.0,
+     "status": "found"
+    },
+    "renewal_uplift_cap_applies_to": {
+     "value": [
+      "platform",
+      "support",
+      "credits"
+     ],
+     "source_snippet": "fees for all Services, including Compute Credit rates",
+     "page": 4,
+     "confidence": 1.0,
+     "status": "found"
+    }
+   },
+   "other_non_standard_clauses": [],
+   "embedded_instructions_detected": {
+    "value": false,
+    "source_snippet": ""
+   },
+   "snippets_verified": true,
+   "flags": [],
+   "notes": [],
+   "repairs": 0,
+   "calls": 1,
+   "usage": {
+    "input_tokens": 1298,
+    "output_tokens": 282,
+    "cost_eur": "0.002144"
+   },
+   "latency_ms": 1973,
+   "errors": []
+  }
+ ],
+ "flags": [],
+ "totals": {
+  "calls": 1,
+  "input_tokens": 1298,
+  "output_tokens": 282,
+  "cost_eur": "0.0021"
+ }
+}

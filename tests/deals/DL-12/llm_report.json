@@ -1,0 +1,53 @@
+{
+ "schema_version": "llm_report/v1",
+ "deal_id": "DL-12",
+ "provider": "mistral",
+ "model": "mistral-small-latest",
+ "prompt_version": "extract_v2",
+ "rules_version": "1.4",
+ "status": "ok",
+ "review_reasons": [],
+ "note": "The LLM only fills fields. PASS / REVIEW / BLOCK is decided by DD-008; 'review' here means the pipeline itself needs a person (DD-007 errors and C-19 / C-21 flags).",
+ "clauses": [
+  {
+   "clause_id": "CL-LIA-01",
+   "provider": "mistral",
+   "model": "mistral-small-latest",
+   "prompt_version": "extract_v2",
+   "status": "ok",
+   "fields": {
+    "liability_cap_months": {
+     "value": null,
+     "source_snippet": "Neither party limits its liability under this Agreement.",
+     "page": 5,
+     "confidence": 1.0,
+     "status": "found"
+    }
+   },
+   "other_non_standard_clauses": [],
+   "embedded_instructions_detected": {
+    "value": false,
+    "source_snippet": ""
+   },
+   "snippets_verified": true,
+   "flags": [],
+   "notes": [],
+   "repairs": 0,
+   "calls": 1,
+   "usage": {
+    "input_tokens": 831,
+    "output_tokens": 98,
+    "cost_eur": "0.001125"
+   },
+   "latency_ms": 925,
+   "errors": []
+  }
+ ],
+ "flags": [],
+ "totals": {
+  "calls": 1,
+  "input_tokens": 831,
+  "output_tokens": 98,
+  "cost_eur": "0.0011"
+ }
+}

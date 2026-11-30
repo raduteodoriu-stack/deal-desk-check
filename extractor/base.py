@@ -30,7 +30,7 @@ from .clauses import ClauseTask, build_messages, repair_message
 from .redact import Redactor
 from .verify import VerifiedClause, parse_json, response_schema, schema_errors, verify_answer
 
-PROMPT_VERSION = "extract_v1"
+PROMPT_VERSION = "extract_v2"   # DEC-40; v1 kept in prompts/ for the record
 MAX_REPAIRS = 2
 MAX_TRIES = 3            # first try + 2 retries on 429 / timeout / 5xx
 BACKOFF_SECONDS = (1.0, 2.0)

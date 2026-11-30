@@ -92,10 +92,10 @@ python -m extractor.run --all
 python -m extractor.run --all --check
 python -m extractor.compare          # writes reports/model_comparison.md from the fixtures
 # live (owner only): Mistral free Experiment plan by default, Ollama locally for the comparison
-python -m extractor.run --all --uv --live --record --runs 3
+python -m extractor.run --all --uv --live --record --runs 3      # prompt extract_v2 (DEC-40)
 python -m extractor.run --all --uv --provider ollama --live --record --runs 3
 ```
-Only the clauses DD-014 queued are sent, one call each, with known names and emails redacted. Every value must come with a snippet found word for word in the clause, or it is dropped and C-19 is raised. The LLM never decides PASS / REVIEW / BLOCK. Settings are in `.env` (see `.env.example`); a spend guard stops live calls at 4 EUR, under the 5 EUR project cap. Data handling: the Mistral free plan may use requests for training, which is acceptable only because every contract here is synthetic; the Ollama model runs on the local machine.
+Only the clauses DD-014 queued are sent, one call each, with known names and emails redacted. Every value must come with a snippet found word for word in the clause, or it is dropped and C-19 is raised. The LLM never decides PASS / REVIEW / BLOCK. Settings are in `.env` (see `.env.example`); a spend guard stops live calls at 4 EUR, under the 5 EUR project cap. Data handling: Mistral's API needed the minimum paid credits in practice (DEC-39); the whole recorded test set cost 0.0174 EUR, 0.0347 EUR with the earlier prompt. Mistral may use requests for training on its free plan, which is acceptable here only because every contract is synthetic; the Ollama model runs on the local machine. Results: `reports/model_comparison.md` (Mistral 100% of fields, llama3.1:8b 78%: it missed the credits on DL-10).
 
 ## Principles
 Rules before code · hand-written answer keys before code · deterministic checks before AI · the LLM extracts, code decides · a human books · synthetic data only · no secrets in git.

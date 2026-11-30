@@ -1,0 +1,19 @@
+{
+ "schema_version": "llm_report/v1",
+ "deal_id": "DL-03",
+ "provider": "mistral",
+ "model": "none (no clause queued)",
+ "prompt_version": "extract_v2",
+ "rules_version": "1.4",
+ "status": "ok",
+ "review_reasons": [],
+ "note": "The LLM only fills fields. PASS / REVIEW / BLOCK is decided by DD-008; 'review' here means the pipeline itself needs a person (DD-007 errors and C-19 / C-21 flags).",
+ "clauses": [],
+ "flags": [],
+ "totals": {
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_eur": "0.0000"
+ }
+}

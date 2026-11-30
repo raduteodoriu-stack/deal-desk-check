@@ -16,7 +16,7 @@ The deal desk fixes these with one written policy, an approval path the system w
 | # | Deliverable | Where | What it contains |
 |---|---|---|---|
 | 1 | Scope statement | This card: In scope / Out of scope | The MVP boundary and the deferred list, so every later card can be checked against it |
-| 2 | Decision log | This card: Decisions | DEC-01 to DEC-39 with the option chosen and why. New decisions get the next DEC number here |
+| 2 | Decision log | This card: Decisions | DEC-01 to DEC-40 with the option chosen and why. New decisions get the next DEC number here |
 | 3 | Stakeholder map and RACI | This card: Stakeholders, RACI | Who needs what, and who is Responsible / Accountable / Consulted / Informed at each step |
 | 4 | To-be process map | This card: Process map | The quote-to-booking flow the MVP implements, with the system steps and the human steps |
 | 5 | Glossary | This card: Glossary | Each term links to its definition in DD-002, so there is one definition per term |
@@ -148,6 +148,7 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 | DEC-37 | DD-007 injection claims made by the LLM | A. C-21 only when the DD-014 screen also matches the quoted words; otherwise a reviewer note / B. Flag every LLM claim / C. Drop the LLM injection field / D. Tighten the prompt (extract_v2) | **A:** llama3.1:8b called DL-12's ordinary liability wording "instructions" in 3 of 3 runs, a false C-21 that lowers K-11. Contracts come from internal teams and systems, so real injections should be rare (owner). Clauses the screen matches are never sent, so in practice an LLM claim is a note (`injection_claim_unconfirmed`) and only the screen raises C-21 |
 | DEC-38 | DD-008 changed clause whose LLM values all equal the standard | A. REVIEW, never PASS / B. Trust the values | **A:** DD-014 saw the words change, so the meaning changed or a person checks. llama3.1:8b read DL-10's "including Compute Credit rates" as platform + support only, which would have passed C-14. Keeps the DD-007 promise that a wrong answer can't become a PASS |
 | DEC-39 | DD-007 Mistral access after HTTP 402 (`billing_no_api_budget_configured`) | A. Add the minimum Mistral credits, Mistral stays default / B. Ollama only for now / C. Switch to another free provider | **A (owner's choice):** the Experiment plan's API needed billing in practice. The owner added the minimum credits; spend is tracked in `logs/llm/spend.jsonl`, guard at 4 EUR, cap 5 EUR. Same method as DEC-31 |
+| DEC-40 | DD-007 renewal cycles missed on DL-10 with prompt v1 | A. Prompt `extract_v2`: general counting rule in the cycles field help, re-record both models / B. Accept the miss and test only the planted rule's fields / C. Code fills cycles from the phrase "On the first renewal" | **A (owner: the tool must be useful):** both models missed it 3 of 3 with v1, which would add a C-19 to DL-10 that the key doesn't have. B moves a known gap to DD-008; C can misread a rewritten clause that keeps the phrase. Rule added after seeing v1 answers, documented; v1 results kept in `reports/model_comparison_extract_v1.md` |
 
 ## Glossary
 One definition per term, kept in DD-002. This list only points to it.
@@ -199,7 +200,7 @@ Measured on the synthetic test set. These are not claims about real impact.
 
 ## Acceptance criteria
 - [x] Scope, out of scope and stakeholders agreed
-- [x] DEC-01 to DEC-39 decided and recorded here
+- [x] DEC-01 to DEC-40 decided and recorded here
 - [x] RACI reviewed and agreed by the owner (Finance books and owns the booking; Deal Desk clears)
 - [x] To-be process map reviewed by the owner; it matches the DD-005 Flows (parallel approvals, no placeholder check, separate Review and Blocked, Finance books) and the DD-008 outcomes
 - [x] Glossary terms link to DD-002, with no second definition anywhere else

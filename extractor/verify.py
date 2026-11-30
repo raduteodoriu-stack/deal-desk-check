@@ -65,8 +65,10 @@ FIELD_TYPES: dict[str, dict[str, Any]] = {
                                          "help": "fixed = a fixed percentage only; cpi_plus = the greater of a percentage "
                                                  "and a consumer price index plus points"},
     "renewal.renewal_uplift_cap_cycles": {"schema": {"type": "integer", "minimum": 1}, "nullable_found": True,
-                                          "help": "how many renewals the cap covers; value null with status found if it "
-                                                  "covers every renewal with no limit"},
+                                          "help": "how many renewals the cap covers. Count the renewals the wording names: "
+                                                  "'on the first renewal' = 1, 'on the first two renewals' = 2. Value null "
+                                                  "with status found if it covers every renewal with no limit "
+                                                  "('at each renewal')"},
     "renewal.renewal_uplift_cap_applies_to": {
         "schema": {"type": "array", "minItems": 1, "uniqueItems": True,
                    "items": {"enum": ["platform", "support", "credits", "usage"]}},

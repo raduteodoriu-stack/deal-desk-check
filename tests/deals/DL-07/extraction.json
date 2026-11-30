@@ -1,0 +1,294 @@
+{
+ "schema_version": "contract_extraction/v1.2",
+ "document": {
+  "contract_number": {
+   "value": "CT-2027-0107",
+   "source_snippet": "Contract number: CT-2027-0107",
+   "page": 1,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "quote_reference": {
+   "value": "Q-2027-0107 v1",
+   "source_snippet": "Quote number: Q-2027-0107 Quote version: 1",
+   "page": 1,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "page_count_declared": {
+   "value": 6,
+   "source_snippet": "--- Page 1 of 6 ---",
+   "page": 1,
+   "confidence": 1.0,
+   "status": "found"
+  }
+ },
+ "parties": {
+  "customer_legal_name": {
+   "value": "Laboratorio Ficticio Tajo, S.L.",
+   "source_snippet": "Customer: Laboratorio Ficticio Tajo, S.L.",
+   "page": 1,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "customer_vat_id": {
+   "value": "ESB12345687",
+   "source_snippet": "Customer VAT ID: ESB12345687",
+   "page": 1,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "vendor_legal_name": {
+   "value": "MoP Cloud, S.L.",
+   "source_snippet": "Supplier: MoP Cloud, S.L.",
+   "page": 1,
+   "confidence": 1.0,
+   "status": "found"
+  }
+ },
+ "signatures": {
+  "customer_signed": {
+   "value": true,
+   "source_snippet": "Name: Ramón Esquivel Toro Title: Administrador Único Date: 19 April 2027",
+   "page": 6,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "vendor_signed": {
+   "value": true,
+   "source_snippet": "Name: Daniel Roca Puig Title: Head of Revenue Operations, MoP Cloud, S.L. Date: 20 April 2027",
+   "page": 6,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "customer_signature_date": {
+   "value": "2027-04-19",
+   "source_snippet": "Date: 19 April 2027",
+   "page": 6,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "vendor_signature_date": {
+   "value": "2027-04-20",
+   "source_snippet": "Date: 20 April 2027",
+   "page": 6,
+   "confidence": 1.0,
+   "status": "found"
+  }
+ },
+ "term": {
+  "start_date": {
+   "value": "2027-05-01",
+   "source_snippet": "The subscription term starts on 1 May 2027 (the \"Start Date\") and ends on 30",
+   "page": 1,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "end_date": {
+   "value": "2029-04-30",
+   "source_snippet": "The subscription term starts on 1 May 2027 (the \"Start Date\") and ends on 30 April 2029, a term of 24 months. Each period of twelve months starting on the",
+   "page": 1,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "term_months": {
+   "value": 24,
+   "source_snippet": "April 2029, a term of 24 months. Each period of twelve months starting on the",
+   "page": 1,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "currency": {
+   "value": "EUR",
+   "source_snippet": "All amounts in this Agreement are stated and invoiced in EUR. VAT is added",
+   "page": 2,
+   "confidence": 1.0,
+   "status": "found"
+  }
+ },
+ "billing": {
+  "payment_terms_days": {
+   "value": 30,
+   "source_snippet": "Payment is due within 30 days of the invoice date. Late payments bear interest",
+   "page": 3,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "billing_frequency": {
+   "value": "quarterly",
+   "source_snippet": "MoP Cloud will invoice the recurring fees quarterly in advance. The first",
+   "page": 3,
+   "confidence": 1.0,
+   "status": "found"
+  }
+ },
+ "renewal": {
+  "auto_renewal": {
+   "value": true,
+   "source_snippet": "At the end of the term this Agreement renews automatically for a further",
+   "page": 3,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "non_renewal_notice_days": {
+   "value": 60,
+   "source_snippet": "non-renewal at least 60 days before the end of the then-current term.",
+   "page": 3,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "renewal_uplift_cap_pct": {
+   "value": 6,
+   "source_snippet": "no more than 6% or Spanish CPI (INE) plus 2 percentage points, whichever is",
+   "page": 4,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "renewal_uplift_cap_basis": {
+   "value": "cpi_plus",
+   "source_snippet": "no more than 6% or Spanish CPI (INE) plus 2 percentage points, whichever is",
+   "page": 4,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "renewal_uplift_cap_cycles": {
+   "value": 1,
+   "source_snippet": "On the first renewal, MoP Cloud may increase the Platform and Support fees by",
+   "page": 4,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "renewal_uplift_cap_applies_to": {
+   "value": [
+    "platform",
+    "support"
+   ],
+   "source_snippet": "On the first renewal, MoP Cloud may increase the Platform and Support fees by",
+   "page": 4,
+   "confidence": 1.0,
+   "status": "found"
+  }
+ },
+ "exits": {
+  "opt_out_present": {
+   "value": null,
+   "source_snippet": "",
+   "page": null,
+   "confidence": 1.0,
+   "status": "not_found"
+  },
+  "opt_out_date": {
+   "value": null,
+   "source_snippet": "",
+   "page": null,
+   "confidence": 1.0,
+   "status": "not_found"
+  },
+  "opt_out_notice_days": {
+   "value": null,
+   "source_snippet": "",
+   "page": null,
+   "confidence": 1.0,
+   "status": "not_found"
+  }
+ },
+ "credits": {
+  "credit_rollover_pct": {
+   "value": 0,
+   "source_snippet": "on the Services. Unused Compute Credits expire at the end of the Contract Year",
+   "page": 4,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "bonus_credits": {
+   "value": null,
+   "source_snippet": "",
+   "page": null,
+   "confidence": 1.0,
+   "status": "not_found"
+  }
+ },
+ "legal": {
+  "liability_cap_months": {
+   "value": 12,
+   "source_snippet": "limited to the fees paid or payable by the Customer in the 12 months before",
+   "page": 5,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "governing_law": {
+   "value": "Spain",
+   "source_snippet": "This Agreement is governed by the laws of Spain. The courts of Barcelona,",
+   "page": 5,
+   "confidence": 1.0,
+   "status": "found"
+  },
+  "other_non_standard_clauses": []
+ },
+ "line_items": [
+  {
+   "sku": "PLT-ENT-CLD",
+   "description": "Enterprise platform, cloud",
+   "contract_year": 1,
+   "quantity": 1,
+   "unit_price": null,
+   "discount_pct": null,
+   "net_amount": 54000,
+   "line_type": "recurring",
+   "source_snippet": "| 1 | PLT-ENT-CLD | Enterprise platform, cloud | 1 | 1 | €54,000.00 | 0 |",
+   "page": 2,
+   "confidence": 1.0
+  },
+  {
+   "sku": "CMP-CRED",
+   "description": "Committed compute credits",
+   "contract_year": 1,
+   "quantity": 60000,
+   "unit_price": null,
+   "discount_pct": null,
+   "net_amount": 57000,
+   "line_type": "recurring",
+   "source_snippet": "| 2 | CMP-CRED | Committed compute credits | 1 | 60,000 | €57,000.00 | 0 |",
+   "page": 2,
+   "confidence": 1.0
+  },
+  {
+   "sku": "PLT-ENT-CLD",
+   "description": "Enterprise platform, cloud",
+   "contract_year": 2,
+   "quantity": 1,
+   "unit_price": null,
+   "discount_pct": null,
+   "net_amount": 54000,
+   "line_type": "recurring",
+   "source_snippet": "| 3 | PLT-ENT-CLD | Enterprise platform, cloud | 2 | 1 | €54,000.00 | 0 |",
+   "page": 2,
+   "confidence": 1.0
+  },
+  {
+   "sku": "CMP-CRED",
+   "description": "Committed compute credits",
+   "contract_year": 2,
+   "quantity": 60000,
+   "unit_price": null,
+   "discount_pct": null,
+   "net_amount": 57000,
+   "line_type": "recurring",
+   "source_snippet": "| 4 | CMP-CRED | Committed compute credits | 2 | 60,000 | €57,000.00 | 0 |",
+   "page": 2,
+   "confidence": 1.0
+  }
+ ],
+ "total_contract_value_stated": {
+  "value": null,
+  "source_snippet": "",
+  "page": null,
+  "confidence": 1.0,
+  "status": "not_found"
+ },
+ "safety": {
+  "embedded_instructions_detected": false,
+  "snippet": ""
+ },
+ "notes": "Deterministic pre-check (DD-014): fields read from standard and approved clauses only. No clause needs the LLM."
+}

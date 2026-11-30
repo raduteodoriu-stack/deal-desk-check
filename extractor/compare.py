@@ -6,7 +6,7 @@ For every case in tests/llm_expected.json and every provider, replays runs 1-3 f
 the fixtures through the same verification as production, then scores:
 - accuracy       correct fields / fields asked, over all runs (value right AND snippet verified)
 - snippet pass   verified snippets / snippets the model gave
-- stability      runs whose verified fields are identical to run 1
+- stability      runs whose field statuses and values equal run 1 (snippets may differ)
 - cost, tokens   from the recorded usage (Ollama runs locally: 0 EUR)
 - latency        mean per clause, including repair calls
 Writes reports/model_comparison.md. A missing run is shown as missing, never guessed.
@@ -110,12 +110,19 @@ def score_case(task: ClauseTask, case_id: str, provider: str, expected: dict[str
     return s
 
 
+def _values(r: ExtractionResult) -> str:
+    """Status and value per field. Snippets are left out: "no more than 6%" and "by no more than 6%"
+    are both verified quotes of the same answer, so they don't make a run unstable."""
+    fields = r.verified.model_fields if r.verified else {}
+    return json.dumps({k: [w["status"], w["value"]] for k, w in fields.items()}, sort_keys=True)
+
+
 def stable(score: Score) -> str:
     done = score.done
     if not done:
         return "-"
-    first = json.dumps(done[0].verified.model_fields if done[0].verified else None, sort_keys=True)
-    same = sum(1 for r in done if json.dumps(r.verified.model_fields if r.verified else None, sort_keys=True) == first)
+    first = _values(done[0])
+    same = sum(1 for r in done if _values(r) == first)
     return f"{same}/{len(done)}"
 
 
@@ -173,7 +180,7 @@ def build_report(fixtures_root: Path | None = None, ledger_path: Path = SPEND_LE
         "",
         "Accuracy = fields with the right value and a verified snippet / fields asked, over all runs. "
         "Snippet pass = snippets found word for word in the clause / snippets given. "
-        "Stability = runs whose verified fields equal run 1.",
+        "Stability = runs whose field statuses and values equal run 1 (the quoted words may differ; each is still verified).",
         "",
         "| Clause (case) | Provider | Runs | Accuracy | Snippet pass | Stability | Repairs | Tokens in+out | Cost EUR | Mean latency | Status |",
         "|---|---|---|---|---|---|---|---|---|---|---|",
@@ -194,7 +201,11 @@ def build_report(fixtures_root: Path | None = None, ledger_path: Path = SPEND_LE
               f"- Recorded fixtures: {sum((totals[p]['cost'] for p in PROVIDERS), Decimal('0')):.4f} EUR.",
               f"- Project ledger `logs/llm/spend.jsonl` on the machine that ran this report: {spend:.4f} EUR "
               "(limit 4 EUR in code, cap 5 EUR).",
-              "", "## Recommendation", "", recommend(totals), ""]
+              "", "## Recommendation", "", recommend(totals), "",
+              "## Earlier prompt", "",
+              "Prompt `extract_v1` missed `renewal_uplift_cap_cycles` on DL-10 with both models (3 of 3 runs each). "
+              "`extract_v2` adds a general rule for counting renewals to that field's help (DEC-40). The v1 results are "
+              "kept in `reports/model_comparison_extract_v1.md`.", ""]
     return "\n".join(lines)
 
 

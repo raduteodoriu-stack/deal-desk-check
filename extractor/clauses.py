@@ -25,7 +25,7 @@ from dealdesk.precheck.screens import compile_injection, screen_text
 from .verify import FIELD_TYPES, HELPER_SLOTS, FieldSpec, field_spec, helper_spec, repair_text, response_shape
 
 REPO = Path(__file__).resolve().parents[1]
-PROMPT_FILE = REPO / "prompts" / "extract_v1.md"
+PROMPT_FILE = REPO / "prompts" / "extract_v2.md"
 
 
 class HeldClause(Exception):

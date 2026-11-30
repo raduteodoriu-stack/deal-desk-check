@@ -560,3 +560,9 @@ def test_runner_prints_why_a_clause_failed(monkeypatch, capsys):
     assert runmod.main([str(DEALS / "DL-10"), "--live"]) == 0
     err = capsys.readouterr().err
     assert "CL-UPL-01: provider error (not retried): HTTP 401" in err
+
+
+def test_cycles_field_help_says_how_to_count_renewals():
+    # DEC-40: with extract_v1 both models left DL-10's cycles empty although the clause says "On the first renewal"
+    user = build_messages(task("DL-10"))[-1]["content"]
+    assert "'on the first renewal' = 1" in user and "'at each renewal'" in user
