@@ -331,6 +331,18 @@ DD-014 sees the hash differ from both the standard and every allowed variant, so
 
 **Change to DD-003's format:** `planted_error` gains `type` (the five types above) and `clause_id`, and `clause_text` errors carry the replacement wording in `text`. No answer-key values change.
 
+**Build notes** (built to the card; DEC-26 and DEC-27 are proposed and awaiting the owner)
+| Topic | What the build does |
+|---|---|
+| Page layout (DEC-26, proposed A) | Each clause sits on a fixed page, written in `standard_v1.json`: p1 PTY, REF, TRM · p2 ORD, CUR · p3 PAY, BIL, REN · p4 UPL, OPT, CRD, BON · p5 OVG, LIA, LAW, DPA · p6 GEN, SIG. Every page is padded to 55 lines, so inserting or removing a clause never moves another clause. DL-14 therefore always loses CL-UPL-01, CL-OPT-01 and CL-CRD-01 with page 4 |
+| Committed fixtures (DEC-27, proposed A) | `contract.txt` and `contract_manifest.json` are written into each `tests/deals/DL-xx/` folder and committed. A test fails if a committed file differs from a fresh render (`python -m dealdesk.contracts.generate --check --all`) |
+| Units in the wording | The `%` sign and words such as `days` and `months` are literal wording next to the slot (`{{uplift_cap_pct}}%`, `{{payment_terms_days}} days`), because the signed DL-10 spec writes `{{uplift_cap_pct}}%`. The slot itself is the number only. Formats and regexes per slot type are in `standard_v1.json` (`slot_types`), so DD-014 builds its patterns from the file, not from code |
+| Clause numbers | Fixed per clause (8.2 is always CL-UPL-01). An absent optional clause (CL-OPT-01, CL-BON-01) leaves a gap rather than renumbering |
+| Masked hash | SHA-256 of the clause body with slots left as `{{name}}` and whitespace collapsed; heading excluded. Standard hashes are in `standard_v1.json`, variant hashes in `playbook_v1.md`. Refresh with `python -m dealdesk.contracts.generate --refresh-hashes`; a test fails if they are stale |
+| Contract manifest | Per clause: variant, page, status (`standard`, `known_variant`, `changed`, `removed`, `absent`), masked hash, and whether it sits on a removed page; plus the clauses the planted error changed. This is the ground truth DD-014's tests compare against |
+| Totals | The order form states no contract total. A stated total would have to move with DL-05 / DL-06's planted errors, which the specs don't list in `also_changes` |
+| Signed-off data | No answer key, contract spec or rule value changed. Rules stay v1.4 |
+
 **Acceptance criteria**
 - [ ] `standard_v1.txt` has 18 clauses, each heading carrying exactly one clause ID; `standard_v1.json` lists every clause, its slots and its masked-body hash
 - [ ] `playbook_v1.json` covers every clause; every allowed variant names its N-rule and approvers; every forbidden example names the C-rule it breaks; C-11 to C-17 and C-23 each appear at least once

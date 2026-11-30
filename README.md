@@ -19,7 +19,7 @@ As deals get more complex (multi-year terms, step-ups, committed credits, non-st
 | DD-002 | Policy & rules v1.4 | MVP | Done |
 | DD-003 | Test deal set & answer keys | MVP | Done |
 | DD-004 | Quote engine (slim) | MVP | Done |
-| DD-006 | Standard contract, clause playbook, generator | MVP | Next |
+| DD-006 | Standard contract, clause playbook, generator | MVP | Built, awaiting sign-off |
 | DD-014 | Deterministic pre-check: hash, diff, regex | MVP | Not started |
 | DD-007 | LLM extraction for changed clauses | MVP | Not started |
 | DD-008 | Comparator & decision | MVP | Not started |
@@ -62,6 +62,18 @@ python -m dealdesk.review tests/deals/DL-01 --rules rules/deal_desk_rules_v1.4.j
 python -m dealdesk.review --batch tests/deals tests/quotes --rules rules/deal_desk_rules_v1.4.json --csv out.csv
 ```
 Q-11 / Q-12 discount warnings are also appended to `records/discount_warnings.csv` (git-ignored).
+
+## Generate the test contracts (DD-006)
+```bash
+# one deal: writes tests/deals/DL-10/contract.txt and contract_manifest.json
+python -m dealdesk.contracts.generate tests/deals/DL-10
+# every deal, or check that the committed contracts are current
+python -m dealdesk.contracts.generate --all
+python -m dealdesk.contracts.generate --check --all
+# rebuild the readable playbook from contracts/playbook_v1.json
+python -m dealdesk.contracts.render_playbook
+```
+The standard template is `contracts/template/standard_v1.txt` (18 clauses, one clause ID per heading); `standard_v1.json` holds page layout, slot formats and masked hashes; `contracts/playbook_v1.json` holds allowed variants and forbidden examples. Every contract starts with `FICTIONAL SAMPLE`.
 
 ## Principles
 Rules before code · hand-written answer keys before code · deterministic checks before AI · the LLM extracts, code decides · a human books · synthetic data only · no secrets in git.

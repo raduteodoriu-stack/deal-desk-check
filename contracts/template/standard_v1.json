@@ -1,0 +1,456 @@
+{
+  "template_version": "standard_v1",
+  "template_file": "contracts/template/standard_v1.txt",
+  "playbook": "contracts/playbook_v1.json",
+  "synthetic_marker": "FICTIONAL SAMPLE: MoP Cloud test agreement, not a real contract",
+  "title": "MOP CLOUD SUBSCRIPTION AGREEMENT",
+  "layout": {
+    "page_count": 6,
+    "page_lines": 55,
+    "line_width": 78,
+    "page_marker": "--- Page {page} of {pages} ---",
+    "page_1_starts_with": "synthetic marker line, then the page marker",
+    "clause_heading": "{number} {heading} [{clause_id}]",
+    "clause_numbers": "fixed per clause; an absent optional clause does not renumber the others",
+    "pages": "each clause sits on a fixed page (below), so every contract has the same page layout and a missing page always loses the same clauses",
+    "wrap": "prose lines wrapped at line_width; labelled lines and order-table rows are never wrapped"
+  },
+  "hash": {
+    "algorithm": "sha256",
+    "masked_body": "clause body only (heading excluded), slot values replaced by {{slot_name}}, every run of whitespace collapsed to one space",
+    "prefix": "sha256:"
+  },
+  "slot_types": {
+    "date": {
+      "format": "day without leading zero, English month name, four-digit year",
+      "example": "1 March 2027",
+      "regex": "\\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) \\d{4}"
+    },
+    "money": {
+      "format": "euro sign, comma thousands separator, two decimals",
+      "example": "€51,000.00",
+      "regex": "€\\d{1,3}(?:,\\d{3})*\\.\\d{2}"
+    },
+    "integer": {
+      "format": "digits, comma thousands separator; any unit (days, months) is literal wording after the slot",
+      "example": "100,000",
+      "regex": "\\d{1,3}(?:,\\d{3})*"
+    },
+    "percent": {
+      "format": "number without trailing zeros; the % sign is literal wording after the slot",
+      "example": "6",
+      "regex": "\\d+(?:\\.\\d+)?"
+    },
+    "text": {
+      "format": "free text to the end of the line (labelled lines only)",
+      "example": "Universidad Ficticia del Segura",
+      "regex": "[^\\n]+"
+    },
+    "code": {
+      "format": "upper-case letters, digits and hyphens",
+      "example": "ESB47210583",
+      "regex": "[A-Z0-9][A-Z0-9-]*"
+    },
+    "currency": {
+      "format": "ISO 4217 code",
+      "example": "EUR",
+      "regex": "[A-Z]{3}"
+    },
+    "billing_frequency": {
+      "format": "one fixed phrase per value",
+      "example": "annually in advance",
+      "values": {
+        "annual_in_advance": "annually in advance",
+        "multi_year_upfront": "in full in advance for the whole term",
+        "quarterly": "quarterly in advance",
+        "monthly": "monthly in advance"
+      },
+      "regex": "annually in advance|in full in advance for the whole term|quarterly in advance|monthly in advance"
+    },
+    "credit_schedule": {
+      "format": "'Contract Year n: quantity' per year, joined by '; '",
+      "example": "Contract Year 1: 100,000; Contract Year 2: 150,000",
+      "regex": "Contract Year \\d+: \\d{1,3}(?:,\\d{3})*(?:; Contract Year \\d+: \\d{1,3}(?:,\\d{3})*)*"
+    },
+    "order_table": {
+      "format": "one pipe-separated row per SKU per Contract Year, after a fixed header row",
+      "example": "| 1 | PLT-ENT-CLD | Enterprise platform, cloud | 1 | 1 | €51,000.00 | 0 |",
+      "header": "| Line | SKU | Description | Contract year | Quantity | Net amount | Free months |",
+      "columns": [
+        "line_no",
+        "sku",
+        "description",
+        "contract_year",
+        "quantity (integer)",
+        "net_amount (money)",
+        "free_months"
+      ],
+      "regex": "\\| \\d+ \\| [A-Z0-9-]+ \\| [^|\\n]+ \\| \\d+ \\| \\d{1,3}(?:,\\d{3})* \\| €\\d{1,3}(?:,\\d{3})*\\.\\d{2} \\| \\d+ \\|"
+    }
+  },
+  "slots": {
+    "vendor_legal_name": {
+      "type": "text",
+      "source": "vendor_legal_name"
+    },
+    "customer_legal_name": {
+      "type": "text",
+      "source": "customer_legal_name"
+    },
+    "customer_vat_id": {
+      "type": "code",
+      "source": "customer_vat_id"
+    },
+    "customer_address": {
+      "type": "text",
+      "source": "customer_address"
+    },
+    "contract_number": {
+      "type": "code",
+      "source": "spec.contract_number"
+    },
+    "quote_number": {
+      "type": "code",
+      "source": "quote_number"
+    },
+    "quote_version": {
+      "type": "integer",
+      "source": "quote_version"
+    },
+    "start_date": {
+      "type": "date",
+      "source": "start_date"
+    },
+    "end_date": {
+      "type": "date",
+      "source": "end_date"
+    },
+    "term_months": {
+      "type": "integer",
+      "source": "term_months"
+    },
+    "order_lines": {
+      "type": "order_table",
+      "source": "order_lines"
+    },
+    "currency": {
+      "type": "currency",
+      "source": "currency"
+    },
+    "payment_terms_days": {
+      "type": "integer",
+      "source": "payment_terms_days"
+    },
+    "billing_frequency": {
+      "type": "billing_frequency",
+      "source": "billing_frequency"
+    },
+    "non_renewal_notice_days": {
+      "type": "integer",
+      "source": "non_renewal_notice_days"
+    },
+    "uplift_cap_pct": {
+      "type": "percent",
+      "source": "uplift_cap_pct"
+    },
+    "uplift_cap_cycles": {
+      "type": "integer",
+      "source": "uplift_cap_cycles"
+    },
+    "opt_out_month": {
+      "type": "integer",
+      "source": "opt_out_month"
+    },
+    "opt_out_notice_days": {
+      "type": "integer",
+      "source": "opt_out_notice_days"
+    },
+    "credits_per_year": {
+      "type": "credit_schedule",
+      "source": "credits_per_year"
+    },
+    "credit_rollover_pct": {
+      "type": "percent",
+      "source": "credit_rollover_pct"
+    },
+    "bonus_credits_per_year": {
+      "type": "credit_schedule",
+      "source": "bonus_credits_per_year"
+    },
+    "overage_rate": {
+      "type": "money",
+      "source": "overage_rate"
+    },
+    "liability_cap_months": {
+      "type": "integer",
+      "source": "liability_cap_months"
+    },
+    "customer_signatory_name": {
+      "type": "text",
+      "source": "signatures.customer.name"
+    },
+    "customer_signatory_title": {
+      "type": "text",
+      "source": "signatures.customer.title"
+    },
+    "customer_signature_date": {
+      "type": "date",
+      "source": "signatures.customer.date"
+    },
+    "vendor_signatory_name": {
+      "type": "text",
+      "source": "signatures.vendor.name"
+    },
+    "vendor_signatory_title": {
+      "type": "text",
+      "source": "signatures.vendor.title"
+    },
+    "vendor_signature_date": {
+      "type": "date",
+      "source": "signatures.vendor.date"
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "CL-PTY-01",
+      "number": "1",
+      "heading": "Parties",
+      "page": 1,
+      "required": true,
+      "default": "standard",
+      "template_wording": "standard",
+      "slots": [
+        "vendor_legal_name",
+        "customer_legal_name",
+        "customer_vat_id",
+        "customer_address"
+      ],
+      "masked_sha256": "sha256:f298f134b0b66a97e9c1ff67228b6b01049dcb8018192edfff95ebf21c67321d"
+    },
+    {
+      "clause_id": "CL-REF-01",
+      "number": "2",
+      "heading": "Order reference",
+      "page": 1,
+      "required": true,
+      "default": "standard",
+      "template_wording": "standard",
+      "slots": [
+        "contract_number",
+        "quote_number",
+        "quote_version"
+      ],
+      "masked_sha256": "sha256:f7ca1e119bc4eec042daf5fb41c35df065e203423d5253371bab3128dcf88434"
+    },
+    {
+      "clause_id": "CL-TRM-01",
+      "number": "3",
+      "heading": "Term",
+      "page": 1,
+      "required": true,
+      "default": "standard",
+      "template_wording": "standard",
+      "slots": [
+        "start_date",
+        "end_date",
+        "term_months"
+      ],
+      "masked_sha256": "sha256:8692dd7c5065f50b79f5870d264c6278004fb9209cd2b35508bb777b3dfe8a79"
+    },
+    {
+      "clause_id": "CL-ORD-01",
+      "number": "4",
+      "heading": "Order form",
+      "page": 2,
+      "required": true,
+      "default": "standard",
+      "template_wording": "standard",
+      "slots": [
+        "order_lines"
+      ],
+      "masked_sha256": "sha256:aad81045e85863eaae85bb0806528de1c14ce779d2c4f461dc4e26e98a847b49"
+    },
+    {
+      "clause_id": "CL-CUR-01",
+      "number": "5",
+      "heading": "Currency",
+      "page": 2,
+      "required": true,
+      "default": "standard",
+      "template_wording": "standard",
+      "slots": [
+        "currency"
+      ],
+      "masked_sha256": "sha256:96bb3cc581df53c4f6ce3c72a7179b17e0949bea6557f5805e025e06815a9f12"
+    },
+    {
+      "clause_id": "CL-PAY-01",
+      "number": "6",
+      "heading": "Payment terms",
+      "page": 3,
+      "required": true,
+      "default": "standard",
+      "template_wording": "standard",
+      "slots": [
+        "payment_terms_days"
+      ],
+      "masked_sha256": "sha256:4ec3fb6db79b4f144af458c8cfe7275f9071391e4f38fb97f7b780c640f3eadc"
+    },
+    {
+      "clause_id": "CL-BIL-01",
+      "number": "7",
+      "heading": "Invoicing",
+      "page": 3,
+      "required": true,
+      "default": "standard",
+      "template_wording": "standard",
+      "slots": [
+        "billing_frequency"
+      ],
+      "masked_sha256": "sha256:3e034d62ca73cb0bfd4384412192b2cf8d0d6d692fd229e7eea8c4e97c75b3ec"
+    },
+    {
+      "clause_id": "CL-REN-01",
+      "number": "8.1",
+      "heading": "Auto-renewal and notice",
+      "page": 3,
+      "required": true,
+      "default": "standard",
+      "template_wording": "standard",
+      "slots": [
+        "non_renewal_notice_days"
+      ],
+      "masked_sha256": "sha256:03127b2300b55b3863f357da7d100a84c441f80ea60a308f79cffdd9614edc5e"
+    },
+    {
+      "clause_id": "CL-UPL-01",
+      "number": "8.2",
+      "heading": "Renewal price increase",
+      "page": 4,
+      "required": true,
+      "default": "standard",
+      "template_wording": "standard",
+      "slots": [
+        "uplift_cap_pct"
+      ],
+      "masked_sha256": "sha256:7a9b19cb890575537fa758dd27101c4bf241150e7de898d21673f4fc05c0b16c"
+    },
+    {
+      "clause_id": "CL-OPT-01",
+      "number": "9",
+      "heading": "Early termination",
+      "page": 4,
+      "required": false,
+      "default": "absent",
+      "template_wording": "CL-OPT-01.v1",
+      "slots": [
+        "opt_out_month",
+        "opt_out_notice_days"
+      ],
+      "masked_sha256": "sha256:7ce2466dcb221804fd54cf1a374467f6eef820c3e427131dcf8a09aed0c7f299"
+    },
+    {
+      "clause_id": "CL-CRD-01",
+      "number": "10.1",
+      "heading": "Compute credits",
+      "page": 4,
+      "required": true,
+      "default": "standard",
+      "template_wording": "standard",
+      "slots": [
+        "credits_per_year"
+      ],
+      "masked_sha256": "sha256:741926b849e2e7c415b79defc4bf4a80b1645f6cbc35a7ed5011ca9918f39e22"
+    },
+    {
+      "clause_id": "CL-BON-01",
+      "number": "10.2",
+      "heading": "Bonus credits",
+      "page": 4,
+      "required": false,
+      "default": "absent",
+      "template_wording": "CL-BON-01.v1",
+      "slots": [
+        "bonus_credits_per_year"
+      ],
+      "masked_sha256": "sha256:423e7a0fb034e341bad511204a63fc4b2ca396e85699c2ccf5d50a213dd84ebf"
+    },
+    {
+      "clause_id": "CL-OVG-01",
+      "number": "10.3",
+      "heading": "Overage",
+      "page": 5,
+      "required": true,
+      "default": "standard",
+      "template_wording": "standard",
+      "slots": [
+        "overage_rate"
+      ],
+      "masked_sha256": "sha256:80365860968022b548a8e8ff1c2553163a8fd2429cf476172931cc7a7ed0752e"
+    },
+    {
+      "clause_id": "CL-LIA-01",
+      "number": "11",
+      "heading": "Limitation of liability",
+      "page": 5,
+      "required": true,
+      "default": "standard",
+      "template_wording": "standard",
+      "slots": [
+        "liability_cap_months"
+      ],
+      "masked_sha256": "sha256:b1e6c78a5f10a027a58c9ab93d22b47fb6ed909e61decea2ddcfe6b6c5f98819"
+    },
+    {
+      "clause_id": "CL-LAW-01",
+      "number": "12",
+      "heading": "Governing law",
+      "page": 5,
+      "required": true,
+      "default": "standard",
+      "template_wording": "CL-LAW-01.es",
+      "slots": [],
+      "masked_sha256": "sha256:050ba34bb8edcc21a4d0428b24d5d75b9e2bb07f701ca9c97cdfa724ffcbee52"
+    },
+    {
+      "clause_id": "CL-DPA-01",
+      "number": "13",
+      "heading": "Data protection",
+      "page": 5,
+      "required": true,
+      "default": "standard",
+      "template_wording": "standard",
+      "slots": [],
+      "masked_sha256": "sha256:c4171bd4b993833d4066906bfd4a06730507849ec282a946181c377ef674db10"
+    },
+    {
+      "clause_id": "CL-GEN-01",
+      "number": "14",
+      "heading": "General",
+      "page": 6,
+      "required": true,
+      "default": "standard",
+      "template_wording": "standard",
+      "slots": [],
+      "masked_sha256": "sha256:db5defaa33fe8b81ade91637088f138bd5e283763e11e8ae0369c3190eec2a9d"
+    },
+    {
+      "clause_id": "CL-SIG-01",
+      "number": "15",
+      "heading": "Signatures",
+      "page": 6,
+      "required": true,
+      "default": "standard",
+      "template_wording": "standard",
+      "slots": [
+        "customer_signatory_name",
+        "customer_signatory_title",
+        "customer_signature_date",
+        "vendor_signatory_name",
+        "vendor_signatory_title",
+        "vendor_signature_date"
+      ],
+      "masked_sha256": "sha256:f0e9791054fc2cddc726642636acef18aa785ea635296bc3e091b79ef20cc7fc"
+    }
+  ]
+}

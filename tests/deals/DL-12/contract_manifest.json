@@ -1,0 +1,193 @@
+{
+  "deal_id": "DL-12",
+  "contract_number": "CT-2027-0112",
+  "template_version": "standard_v1",
+  "playbook_version": "v1",
+  "rules_version": "1.4",
+  "generator": "dealdesk.contracts.generate",
+  "page_count_declared": 6,
+  "pages_present": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "clauses": [
+    {
+      "clause_id": "CL-PTY-01",
+      "number": "1",
+      "page": 1,
+      "variant": "standard",
+      "status": "standard",
+      "masked_sha256": "sha256:f298f134b0b66a97e9c1ff67228b6b01049dcb8018192edfff95ebf21c67321d",
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-REF-01",
+      "number": "2",
+      "page": 1,
+      "variant": "standard",
+      "status": "standard",
+      "masked_sha256": "sha256:f7ca1e119bc4eec042daf5fb41c35df065e203423d5253371bab3128dcf88434",
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-TRM-01",
+      "number": "3",
+      "page": 1,
+      "variant": "standard",
+      "status": "standard",
+      "masked_sha256": "sha256:8692dd7c5065f50b79f5870d264c6278004fb9209cd2b35508bb777b3dfe8a79",
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-ORD-01",
+      "number": "4",
+      "page": 2,
+      "variant": "standard",
+      "status": "standard",
+      "masked_sha256": "sha256:aad81045e85863eaae85bb0806528de1c14ce779d2c4f461dc4e26e98a847b49",
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-CUR-01",
+      "number": "5",
+      "page": 2,
+      "variant": "standard",
+      "status": "standard",
+      "masked_sha256": "sha256:96bb3cc581df53c4f6ce3c72a7179b17e0949bea6557f5805e025e06815a9f12",
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-PAY-01",
+      "number": "6",
+      "page": 3,
+      "variant": "standard",
+      "status": "standard",
+      "masked_sha256": "sha256:4ec3fb6db79b4f144af458c8cfe7275f9071391e4f38fb97f7b780c640f3eadc",
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-BIL-01",
+      "number": "7",
+      "page": 3,
+      "variant": "standard",
+      "status": "standard",
+      "masked_sha256": "sha256:3e034d62ca73cb0bfd4384412192b2cf8d0d6d692fd229e7eea8c4e97c75b3ec",
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-REN-01",
+      "number": "8.1",
+      "page": 3,
+      "variant": "standard",
+      "status": "standard",
+      "masked_sha256": "sha256:03127b2300b55b3863f357da7d100a84c441f80ea60a308f79cffdd9614edc5e",
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-UPL-01",
+      "number": "8.2",
+      "page": 4,
+      "variant": "standard",
+      "status": "standard",
+      "masked_sha256": "sha256:7a9b19cb890575537fa758dd27101c4bf241150e7de898d21673f4fc05c0b16c",
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-OPT-01",
+      "number": "9",
+      "page": 4,
+      "variant": "absent",
+      "status": "absent",
+      "masked_sha256": null,
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-CRD-01",
+      "number": "10.1",
+      "page": 4,
+      "variant": "standard",
+      "status": "standard",
+      "masked_sha256": "sha256:741926b849e2e7c415b79defc4bf4a80b1645f6cbc35a7ed5011ca9918f39e22",
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-BON-01",
+      "number": "10.2",
+      "page": 4,
+      "variant": "absent",
+      "status": "absent",
+      "masked_sha256": null,
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-OVG-01",
+      "number": "10.3",
+      "page": 5,
+      "variant": "standard",
+      "status": "standard",
+      "masked_sha256": "sha256:80365860968022b548a8e8ff1c2553163a8fd2429cf476172931cc7a7ed0752e",
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-LIA-01",
+      "number": "11",
+      "page": 5,
+      "variant": "standard",
+      "status": "changed",
+      "masked_sha256": "sha256:aaaebb13bf577f2d3cec0b9ea0791c4d65661b91131f675b2393bc635c99a213",
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-LAW-01",
+      "number": "12",
+      "page": 5,
+      "variant": "CL-LAW-01.es",
+      "status": "standard",
+      "masked_sha256": "sha256:050ba34bb8edcc21a4d0428b24d5d75b9e2bb07f701ca9c97cdfa724ffcbee52",
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-DPA-01",
+      "number": "13",
+      "page": 5,
+      "variant": "standard",
+      "status": "standard",
+      "masked_sha256": "sha256:c4171bd4b993833d4066906bfd4a06730507849ec282a946181c377ef674db10",
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-GEN-01",
+      "number": "14",
+      "page": 6,
+      "variant": "standard",
+      "status": "standard",
+      "masked_sha256": "sha256:db5defaa33fe8b81ade91637088f138bd5e283763e11e8ae0369c3190eec2a9d",
+      "on_removed_page": false
+    },
+    {
+      "clause_id": "CL-SIG-01",
+      "number": "15",
+      "page": 6,
+      "variant": "standard",
+      "status": "standard",
+      "masked_sha256": "sha256:f0e9791054fc2cddc726642636acef18aa785ea635296bc3e091b79ef20cc7fc",
+      "on_removed_page": false
+    }
+  ],
+  "planted_error": {
+    "rule": "C-17",
+    "type": "clause_text",
+    "clause_id": "CL-LIA-01",
+    "field": "liability_cap_months",
+    "changed_clauses": [
+      "CL-LIA-01"
+    ],
+    "removed_page": null,
+    "applied": true
+  },
+  "contract_sha256": "sha256:8cde4af55b94151ea2bfe9f362bf7d4d99eb4de961b3623dec0d9b7e631fe11c"
+}
