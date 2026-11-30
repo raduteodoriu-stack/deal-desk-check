@@ -39,9 +39,9 @@ DD-005 needs only DD-002 and the DD-003 answer keys, so it can run alongside DD-
 | Clean deals include approved exceptions | Yes. DL-03 has approved non-standard terms that the contract matches, to prove approved exceptions don't cause false blocks |
 | Contract text | DD-003 writes a `contract_spec.json` per deal (which clause variants, which planted error). The DD-006 generator turns it into `contract.txt`. This removes the circular dependency between the two cards |
 | Rules version | Every key is computed against rules v1.4 and records that version. A rules change means the keys are re-checked |
-| Credit discount beyond the tier (DD-003 decision 1, option C, pending owner) | Written as a % off the applicable list like every other line, so Q-11 holds exactly: DL-05 year 3 = 200,000 × €0.90 × (1 − 5%) = €171,000 |
-| Sub-5% cap with CPI wording (DD-003 decision 2, option A, pending owner) | CPI is unknown at quote time, so the fixed % decides N-05: DL-03's "4% or CPI + 2 pp" needs Deal Desk + Finance |
-| Figures for invalid quotes (DD-003 decision 3, option A, pending owner) | ARR / ACV / TCV left empty in `quote_keys.csv`: an invalid quote is not routed or booked |
+| Credit discount beyond the tier (DEC-24 decision 1, option C, owner approved) | Written as a % off the applicable list like every other line, so Q-11 holds exactly: DL-05 year 3 = 200,000 × €0.90 × (1 − 5%) = €171,000 |
+| Sub-5% cap with CPI wording (DEC-24 decision 2, option A, owner approved) | CPI is unknown at quote time, so the fixed % decides N-05: DL-03's "4% or CPI + 2 pp" needs Deal Desk + Finance |
+| Figures for invalid quotes (DEC-24 decision 3, option A, owner approved) | ARR / ACV / TCV left empty in `quote_keys.csv`: an invalid quote is not routed or booked |
 | Dates | Quotes dated in 2027 (matches the 2027 price books). Fiscal quarter = calendar quarter |
 | Synthetic identities | Fictional research organisations in ES, PT and FR. VAT IDs follow each country's format but deliberately fail the official checksum, so they can't belong to a real company. Signatories are invented names |
 | Who computes the figures | Claude drafts the workings; the owner checks every figure and signs off before DD-004 starts. Code never fills in a key |
@@ -64,7 +64,7 @@ DD-005 needs only DD-002 and the DD-003 answer keys, so it can run alongside DD-
 | DL-02 | Academic Pro, 24 months, 20 users, 12% discount, 30k credits, 2 training days at 10% (worked example 2) | None (discounts approved upstream) | None (clean) | — | — | PASS | — |
 | DL-03 | Pro, 12 months, 8% discount, Net 45 and a 4% uplift cap, both approved | N-01 Finance; N-05 Deal Desk + Finance; A-04 | None (clean, approved exceptions match) | — | — | PASS | — |
 | DL-04 | Pro, 12 months, 18% discount, start 100 days after quote date | N-12 Deal Desk; A-04 | Start date one month later than the quote | C-05 | C-06 (end date moves) | BLOCK | Pre-check (regex) |
-| DL-05 | Enterprise self-hosted, 36 months, 25% discount, credits with an extra 5% off the tier price in year 3 | A-02/A-03 by TCV; A-04 | Year-3 credits: contract states €180,000 (tier price only) vs €171,000 on the quote (200,000 credits at €0.855: 10% tier, then 5% off the tier price; DD-003 decision 1, option C) | C-08 | C-10 (TCV) | BLOCK | Pre-check (regex) |
+| DL-05 | Enterprise self-hosted, 36 months, 25% discount, credits with an extra 5% off the tier price in year 3 | A-02/A-03 by TCV; A-04 | Year-3 credits: contract states €180,000 (tier price only) vs €171,000 on the quote (200,000 credits at €0.855: 10% tier, then 5% off the tier price; DEC-24 decision 1, option C) | C-08 | C-10 (TCV) | BLOCK | Pre-check (regex) |
 | DL-06 | Pro, 12 months, no discount, 50,000 credits (5% tier) | None | 500,000 credits in the contract (an extra zero) | C-09 | C-08, C-10 | BLOCK | Pre-check (regex) |
 | DL-07 | Enterprise cloud, 24 months, 10% discount, quarterly billing approved | N-02 Finance; A-04 | Customer VAT ID has two digits transposed | C-03 | — | BLOCK | Pre-check (regex) |
 | DL-08 | Pro, 24 months, 22% discount | None | Net 60 in the contract, Net 30 approved | C-11 | — | BLOCK | Pre-check (regex) |

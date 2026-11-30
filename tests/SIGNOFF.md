@@ -7,10 +7,10 @@ The owner checks every figure in `workings/` against the rules file and signs of
 | 1 | DL-01 … DL-15 | 1.4 | | | pending | |
 | 2 | QT-01 … QT-15 | 1.4 | | | pending | |
 
-## Open points at drafting time
-- Decision 1 (DL-05 credit discount written as 5% off the tier price, year 3 = 171,000.00): pending owner
-- Decision 2 (N-05: fixed cap % decides at quote time; DL-03 routes to Deal Desk + Finance): pending owner
-- Decision 3 (figures empty for invalid quotes): pending owner
+## Drafting decisions (DEC-24, owner approved 2026-11-30)
+- Decision 1, option C: a credit discount beyond the tier is a % off the applicable list, like every other line. DL-05 year 3 = 200,000 x 0.90 x (1 - 5%) = 171,000.00
+- Decision 2, option A: CPI is unknown at quote time, so the fixed cap % decides N-05. DL-03 "4% or CPI + 2 pp" routes to Deal Desk + Finance
+- Decision 3, option A: figures are left empty in `quote_keys.csv` for invalid quotes (not routed, not booked)
 
 ## Calibration
 No rule value needed changing to build this set. If the owner changes a value during review, it is released as rules v1.5 with a change-log reason and the affected keys are logged in `CHANGES.md`.

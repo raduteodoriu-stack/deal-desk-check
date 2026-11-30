@@ -29,7 +29,7 @@ Hand-written expectations that exist before any code. Every later card is done o
 - `expected_approvers`: `Role [rules]` in the fixed role order (Deal Desk, Finance, CFO, CRO, Legal), joined by ` | `; `none` when no deal desk approval is needed; `none (not routed)` for invalid quotes.
 - `expected_warnings`: `rule:line_no`, `;`-separated.
 - `expected_catching_stage`: `precheck_regex`, `precheck_missing_clause`, `precheck_diff_llm`, `precheck_page_sequence`, `precheck_injection`, or `none`.
-- Figures for invalid quotes are empty: an invalid quote is not routed or booked (Decision 3, option A).
+- Figures for invalid quotes are empty: an invalid quote is not routed or booked (DEC-24 decision 3, option A).
 
 ## Synthetic identities
 Organisation names contain "Ficticio / Fictício / Fictif" and are invented. VAT IDs follow each country's format and **fail** its checksum (ES CIF control digit/letter, PT NIF mod 11, FR VAT key = (12 + 3 × (SIREN mod 97)) mod 97). Emails use the reserved `.example` domain. Signatories are invented names.
