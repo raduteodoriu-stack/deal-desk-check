@@ -16,7 +16,7 @@ The deal desk fixes these with one written policy, an approval path the system w
 | # | Deliverable | Where | What it contains |
 |---|---|---|---|
 | 1 | Scope statement | This card: In scope / Out of scope | The MVP boundary and the deferred list, so every later card can be checked against it |
-| 2 | Decision log | This card: Decisions | DEC-01 to DEC-23 with the option chosen and why. New decisions get the next DEC number here |
+| 2 | Decision log | This card: Decisions | DEC-01 to DEC-25 with the option chosen and why. New decisions get the next DEC number here |
 | 3 | Stakeholder map and RACI | This card: Stakeholders, RACI | Who needs what, and who is Responsible / Accountable / Consulted / Informed at each step |
 | 4 | To-be process map | This card: Process map | The quote-to-booking flow the MVP implements, with the system steps and the human steps |
 | 5 | Glossary | This card: Glossary | Each term links to its definition in DD-002, so there is one definition per term |
@@ -132,6 +132,8 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 | DEC-21 | DD-007 LLM extraction model | Per decision: A / B / C (see DD-007) | **A for all six:** provider JSON mode + local schema check + up to 2 repairs; one call per changed clause; verbatim snippet check (unverified → C-19); known names, VAT IDs and emails redacted before sending; small Claude model as the one comparison (synthetic data only, 3 runs); recorded fixtures for tests, live calls only with `--live`. Spend guard at €4 under the €5 cap |
 | DEC-22 | DD-008 comparator and decision | Per decision: A / B / C (see DD-008) | **A for all seven:** expected = approved quote terms where an approval is recorded, else standard; one finding per rule per item with expected, found, page and snippet; every failing rule reported, known knock-ons tagged `follows_from`; empty field → `not_evaluable` + C-19 REVIEW, but an absent clause in a complete contract is judged; C-02 normalise + similarity (≥ 0.90 REVIEW, below BLOCK), C-03 exact after normalising; C-22 on calendar quarters (stated assumption, no rules change); two CSVs for DD-005 linked by `Check_Key__c` / `Finding_Key__c` (External IDs added to DD-005 A) | Approved exceptions pass and unapproved ones block; Finance sees exactly which line is wrong; nothing guessed or hidden; re-imports don't duplicate |
 | DEC-23 | DD-005 Salesforce thin slice | Per decision: A / B / C (see DD-005) | **B for decision 1, A for decisions 2 to 6:** parallel approvals, one `Quote_Approval__c` per required role, each with a one-step Approval Process on that role's queue, quote Approved only when all are approved and Rejected if any is; DD-008 results loaded by Salesforce CLI bulk upsert on `Check_Key__c` / `Finding_Key__c`, with `Deal_Id__c` (External ID) on Opportunity; Closed Won only sets Booking Status = Checking, the import creates the check record (no placeholder); Deal Desk alone clears REVIEW / BLOCK through the `Clear_Contract_Check` custom permission with a reason code, never the Opportunity owner, and Finance books with `Book_Deal`; thresholds generated from the rules JSON into `Deal_Desk_Rule__mdt`; scripted parity test of Flow approvers against DD-004 | Approvals run in parallel as the rules require, so a quote waits for the slowest approver, not the sum (DL-01: 2 business days, not 5); re-imports never duplicate; the JSON stays the only rules source; two people (Deal Desk, then Finance) see every cleared BLOCK before it is booked. About half a day more build (DD-005 3.5 days) |
+| DEC-24 | DD-003 drafting: credit discount beyond the tier, sub-5% cap with CPI wording, figures for invalid quotes | Per decision: A / B / C (see DD-003) | **C, A, A:** a credit discount beyond the tier is a % off the applicable list (DL-05 year 3 = 171,000); CPI is unknown at quote time, so the fixed cap % decides N-05 (DL-03 → Deal Desk + Finance); invalid quotes carry no figures |
+| DEC-25 | DD-004 engine edge cases the card didn't cover | Per decision: A / B (/ C) (see DD-004) | **A for all three:** an expansion with its own platform line but no `amended_contract_ref` blocks under Q-07 (nothing to co-term against); a SKU not in the price book is a Q-02 warning, counted in TCV as a one-off at stated net and kept out of ARR; a term the engine can't classify goes to Legal only and doesn't trigger A-04 (not an N-rule) |
 
 ## Glossary
 One definition per term, kept in DD-002. This list only points to it.
@@ -183,7 +185,7 @@ Measured on the synthetic test set. These are not claims about real impact.
 
 ## Acceptance criteria
 - [x] Scope, out of scope and stakeholders agreed
-- [x] DEC-01 to DEC-23 decided and recorded here
+- [x] DEC-01 to DEC-25 decided and recorded here
 - [x] RACI reviewed and agreed by the owner (Finance books and owns the booking; Deal Desk clears)
 - [x] To-be process map reviewed by the owner; it matches the DD-005 Flows (parallel approvals, no placeholder check, separate Review and Blocked, Finance books) and the DD-008 outcomes
 - [x] Glossary terms link to DD-002, with no second definition anywhere else

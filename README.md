@@ -18,8 +18,8 @@ As deals get more complex (multi-year terms, step-ups, committed credits, non-st
 | DD-001 | Scope & governance | MVP | Done |
 | DD-002 | Policy & rules v1.4 | MVP | Done |
 | DD-003 | Test deal set & answer keys | MVP | Done |
-| DD-004 | Quote engine (slim) | MVP | Built, in review |
-| DD-006 | Standard contract, clause playbook, generator | MVP | Not started |
+| DD-004 | Quote engine (slim) | MVP | Done |
+| DD-006 | Standard contract, clause playbook, generator | MVP | Next |
 | DD-014 | Deterministic pre-check: hash, diff, regex | MVP | Not started |
 | DD-007 | LLM extraction for changed clauses | MVP | Not started |
 | DD-008 | Comparator & decision | MVP | Not started |
