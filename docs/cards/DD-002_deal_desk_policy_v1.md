@@ -254,7 +254,7 @@ Money tolerance: ±€1 per line per year. Names are normalised (case, punctuati
 **Outcome:** any BLOCK → **BLOCK**; otherwise any REVIEW → **REVIEW**; otherwise **PASS** ("ready to book"). A named Deal Desk or Finance user still clicks Book. Overrides need a reason code: `customer_amendment_pending`, `approved_post_signature`, `extraction_error`, `policy_exception_cfo` or `other` (free text required).
 
 ## 9. KPIs (K-rules)
-Business hours: Monday to Friday, 09:00–18:00 Europe/Madrid, excluding Spanish national holidays.
+Business hours: Monday to Friday, 09:00–18:00 Europe/Madrid, excluding Spanish national holidays. The holiday dates are in the rules JSON from v1.5 (`business_hours.holiday_dates`, 2026 to 2028).
 
 | ID | KPI | Definition |
 |---|---|---|

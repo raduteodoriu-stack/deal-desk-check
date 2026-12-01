@@ -11,8 +11,8 @@ Synthetic data only (DD-003). No CPQ: price and discount approvals happen upstre
 | Part | How it gets into the org | Files |
 |---|---|---|
 | Objects, fields, validation rules, custom permissions, permission sets, queues | Deployed from source (DEC-44 A) | `force-app/main/default/objects`, `customPermissions`, `permissionsets`, `queues` |
-| Rule thresholds (`Deal_Desk_Rule__mdt`, 37 records) | Generated from the rules JSON, then deployed | `../tools/sf/rules_to_cmdt.py` → `force-app/main/default/customMetadata` |
-| Flows (5) and Approval Processes (5) | Built in Setup from the spec, then retrieved (DEC-44 A) | `../docs/sf_flow_spec.md` → `force-app/main/default/flows`, `approvalProcesses` |
+| Rule thresholds and the A-08 holiday calendar (`Deal_Desk_Rule__mdt`, 60 records) | Generated from rules v1.5, then deployed (DEC-48 A) | `../tools/sf/rules_to_cmdt.py` → `force-app/main/default/customMetadata` |
+| Flows (7, incl. the Approve / Reject screen Flow) and the "Approve / Reject" action | Built in Setup from the spec, then retrieved (DEC-44 A, DEC-47 B) | `../docs/sf_flow_spec.md` → `force-app/main/default/flows`, `quickActions` |
 | Things the CLI can't set (below) | Setup clicks | this README |
 | Test data | CLI bulk loads | `../tools/sf/load_test_data.md` |
 | DD-008 results | CLI bulk upsert | `../tools/sf/import_checks.md` |
@@ -32,7 +32,8 @@ Synthetic data only (DD-003). No CPQ: price and discount approvals happen upstre
 You need: a free Developer Edition org (sign up at developer.salesforce.com/signup) and the Salesforce CLI.
 
 ```zsh
-brew install sf            # or: npm install --global @salesforce/cli
+node -v                    # needs Node 18 or later; if missing, use the macOS installer from developer.salesforce.com/tools/salesforcecli instead
+npm install --global @salesforce/cli
 sf --version               # expect @salesforce/cli/2.x
 cd ~/Desktop/DealDeskS/deal-desk-check/salesforce
 sf org login web --alias dd-dev --set-default
@@ -53,7 +54,7 @@ Do these in Setup first, because the deploy references them.
 ```zsh
 cd ~/Desktop/DealDeskS/deal-desk-check
 source .venv/bin/activate
-python tools/sf/rules_to_cmdt.py --check        # Custom Metadata matches rules v1.4: 37 records
+python tools/sf/rules_to_cmdt.py --check        # Custom Metadata matches rules v1.5: 60 records
 cd salesforce
 sf project deploy start --source-dir force-app --target-org dd-dev --wait 10
 ```
@@ -62,7 +63,6 @@ If the deploy reports errors, copy the error table into the thread. Known risks,
 
 | Risk | What you'd see | Fix |
 |---|---|---|
-| Quote can't be the master of a master-detail | `Quote_Approval__c.Quote__c` error | Change the field to a required Lookup (Restrict delete) and set the object's sharing to ReadWrite |
 | A formula over the compile size limit | `Blocking_Rule__c` "Compiled formula is too big" | Split it in two formula fields |
 | Field history limit | "maximum fields tracked" | Untick history on one Opportunity field |
 
@@ -71,21 +71,41 @@ If the deploy reports errors, copy the error table into the thread. Known risks,
 1. **Users.** A Developer Edition org has 2 full Salesforce licences. Create a second user "Ana AE" (Salesforce licence, Standard User profile). You (admin) play Deal Desk, Finance, CFO, CRO and Legal; Ana owns the quotes and opportunities, which is what A-06 and the "owner can't clear" rule need.
 2. **Permission sets:** assign `DD Account Executive` to Ana; assign `DD Deal Desk`, `DD Finance` and `DD Legal` to yourself. (`DD Sales Manager` exists for completeness.) Admins don't get custom permissions automatically, so the gate really is tested.
 3. **Queue members:** Setup → Queues → add yourself to all five "… Approvals" queues. Ana is in none.
+   **Time zones:** set both users to (GMT+01:00) Central European Time (Europe/Madrid), so business days count in Madrid dates.
 4. **Page layouts** (Object Manager → object → Page Layouts → drag fields):
    - Opportunity: a "Booking" section with Deal ID, Booking Status, Latest Check Outcome, Latest Check Cleared, Booked ARR, ACV, TCV, Concession Value, Term, Booking Date, Amended Contract; related list Contract Checks.
    - Contract Check: all fields; Security Flag near the top; related list Findings.
    - Quote: a "Deal desk terms" section with the N-rule fields; a "Routing" section with Blocking Rule, Required Approvers, Approval Reasons, Segment; related list Quote Approvals.
    - Quote Line Item: Line No., Contract Year, Applicable List, Line Kind, Bonus Credits, Free Months, Discount Approved By, CPQ Approval Ref.
-5. **Flows and Approval Processes:** build them from `docs/sf_flow_spec.md`.
+5. **Flows and the Approve / Reject action:** build them from `docs/sf_flow_spec.md` (Flow 7 lists the action and the queue list view).
 
 ## 5. Retrieve what you built in Setup
 
 ```zsh
 cd ~/Desktop/DealDeskS/deal-desk-check/salesforce
-sf project retrieve start --metadata Flow ApprovalProcess:Quote_Approval__c.* Layout --target-org dd-dev
+sf project retrieve start --metadata Flow QuickAction Layout ListView --target-org dd-dev
 ```
 
-If the wildcard on ApprovalProcess is refused, list them by name (`ApprovalProcess:Quote_Approval__c.DD_Approve_Deal_Desk` and so on). Commit the retrieved files.
+This pulls every Flow, action, layout and list view in the org, including standard ones; commit only the `DD_` Flows, the Quote Approval action, and the layouts and list views you changed.
+
+## 6. Every Q4: next year's holiday calendar (A-08 business days)
+
+Rules v1.5 holds the Spanish national holidays for 2026 to 2028. The test
+`test_holiday_calendar_covers_next_year` fails once the calendar doesn't cover next calendar year,
+so `pytest` tells you when it's due (first in January 2028). Each October to December:
+
+1. Take next year's national holidays from the BOE resolution (published in the autumn); keep only
+   the days common to every region, as in v1.5.
+2. Copy the current rules file to the next version (e.g. `deal_desk_rules_v1.6.json`), add the dates
+   to `business_hours.holiday_dates`, add a `change_log` entry, and point `DEFAULT_RULES` in
+   `tools/sf/rules_to_cmdt.py` at the new file.
+3. Regenerate and deploy:
+   ```zsh
+   python tools/sf/rules_to_cmdt.py
+   pytest -q
+   cd salesforce && sf project deploy start --source-dir force-app/main/default/customMetadata --target-org dd-dev --wait 10
+   ```
+Old years stay in the list, so past approvals keep their business-day counts.
 
 ## Data protection
 

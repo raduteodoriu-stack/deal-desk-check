@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Decision_Comment__c</fullName>
+    <label>Decision Comment</label>
+    <description>Approver's comment; required when rejecting.</description>
+    <inlineHelpText>Approver's comment; required when rejecting.</inlineHelpText>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+    <trackHistory>true</trackHistory>
+</CustomField>

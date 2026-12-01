@@ -2,7 +2,7 @@
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
     <label>Quote Approval</label>
     <pluralLabel>Quote Approvals</pluralLabel>
-    <description>One record per required role (DEC-23 decision 1 B), created by the routing Flow when the quote is submitted; each runs its own one-step Approval Process in parallel.</description>
+    <description>One record per required role (DEC-23 decision 1 B), created by the routing Flow when the quote is submitted and owned by that role's queue. Decided with the Approve / Reject screen Flow (DEC-47 B); all roles in parallel.</description>
     <nameField>
         <displayFormat>QA-{00000}</displayFormat>
         <label>Approval No.</label>
@@ -10,7 +10,7 @@
         <type>AutoNumber</type>
     </nameField>
     <deploymentStatus>Deployed</deploymentStatus>
-    <sharingModel>ControlledByParent</sharingModel>
+    <sharingModel>Read</sharingModel>
     <enableActivities>false</enableActivities>
     <enableBulkApi>true</enableBulkApi>
     <enableFeeds>false</enableFeeds>

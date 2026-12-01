@@ -1,6 +1,9 @@
-# DD-005 C: Flow and Approval Process build spec
+# DD-005 C: Flow build spec
 
 Build these in Setup (DEC-44 A), in this order, then retrieve them (`salesforce/README.md` step 5).
+Approvers decide with an Approve / Reject screen Flow, not classic Approval Processes (DEC-47 B): Salesforce's
+Order of Execution says flows and custom validation rules don't run again after a workflow-style field update, so an
+Approval Process field update could skip both the quote roll-up and the A-06 check. A normal save from a Flow runs everything.
 Every threshold comes from `Deal_Desk_Rule__mdt` (generated from the rules JSON); no number is typed
 into a Flow. Element names below are the API names to use, so the retrieved XML reads the same as this spec.
 
@@ -9,10 +12,10 @@ into a Flow. Element names below are the API names to use, so the retrieved XML 
 | 1 | `DD_Route_Quote` | Autolaunched (subflow) | C: sets Applicable List, Required Approvers, Segment, Q-10 / N-13 blocks |
 | 2 | `DD_Quote_After_Save` | Record-triggered, Quote, after save | C: runs 1 on every save (DEC-46 A preview); creates `Quote_Approval__c` on submit; B: A-05 |
 | 3 | `DD_Quote_Line_After_Save` | Record-triggered, Quote Line Item, after save + after delete | C: runs 1 when lines change; B: A-05 |
-| 4 | `DD_Quote_Approval_Decided` | Record-triggered, Quote Approval, after save | C: all approved → Approved, any rejected → Rejected; B: A-06 |
+| 4 | `DD_Quote_Approval_Decided` | Record-triggered, Quote Approval, after save | C: all approved → Approved, any rejected → Rejected |
 | 5 | `DD_Contract_Check_Latest` | Record-triggered, Contract Check, after save | C: latest check, copy to Opportunity, Booking Status |
 | 6 | `DD_Opportunity_Closed_Won` | Record-triggered, Opportunity, before save | C: Closed Won → Checking |
-| AP | `DD_Approve_<Role>` × 5 | Approval Process on Quote Approval | B: one queue per role, parallel |
+| 7 | `DD_Approval_Decide` | Screen Flow, launched by the "Approve / Reject" action on Quote Approval | B: one queue per role, parallel; A-06 (with the validation rule); A-07; A-08 business days (DEC-48 A) |
 
 Why Flows here and not validation rules: routing needs the quote lines and the Custom Metadata bands,
 and the latest-check copy needs child records; a validation rule can read neither. Why not Apex: an
@@ -121,10 +124,11 @@ The outputs of Flow 1 (`Required_Approvers__c` etc.) are not in the list, so Flo
 Paths:
 
 1. **Route (always):** Subflow `DD_Route_Quote` with `recordId = $Record.Id`.
-2. **A-05 supersede:** Decide `isApprovedVersionChanged`: `TEXT(PRIOR($Record.Status))` in ("In Review", "Approved") and any of term, start, end or quote date changed and Status did not change in this save → Get the quote's `Quote_Approval__c` with `Status__c` in (Pending, Approved) → set each to Superseded (Update) → Update the quote `Status = "Draft"`. The AE resubmits; new approval records are created.
+2. **A-05 supersede:** Decide `isApprovedVersionChanged`: `TEXT(PRIOR($Record.Status))` in ("In Review", "Approved") and any of term, start, end or quote date changed and Status did not change in this save → Get the quote's `Quote_Approval__c` with `Status__c` in (Pending, Approved) → set each to Superseded (Update; nothing is locked, because there is no Approval Process) → Update the quote `Status = "Draft"`. The AE resubmits; new approval records are created.
 3. **Submit:** Decide `isSubmitted`: `ISCHANGED(Status)` and `Status = "Needs Review"`. Get the quote again (fresh Flow 1 output).
    - Required Approvers blank → Update quote `Status = "Approved"` (no non-standard terms; DL-08 walkthrough step 1).
-   - Otherwise loop the five roles (a Text collection Deal Desk, Finance, CFO, CRO, Legal); for each role contained in `Required_Approvers__c`, create a `Quote_Approval__c`: `Quote__c`, `Role__c`, `Status__c = Pending`, `Rules__c` = that role's line from `Approval_Reasons__c`, `Submitted_At__c = NOW()`, `Target_Business_Days__c` from `A_08_<role>`. Create all records in one Create Records (collection). Then the Action "Submit for Approval" for each new record (one Action call per record inside a loop; process name `DD_Approve_<role>`, skip entry criteria = false). Update the quote `Status = "In Review"`.
+   - Otherwise loop the five roles (a Text collection Deal Desk, Finance, CFO, CRO, Legal); for each role contained in `Required_Approvers__c`: Get the queue (Group where Type = "Queue" and DeveloperName = `SUBSTITUTE(role, " ", "_") & "_Approvals"`), then add a `Quote_Approval__c` to a collection: `Quote__c`, `OwnerId` = the queue's Id, `Role__c`, `Status__c = Pending`, `Rules__c` = that role's line from `Approval_Reasons__c`, `Submitted_At__c = NOW()`, `Target_Business_Days__c` from `A_08_<role>`. Create the whole collection in one Create Records, so every role starts at the same moment. Update the quote `Status = "In Review"`.
+   - A-07: if `ExpirationDate < TODAY()`, Custom Error "A-07: this quote has expired; issue a new version" instead of submitting.
 
 The validation rules `DD_Block_*` stop the Status change in step 3 if `Blocking_Rule__c` is set, so a blocked quote can't be submitted.
 
@@ -140,18 +144,15 @@ Build a second record-triggered Flow `DD_Quote_Line_After_Delete` (after delete)
 ## Flow 4. `DD_Quote_Approval_Decided` (Quote Approval, after save, update)
 
 **Entry:** `ISCHANGED(Status__c)` and `Status__c` in (Approved, Rejected).
+It runs because Flow 7 saves the record normally (DEC-47 B).
 
-1. **A-06 no self-approval:** Decide `$User.Id = $Record.Quote__r.OwnerId` → Custom Error "A-06: you own this quote, so you can't approve it. The standing deputy approves on your behalf." (rolls the approval back).
-2. Update `$Record`: `Approver__c = $User.Id`, `Decided_At__c = NOW()`.
-3. Get siblings: `Quote_Approval__c` where `Quote__c = $Record.Quote__c` and `Status__c ≠ Superseded`.
-4. Decide:
+1. Get siblings: `Quote_Approval__c` where `Quote__c = $Record.Quote__c` and `Status__c ≠ Superseded`.
+2. Decide:
    - any sibling Rejected → Update quote `Status = "Rejected"`.
    - none Pending (all Approved) → Update quote `Status = "Approved"`.
    - otherwise: nothing (the quote stays In Review; never Approved while a child is Pending).
 
-*To verify in the test script (T-B6):* that the Approval Process field update fires this Flow and the
-Custom Error stops the owner's approval. If the org doesn't run the Flow on approval field updates,
-the fallback is queue membership (the AE is in no approval queue) and the README says so.
+A-06 is not here: the validation rule `DD_A06_No_Self_Approval` on Quote Approval stops the save itself.
 
 ## Flow 5. `DD_Contract_Check_Latest` (Contract Check, after save, create and update)
 
@@ -172,32 +173,46 @@ Assign `$Record.Booking_Status__c = "Checking"`. No check record is created here
 
 ---
 
-## Approval Processes `DD_Approve_<Role>` (one per role, on Quote Approval)
+## Flow 7. `DD_Approval_Decide` (screen Flow) and the "Approve / Reject" action
 
-Build five, identical except the role and queue: Deal Desk, Finance, CFO, CRO, Legal.
-Setup → Approval Processes → Manage Approval Processes for: Quote Approval → Create New → Use Standard Setup Wizard.
+**Why a screen Flow (DEC-47 B):** it saves the decision as a normal record update, so the A-06
+validation rule and Flow 4 always run. Each role's approval is its own record, created together, so
+approvals stay parallel (DEC-23 decision 1 B): the quote waits for the slowest approver, not the sum.
 
-| Wizard step | Setting |
-|---|---|
-| Name / Unique Name | `DD Approve Deal Desk` / `DD_Approve_Deal_Desk` |
-| Entry criteria | `Role` equals `Deal Desk` AND `Status` equals `Pending` |
-| Approver field / record editability | Administrators only |
-| Approval page fields | Quote, Role, Rules, Submitted At, Target Business Days |
-| Initial submitters | Owner of the record, plus the Flow's running user (System Administrator role); the Flow submits |
-| Step 1 | Name "Role decision"; all records enter; approver = Automatically assign to queue `Deal Desk Approvals` |
-| Final approval actions | Field update `Status__c` = Approved; unlock record |
-| Final rejection actions | Field update `Status__c` = Rejected; unlock record |
-| Recall actions | Field update `Status__c` = Superseded |
+**Input variable:** `recordId` (Text). **Runs in:** system context without sharing (users only have
+read access to Quote Approval fields, so the Flow is the one way to decide).
 
-Activate each. Approvals then start together, one per role, which is DEC-23 decision 1 B: the quote
-waits for the slowest approver, not the sum (DL-01: 2 business days, not 5).
+| # | Element | Settings |
+|---|---|---|
+| 1 | Get `getApproval` | Quote Approval where Id = `recordId` (fields include `Quote__r.ExpirationDate`, `Quote__r.Status`) |
+| 2 | Decide `isOpen` | `Status__c = Pending` and quote Status = In Review; else Screen "This approval is no longer open (status: {Status})" → end |
+| 3 | Get `getQueue` + `getMember` | Group where Type = "Queue" and DeveloperName = `SUBSTITUTE(Role__c, " ", "_") & "_Approvals"`; GroupMember where GroupId = queue Id and UserOrGroupId = `$User.Id`. None → Screen "Only members of the {Role} Approvals queue can decide this" → end |
+| 4 | Decide `isExpired` (A-07) | `Quote__r.ExpirationDate < TODAY()` → Screen "A-07: the quote expired on {date}; the AE issues a new version" → end |
+| 5 | Screen `decide` | Radio "Decision": Approve / Reject. Text area "Comment" (required when Reject, max 255). Shows Role, Rules, Submitted At, Target Business Days |
+| 6 | Business days (A-08, DEC-48 A) | Formula `fxWeekdays` (Number): weekdays between `DATEVALUE(Submitted_At__c)` and `TODAY()`, same expression as below. Get `getHolidays`: Deal Desk Rule where `Rule_Id__c = "A-08"` and `Date_Value__c > DATEVALUE(Submitted_At__c)` and `Date_Value__c <= TODAY()` (all records). Assign `varHolidayCount` = count of `getHolidays` (Assignment operator "Equals Count"). Formula `fxBusinessDays = MAX(0, fxWeekdays - varHolidayCount)` |
+| 7 | Update `getApproval` | `Status__c` = Approved / Rejected, `Approver__c = $User.Id`, `Decided_At__c = NOW()`, `Decision_Comment__c` = comment, `Business_Days__c = fxBusinessDays` |
+| 8 | Fault path on 7 | Screen showing `{!$Flow.FaultMessage}` (this is where the A-06 message appears) |
 
-A-07 (approval expires with quote validity): the quote's `ExpirationDate` is set 30 days after the
-quote date by the loader and the AE; Setup → Quote Settings has no expiry action, so the manual test
-script checks that an expired quote can't be submitted. Proposed follow-up (not in this card): a
-scheduled Flow that rejects Pending approvals on expired quotes.
+`fxWeekdays`:
+```
+(5 * FLOOR((TODAY() + 1 - DATE(1900,1,8)) / 7) + MIN(5, MOD(TODAY() + 1 - DATE(1900,1,8), 7)))
+- (5 * FLOOR((DATEVALUE({!getApproval.Submitted_At__c}) + 1 - DATE(1900,1,8)) / 7) + MIN(5, MOD(DATEVALUE({!getApproval.Submitted_At__c}) + 1 - DATE(1900,1,8), 7)))
+```
+It counts the weekdays after the submit date up to and including today (1900-01-08 was a Monday; the
+`+ 1` on both sides makes a weekend submission count correctly). Checked against a day-by-day count
+for 5,000 random date pairs; example: submitted Fri 9 Oct 2026, decided Tue 1 Dec 2026 = 37 weekdays.
+Holiday records exist only for weekday holidays, so subtracting their count is exact.
+Dates are in the running user's time zone; set every test user to Europe/Madrid.
+
+**Action and inbox (Setup clicks):**
+1. Object Manager → Quote Approval → Buttons, Links, and Actions → New Action: type Flow, Flow `DD_Approval_Decide`, label "Approve / Reject". Add it to the Quote Approval page layout (Mobile & Lightning Actions).
+2. Quote Approval tab → list view "My queues: pending": filter Owner = "My queues" (or one view per queue) and Status = Pending. This is each approver's inbox.
+3. Optional: Setup → Queues → tick "Send Email to Members" for an email on new items.
 
 ## After building
 
 Run `tools/sf/load_test_data.md` steps 7 to 9 again (re-saves every quote, so the Flows run) and
 paste the parity table into the thread. Then retrieve (`salesforce/README.md` step 5).
+
+A-07 note: Flow 2 stops submission of an expired quote and Flow 7 stops a decision on one, so an
+approval can't outlive the quote's validity (30 days).

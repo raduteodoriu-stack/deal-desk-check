@@ -2,11 +2,12 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Quote__c</fullName>
     <label>Quote</label>
+    <description>Quote this approval belongs to. A lookup, not master-detail, so the record can be owned by the role's queue (DEC-47 B).</description>
+    <inlineHelpText>Quote this approval belongs to. A lookup, not master-detail, so the record can be owned by the role's queue (DEC-47 B).</inlineHelpText>
     <referenceTo>Quote</referenceTo>
     <relationshipName>Quote_Approvals</relationshipName>
     <relationshipLabel>Quote Approvals</relationshipLabel>
-    <relationshipOrder>0</relationshipOrder>
-    <reparentableMasterDetail>false</reparentableMasterDetail>
-    <writeRequiresMasterRead>false</writeRequiresMasterRead>
-    <type>MasterDetail</type>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <required>true</required>
+    <type>Lookup</type>
 </CustomField>

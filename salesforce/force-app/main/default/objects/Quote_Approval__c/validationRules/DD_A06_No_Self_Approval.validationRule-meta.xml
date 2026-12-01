@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DD_A06_No_Self_Approval</fullName>
+    <active>true</active>
+    <description>A-06: the quote owner can never approve or reject their own quote (DEC-47 B). Runs because the Approve / Reject Flow saves the record normally.</description>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorConditionFormula>AND(ISCHANGED(Status__c), OR(ISPICKVAL(Status__c, "Approved"), ISPICKVAL(Status__c, "Rejected")), $User.Id = Quote__r.OwnerId)</errorConditionFormula>
+    <errorMessage>A-06: you own this quote, so you can't approve or reject it. The standing deputy decides on your behalf.</errorMessage>
+</ValidationRule>

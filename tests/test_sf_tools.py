@@ -232,3 +232,60 @@ def test_dd008_csv_values_fit_the_org_fields(tmp_path):
         for col in ("Expected__c", "Found__c", "Evidence__c"):
             assert len(f[col]) <= 255
         assert len(f["Finding_Key__c"]) <= 120
+
+
+# ---------------------------------------------------------------- rules v1.5 holiday calendar (DEC-48 A)
+RULES_15 = load_rules(ROOT / "rules" / "deal_desk_rules_v1.5.json")
+
+
+def test_v15_only_adds_the_holiday_calendar():
+    a, b = dict(RULES.raw), dict(RULES_15.raw)
+    for k in ("rules_version", "change_log", "business_hours"):
+        a.pop(k), b.pop(k)
+    assert a == b
+    bh_a = {k: v for k, v in RULES.raw["business_hours"].items() if k != "holidays"}
+    bh_b = {k: v for k, v in RULES_15.raw["business_hours"].items() if k not in ("holidays", "holiday_dates")}
+    assert bh_a == bh_b
+    assert RULES_15.raw["change_log"][-1]["version"] == "1.5"
+
+
+def test_holiday_dates_are_the_ten_national_days_per_year():
+    from datetime import date
+    days = [date.fromisoformat(h["date"]) for h in RULES_15.raw["business_hours"]["holiday_dates"]]
+    assert len(days) == len(set(days)) == 30
+    for y in (2026, 2027, 2028):
+        md = {(d.month, d.day) for d in days if d.year == y}
+        assert {(1, 1), (1, 6), (5, 1), (8, 15), (10, 12), (11, 1), (12, 6), (12, 8), (12, 25)} <= md
+    good_fridays = {d for d in days if (d.month, d.day) not in {(1, 1), (1, 6), (5, 1), (8, 15), (10, 12), (11, 1), (12, 6), (12, 8), (12, 25)}}
+    assert good_fridays == {date(2026, 4, 3), date(2027, 3, 26), date(2028, 4, 14)}
+    assert all(d.weekday() == 4 for d in good_fridays)
+
+
+def test_only_weekday_holidays_become_records():
+    from datetime import date
+    hol = [r for r in r2c.build_records(RULES_15) if r.name.startswith("HOL_")]
+    assert hol and all(date.fromisoformat(r.date).weekday() < 5 for r in hol)
+    assert len(hol) == sum(1 for h in RULES_15.raw["business_hours"]["holiday_dates"]
+                           if date.fromisoformat(h["date"]).weekday() < 5)
+    assert {r.date for r in hol} >= {"2027-12-06", "2027-12-08"}  # the DEC-48 example week
+
+
+def test_quote_approval_can_be_owned_by_a_queue():
+    """Queues need an owner field: Quote_Approval__c must not be a master-detail child (DEC-47 B)."""
+    obj = (SF / "objects/Quote_Approval__c/Quote_Approval__c.object-meta.xml").read_text()
+    assert "ControlledByParent" not in obj
+    assert "<type>MasterDetail</type>" not in (SF / "objects/Quote_Approval__c/fields/Quote__c.field-meta.xml").read_text()
+    queues = list((SF / "queues").glob("*.queue-meta.xml"))
+    assert len(queues) == 5 and all("Quote_Approval__c" in q.read_text() for q in queues)
+
+
+def test_holiday_calendar_covers_next_year():
+    """Guard (owner's request): fails once the calendar the org uses no longer covers next calendar year.
+    Fix every Q4: add next year's dates in a new rules version, regenerate, deploy (salesforce/README.md, section 6)."""
+    from datetime import date
+    rules = load_rules(r2c.DEFAULT_RULES)
+    years = {date.fromisoformat(h["date"]).year for h in rules.raw["business_hours"].get("holiday_dates", [])}
+    nxt = date.today().year + 1
+    assert nxt in years, (
+        f"{r2c.DEFAULT_RULES.name} has holiday dates for {sorted(years)} but not {nxt}: add {nxt} in a new rules "
+        f"version, run tools/sf/rules_to_cmdt.py and deploy (salesforce/README.md section 6)")

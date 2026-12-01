@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DD_Reject_Needs_Comment</fullName>
+    <active>true</active>
+    <description>A rejection must say why (logged with the approver and time).</description>
+    <errorDisplayField>Decision_Comment__c</errorDisplayField>
+    <errorConditionFormula>AND(ISCHANGED(Status__c), ISPICKVAL(Status__c, "Rejected"), ISBLANK(TRIM(Decision_Comment__c)))</errorConditionFormula>
+    <errorMessage>Say why you reject: the comment is required.</errorMessage>
+</ValidationRule>

@@ -39,13 +39,16 @@ Approval flow (on T-B20):
 
 | ID | Step | Expected | Result |
 |---|---|---|---|
-| T-B21 | Ana sets Status = Needs Review | One `Quote_Approval__c` per role, all Pending, created at the same second; quote In Review; each in its queue | |
-| T-B22 | You approve Deal Desk and CRO | Quote still In Review (CFO Pending) | |
-| T-B23 | You approve CFO | Quote Approved; each record has Approver, Decided At, Business Days | |
+| T-B21 | Ana sets Status = Needs Review | One `Quote_Approval__c` per role, all Pending, created at the same second, each owned by its role's queue; quote In Review | |
+| T-B22 | You open the Deal Desk and CRO records and use "Approve / Reject" → Approve | Quote still In Review (CFO Pending) | |
+| T-B23 | You approve CFO | Quote Approved; each record has Approver, Decided At, Business Days (weekdays minus national holidays) | |
 | T-B24 | A-05: Ana changes a line quantity | All approvals Superseded; quote back to Draft | |
-| T-B25 | Resubmit, you reject one role | Quote Rejected | |
-| T-B26 | A-06: give Ana the DD Deal Desk permission set and add her to the Deal Desk queue for this test; she approves her own quote's Deal Desk record | Error "A-06: you own this quote…"; record stays Pending. Remove the access after | |
-| T-B27 | A-07: set ExpirationDate in the past, submit | Record the behaviour (follow-up proposed in the spec) | |
+| T-B25 | Resubmit, you reject one role without a comment, then with one | First stopped (comment required); then quote Rejected | |
+| T-B26 | A-06: add Ana to the Deal Desk Approvals queue for this test; she uses Approve / Reject on her own quote's Deal Desk record | Error "A-06: you own this quote…"; record stays Pending. Remove her from the queue after | |
+| T-B26b | Ana (not in any queue) opens an approval and uses Approve / Reject | "Only members of the … queue can decide this" | |
+| T-B26c | Ana edits Status on a Quote Approval directly | Not possible: the field is read-only for her | |
+| T-B27 | A-07: set ExpirationDate in the past, then submit; separately, expire a quote that is In Review and try to approve | Submit stopped ("A-07: this quote has expired"); decision stopped by Flow 7 | |
+| T-B28 | A-08 holidays: as admin, set `Submitted_At__c` on one Pending approval to Friday 2026-10-09 09:00 (inline edit as System Administrator), then approve it with Approve / Reject | `Business_Days__c` = weekdays from 10 Oct 2026 to today minus the weekday holidays in between (12 Oct 2026 and, once passed, 8 Dec 2026). Example: decided on Tuesday 1 Dec 2026 gives 37 weekdays − 1 holiday = 36 | |
 
 ## A. Booking gate
 

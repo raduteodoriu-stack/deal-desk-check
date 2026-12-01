@@ -8,7 +8,7 @@
     </values>
     <values>
         <field>Rules_Version__c</field>
-        <value xsi:type="xsd:string">1.4</value>
+        <value xsi:type="xsd:string">1.5</value>
     </values>
     <values>
         <field>Description__c</field>
@@ -33,6 +33,10 @@
     <values>
         <field>Text_Value__c</field>
         <value xsi:type="xsd:string">Spain</value>
+    </values>
+    <values>
+        <field>Date_Value__c</field>
+        <value xsi:nil="true"/>
     </values>
     <values>
         <field>Approvers__c</field>

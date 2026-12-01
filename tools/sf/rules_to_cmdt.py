@@ -11,7 +11,7 @@ Rules_Version__c, so the deployed org shows which rules version it runs.
 
     python tools/sf/rules_to_cmdt.py                       # writes salesforce/force-app/.../customMetadata/
     python tools/sf/rules_to_cmdt.py --check               # exit 1 if the committed files are stale
-    python tools/sf/rules_to_cmdt.py --rules rules/deal_desk_rules_v1.4.json --out <dir>
+    python tools/sf/rules_to_cmdt.py --rules rules/deal_desk_rules_v1.5.json --out <dir>
 
 Thresholds are read through dealdesk.rules (the DD-004 loader), so Salesforce and the offline
 engine parse the same JSON the same way.
@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import sys
 from dataclasses import dataclass, field
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from typing import Optional
@@ -32,11 +33,11 @@ if str(ROOT) not in sys.path:
 
 from dealdesk.rules import Rules, load_rules  # noqa: E402
 
-DEFAULT_RULES = ROOT / "rules" / "deal_desk_rules_v1.4.json"
+DEFAULT_RULES = ROOT / "rules" / "deal_desk_rules_v1.5.json"
 DEFAULT_OUT = ROOT / "salesforce" / "force-app" / "main" / "default" / "customMetadata"
 TYPE_NAME = "Deal_Desk_Rule"
 FIELDS = ("Rule_Id__c", "Rules_Version__c", "Description__c", "Lower__c", "Lower_Inclusive__c", "Upper__c",
-          "Number_Value__c", "Text_Value__c", "Approvers__c", "Allowed__c")
+          "Number_Value__c", "Text_Value__c", "Date_Value__c", "Approvers__c", "Allowed__c")
 
 
 @dataclass
@@ -49,6 +50,7 @@ class Rec:
     upper: Optional[Decimal] = None
     number: Optional[Decimal] = None
     text: Optional[str] = None
+    date: Optional[str] = None     # ISO date, e.g. 2027-12-06
     approvers: list = field(default_factory=list)
     allowed: bool = True
 
@@ -145,6 +147,12 @@ def build_records(rules: Rules) -> list[Rec]:
     ac = rules.raw["academic"]
     recs.append(Rec("P_12", "P-12", "Academic price factor", number=_d(ac["price_factor"]),
                     text=";".join(ac["applies_to_families"])))
+    # ---- A-08 business-day calendar (DEC-48 A): one record per national holiday that falls on a
+    # weekday; weekend holidays don't change a weekday count, so they aren't generated.
+    for h in rules.raw["business_hours"].get("holiday_dates", []):
+        if date.fromisoformat(h["date"]).weekday() < 5:
+            recs.append(Rec("HOL_" + h["date"].replace("-", "_"), "A-08", f"Holiday {h['date']}",
+                            date=h["date"], text=h["name"]))
     return recs
 
 
@@ -163,6 +171,7 @@ def _value(fname: str, rec: Rec, version: str) -> str:
         "Upper__c": rec.upper,
         "Number_Value__c": rec.number,
         "Text_Value__c": rec.text,
+        "Date_Value__c": rec.date,
         "Approvers__c": ";".join(rec.approvers) if rec.approvers else None,
         "Allowed__c": rec.allowed,
     }[fname]
@@ -172,6 +181,8 @@ def _value(fname: str, rec: Rec, version: str) -> str:
         return f'<value xsi:type="xsd:boolean">{"true" if raw else "false"}</value>'
     if isinstance(raw, Decimal):
         return f'<value xsi:type="xsd:double">{_num(raw)}</value>'
+    if fname == "Date_Value__c":
+        return f'<value xsi:type="xsd:date">{raw}</value>'
     return f'<value xsi:type="xsd:string">{escape(str(raw))}</value>'
 
 
