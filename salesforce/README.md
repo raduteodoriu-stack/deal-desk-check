@@ -68,9 +68,9 @@ If the deploy reports errors, copy the error table into the thread. Known risks,
 
 ## 4. Setup clicks after the deploy
 
-1. **Users.** A Developer Edition org has 2 full Salesforce licences. Create a second user "Ana AE" (Salesforce licence, Standard User profile). You (admin) play Deal Desk, Finance, CFO, CRO and Legal; Ana owns the quotes and opportunities, which is what A-06 and the "owner can't clear" rule need.
-2. **Permission sets:** assign `DD Account Executive` to Ana; assign `DD Deal Desk`, `DD Finance` and `DD Legal` to yourself. (`DD Sales Manager` exists for completeness.) Admins don't get custom permissions automatically, so the gate really is tested.
-3. **Queue members:** Setup → Queues → add yourself to all five "… Approvals" queues. Ana is in none.
+1. **Users.** A Developer Edition org has 2 full Salesforce licences. Create a second user "Ada AE" (Salesforce licence, Standard User profile). You (admin) play Deal Desk, Finance, CFO, CRO and Legal; Ada owns the quotes and opportunities, which is what A-06 and the "owner can't clear" rule need.
+2. **Permission sets:** assign `DD Account Executive` to Ada; assign `DD Deal Desk`, `DD Finance` and `DD Legal` to yourself. (`DD Sales Manager` exists for completeness.) Admins don't get custom permissions automatically, so the gate really is tested.
+3. **Queue members:** Setup → Queues → add yourself to all five "… Approvals" queues. Ada is in none.
    **Time zones:** set both users to (GMT+01:00) Central European Time (Europe/Madrid), so business days count in Madrid dates.
 4. **Page layouts** (Object Manager → object → Page Layouts → drag fields):
    - Opportunity: a "Booking" section with Deal ID, Booking Status, Latest Check Outcome, Latest Check Cleared, Booked ARR, ACV, TCV, Concession Value, Term, Booking Date, Amended Contract; related list Contract Checks.

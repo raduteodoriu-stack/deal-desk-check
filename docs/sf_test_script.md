@@ -2,7 +2,7 @@
 
 Run after the deploy, the Setup steps, the Flows and Approval Processes, and the test data load.
 Users: **You** (admin with DD Deal Desk, DD Finance, DD Legal; member of all five approval queues)
-and **Ana AE** (DD Account Executive, owns the quotes and opportunities; log in as her with
+and **Ada AE** (DD Account Executive, owns the quotes and opportunities; log in as her with
 Setup → Users → Login, after enabling "Administrators Can Log in as Any User" in Login Access Policies).
 
 Take one screenshot per test into `docs/sf_screenshots/` named by test ID (e.g. `T-B1.png`).
@@ -12,7 +12,7 @@ Record pass / fail in the last column and commit the file with the screenshots.
 
 One quote per N-rule (start each from a copy of QT-01: Pro platform, 12 months, standard terms, TCV 22,000), then DD-002 worked example 1.
 
-| ID | Rule | Change on the quote (as Ana) | Expected `Required_Approvers__c` (after save) | Result |
+| ID | Rule | Change on the quote (as Ada) | Expected `Required_Approvers__c` (after save) | Result |
 |---|---|---|---|---|
 | T-B1 | N-01 | Payment terms 45 | Deal Desk; Finance | |
 | T-B2 | N-01 | Payment terms 75 | Deal Desk; CFO | |
@@ -39,14 +39,14 @@ Approval flow (on T-B20):
 
 | ID | Step | Expected | Result |
 |---|---|---|---|
-| T-B21 | Ana sets Status = Needs Review | One `Quote_Approval__c` per role, all Pending, created at the same second, each owned by its role's queue; quote In Review | |
+| T-B21 | Ada sets Status = Needs Review | One `Quote_Approval__c` per role, all Pending, created at the same second, each owned by its role's queue; quote In Review | |
 | T-B22 | You open the Deal Desk and CRO records and use "Approve / Reject" → Approve | Quote still In Review (CFO Pending) | |
 | T-B23 | You approve CFO | Quote Approved; each record has Approver, Decided At, Business Days (weekdays minus national holidays) | |
-| T-B24 | A-05: Ana changes a line quantity | All approvals Superseded; quote back to Draft | |
+| T-B24 | A-05: Ada changes a line quantity | All approvals Superseded; quote back to Draft | |
 | T-B25 | Resubmit, you reject one role without a comment, then with one | First stopped (comment required); then quote Rejected | |
-| T-B26 | A-06: add Ana to the Deal Desk Approvals queue for this test; she uses Approve / Reject on her own quote's Deal Desk record | Error "A-06: you own this quote…"; record stays Pending. Remove her from the queue after | |
-| T-B26b | Ana (not in any queue) opens an approval and uses Approve / Reject | "Only members of the … queue can decide this" | |
-| T-B26c | Ana edits Status on a Quote Approval directly | Not possible: the field is read-only for her | |
+| T-B26 | A-06: add Ada to the Deal Desk Approvals queue for this test; she uses Approve / Reject on her own quote's Deal Desk record | Error "A-06: you own this quote…"; record stays Pending. Remove her from the queue after | |
+| T-B26b | Ada (not in any queue) opens an approval and uses Approve / Reject | "Only members of the … queue can decide this" | |
+| T-B26c | Ada edits Status on a Quote Approval directly | Not possible: the field is read-only for her | |
 | T-B27 | A-07: set ExpirationDate in the past, then submit; separately, expire a quote that is In Review and try to approve | Submit stopped ("A-07: this quote has expired"); decision stopped by Flow 7 | |
 | T-B28 | A-08 holidays: as admin, set `Submitted_At__c` on one Pending approval to Friday 2026-10-09 09:00 (inline edit as System Administrator), then approve it with Approve / Reject | `Business_Days__c` = weekdays from 10 Oct 2026 to today minus the weekday holidays in between (12 Oct 2026 and, once passed, 8 Dec 2026). Example: decided on Tuesday 1 Dec 2026 gives 37 weekdays − 1 holiday = 36 | |
 
@@ -57,7 +57,7 @@ Approval flow (on T-B20):
 | T-A1 | After `tools/sf/import_checks.md` | 15 checks, all latest; DL-01 to DL-03 Ready to Book; DL-12, DL-14, DL-15 Review; the rest Blocked | |
 | T-A2 | Re-run both upserts | Same counts, no new records | |
 | T-A3 | As You, set DL-08 Booking Status = Booked | Stopped by `DD_Booked_Needs_Passed_Check` | |
-| T-A4 | As Ana, clear DL-12's check | Stopped (no Clear Contract Check permission) | |
+| T-A4 | As Ada, clear DL-12's check | Stopped (no Clear Contract Check permission) | |
 | T-A5 | As You, clear DL-12 with code `other` and no text | Stopped (`DD_Clear_Other_Needs_Text`) | |
 | T-A6 | As You, clear DL-12 with `approved_post_signature`, reason "Legal confirmed the liability clause", Cleared By = you, Cleared At = now | Saved; Opportunity Latest Check Cleared ticked, Booking Status Ready to Book | |
 | T-A7 | As You, set DL-12 Booked with Booking Date | Saved; field history shows who and when | |
