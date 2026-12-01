@@ -215,6 +215,13 @@ def test_parity_report_section_is_replaced(tmp_path):
     assert text.count(pc.BEGIN) == 1 and "15 of 15 quotes match" in text and text.startswith("# Report")
 
 
+def test_parity_report_has_its_own_file():
+    import dealdesk.compare.run as dd008_run
+
+    assert pc.REPORT.name == "sf_parity_report.md"
+    assert pc.REPORT != dd008_run.REPORT
+
+
 def test_dd008_csv_values_fit_the_org_fields(tmp_path):
     """Severity picklist values and 255-character text fields, on a real DD-008 run."""
     from dealdesk.compare.run import main as compare_main

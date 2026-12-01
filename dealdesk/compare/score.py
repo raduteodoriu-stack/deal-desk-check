@@ -125,6 +125,7 @@ def render(s: Score, extra: Score | None, meta: dict[str, str], unit_only: list[
           "Do not edit by hand.", "",
           "Scoring follows `docs/cards/05_test_method.md`: per deal, the failed rules the comparator reports are "
           "compared with `expected_failed_rules` in `tests/answer_keys.csv` (primary + derived).", "",
+          "Salesforce parity for quote routing (DD-005) is in [sf_parity_report.md](sf_parity_report.md).", "",
           "## Headline", "",
           "| KPI | Definition | Result | Target |", "|---|---|---|---|",
           f"| K-09 catch rate | planted errors flagged with the right C-rule ÷ planted errors | "

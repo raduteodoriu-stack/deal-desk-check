@@ -69,4 +69,4 @@ Approval flow (on T-B20):
 
 | ID | Step | Expected | Result |
 |---|---|---|---|
-| T-C1 | `load_test_data.md` step 9 | `15 of 15 quotes match` in `docs/test_report.md` | |
+| T-C1 | `load_test_data.md` step 9 | `15 of 15 quotes match` in `docs/sf_parity_report.md` | |

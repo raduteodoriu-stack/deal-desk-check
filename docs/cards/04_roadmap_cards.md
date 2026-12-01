@@ -914,7 +914,7 @@ The `<…>` values come from the DD-003 hand workings; they aren't invented here
 | 1 | Org metadata (objects, fields, layouts, validation rules, Flows, the Approve / Reject action, permission sets, custom permissions, Custom Metadata) | `salesforce/force-app/` (retrieved with the CLI) |
 | 2 | Rules-to-metadata script | `tools/sf/rules_to_cmdt.py` → `salesforce/force-app/main/default/customMetadata/` |
 | 3 | Load commands and CSVs | `tools/sf/load_test_data.md`, `tools/sf/import_checks.md` |
-| 4 | Parity script | `tools/sf/parity_check.py` → section in `docs/test_report.md` |
+| 4 | Parity script | `tools/sf/parity_check.py` → `docs/sf_parity_report.md` |
 | 5 | Manual test script with screenshots | `docs/sf_test_script.md` |
 | 6 | Setup README for anything not retrieved | `salesforce/README.md` |
 
@@ -959,7 +959,7 @@ The `<…>` values come from the DD-003 hand workings; they aren't invented here
 - [ ] Metadata retrieved into `salesforce/` with the Salesforce CLI, plus a README of Setup steps for anything not retrieved
 - [ ] Test data loaded from DD-003 only (small volume)
 
-**Build notes** (owner approved DEC-44 A, DEC-45 A, DEC-46 A, DEC-47 B, DEC-48 A and DEC-49 B)
+**Build notes** (owner approved DEC-44 A, DEC-45 A, DEC-46 A, DEC-47 B, DEC-48 A, DEC-49 B and DEC-50 B)
 
 | Deliverable | Where | State |
 |---|---|---|
@@ -970,7 +970,7 @@ The `<…>` values come from the DD-003 hand workings; they aren't invented here
 | DD-008 import runbook | `tools/sf/import_checks.md` | Done |
 | Flow spec (6 record-triggered or subflows and the Approve / Reject screen Flow) | `docs/sf_flow_spec.md` | Written; owner builds Flows 2 to 7 in Setup |
 | Flow 1 `DD_Route_Quote` as source (DEC-49 B) | `salesforce/force-app/main/default/flows/DD_Route_Quote.flow-meta.xml` | Written; deploy, then review in Flow Builder |
-| Parity script | `tools/sf/parity_check.py` → section in `docs/test_report.md` | Done; runs after the Flows exist |
+| Parity script | `tools/sf/parity_check.py` → `docs/sf_parity_report.md` | Done; runs after the Flows exist |
 | Manual test script | `docs/sf_test_script.md` | Written; screenshots when run |
 | Offline tests (CMDT current, every CSV column and formula field exists, nets reproduce, parity logic) | `tests/test_sf_tools.py` | 23 tests pass offline (incl. Flow 1 references and no typed thresholds) |
 
