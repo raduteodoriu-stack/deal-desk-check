@@ -126,7 +126,7 @@ def account_rows(cases: list[dict]) -> list[dict]:
         a = c["account"]
         seen.setdefault(a["account_ref"], {
             "Account_Ref__c": a["account_ref"], "Name": a["legal_name"], "VAT_Id__c": a.get("vat_id"),
-            "BillingCountry": a.get("country"), "Academic_Verified__c": _b(bool(a.get("academic_verified"))),
+            "BillingCountryCode": a.get("country"), "Academic_Verified__c": _b(bool(a.get("academic_verified"))),
         })
     return list(seen.values())
 
@@ -280,7 +280,7 @@ def main(argv=None) -> int:
     quotes, deals = load_cases()
     all_cases = quotes + deals
     written = [
-        _write(out / "01_accounts.csv", ["Account_Ref__c", "Name", "VAT_Id__c", "BillingCountry", "Academic_Verified__c"], account_rows(all_cases)),
+        _write(out / "01_accounts.csv", ["Account_Ref__c", "Name", "VAT_Id__c", "BillingCountryCode", "Academic_Verified__c"], account_rows(all_cases)),
     ]
     draft, activate = contract_rows(all_cases)
     written += [

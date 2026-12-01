@@ -34,7 +34,7 @@ def fields_of(obj: str) -> set[str]:
 
 
 STANDARD = {
-    "Account": {"Name", "BillingCountry"},
+    "Account": {"Name", "BillingCountryCode"},
     "Contract": {"StartDate", "ContractTerm", "Status"},
     "Product2": {"ProductCode", "Name", "IsActive", "Description"},
     "Pricebook2": {"Name", "IsActive", "Description"},

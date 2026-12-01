@@ -13,7 +13,7 @@ Run from the repo root with the venv on, after the deploy in `salesforce/README.
 | 5 | Price book entries (standard, then MoP Standard + MoP Academic) | 11, 22 |
 | 6 | Opportunities (15 QT open, 15 DL Closed Won) | 30 |
 | 7 | Quotes | 15 |
-| 8 | Price book entry IDs, then quote lines | 43 |
+| 8 | Price book entry IDs, then quote lines | 42 |
 | 9 | Parity query and report | |
 
 ```zsh
