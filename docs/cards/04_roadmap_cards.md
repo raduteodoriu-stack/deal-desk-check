@@ -959,7 +959,7 @@ The `<…>` values come from the DD-003 hand workings; they aren't invented here
 - [ ] Metadata retrieved into `salesforce/` with the Salesforce CLI, plus a README of Setup steps for anything not retrieved
 - [ ] Test data loaded from DD-003 only (small volume)
 
-**Build notes** (owner approved DEC-44 A, DEC-45 A, DEC-46 A, DEC-47 B and DEC-48 A)
+**Build notes** (owner approved DEC-44 A, DEC-45 A, DEC-46 A, DEC-47 B, DEC-48 A and DEC-49 B)
 
 | Deliverable | Where | State |
 |---|---|---|
@@ -968,10 +968,11 @@ The `<…>` values come from the DD-003 hand workings; they aren't invented here
 | Setup and deploy runbook | `salesforce/README.md` | Done |
 | Test data builder + runbook (30 accounts, 6 contracts, 11 products, 2 price books, 30 opportunities, 15 quotes, 43 lines) | `tools/sf/build_test_data.py`, `tools/sf/load_test_data.md` | Done |
 | DD-008 import runbook | `tools/sf/import_checks.md` | Done |
-| Flow spec (6 record-triggered or subflows and the Approve / Reject screen Flow) | `docs/sf_flow_spec.md` | Written; owner builds in Setup |
+| Flow spec (6 record-triggered or subflows and the Approve / Reject screen Flow) | `docs/sf_flow_spec.md` | Written; owner builds Flows 2 to 7 in Setup |
+| Flow 1 `DD_Route_Quote` as source (DEC-49 B) | `salesforce/force-app/main/default/flows/DD_Route_Quote.flow-meta.xml` | Written; deploy, then review in Flow Builder |
 | Parity script | `tools/sf/parity_check.py` → section in `docs/test_report.md` | Done; runs after the Flows exist |
 | Manual test script | `docs/sf_test_script.md` | Written; screenshots when run |
-| Offline tests (CMDT current, every CSV column and formula field exists, nets reproduce, parity logic) | `tests/test_sf_tools.py` | 16 tests pass offline |
+| Offline tests (CMDT current, every CSV column and formula field exists, nets reproduce, parity logic) | `tests/test_sf_tools.py` | 23 tests pass offline (incl. Flow 1 references and no typed thresholds) |
 
 Design points settled while building (no options needed):
 - Blocking rules: one formula field `Quote.Blocking_Rule__c` (Q-01, Q-08, N-10, N-07, N-08, then the Flow-set Q-10 / N-13) and one validation rule per rule that stops the quote leaving Draft (DEC-46 A).

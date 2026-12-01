@@ -12,7 +12,8 @@ Synthetic data only (DD-003). No CPQ: price and discount approvals happen upstre
 |---|---|---|
 | Objects, fields, validation rules, custom permissions, permission sets, queues | Deployed from source (DEC-44 A) | `force-app/main/default/objects`, `customPermissions`, `permissionsets`, `queues` |
 | Rule thresholds and the A-08 holiday calendar (`Deal_Desk_Rule__mdt`, 60 records) | Generated from rules v1.5, then deployed (DEC-48 A) | `../tools/sf/rules_to_cmdt.py` → `force-app/main/default/customMetadata` |
-| Flows (7, incl. the Approve / Reject screen Flow) and the "Approve / Reject" action | Built in Setup from the spec, then retrieved (DEC-44 A, DEC-47 B) | `../docs/sf_flow_spec.md` → `force-app/main/default/flows`, `quickActions` |
+| Flow 1 `DD_Route_Quote` (the routing subflow, about 120 elements) | Written as source, deployed, reviewed in Flow Builder (DEC-49 B) | `force-app/main/default/flows/DD_Route_Quote.flow-meta.xml` |
+| Flows 2 to 7 (incl. the Approve / Reject screen Flow) and the "Approve / Reject" action | Built in Setup from the spec, then retrieved (DEC-44 A, DEC-47 B) | `../docs/sf_flow_spec.md` → `force-app/main/default/flows`, `quickActions` |
 | Things the CLI can't set (below) | Setup clicks | this README |
 | Test data | CLI bulk loads | `../tools/sf/load_test_data.md` |
 | DD-008 results | CLI bulk upsert | `../tools/sf/import_checks.md` |

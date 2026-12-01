@@ -289,3 +289,82 @@ def test_holiday_calendar_covers_next_year():
     assert nxt in years, (
         f"{r2c.DEFAULT_RULES.name} has holiday dates for {sorted(years)} but not {nxt}: add {nxt} in a new rules "
         f"version, run tools/sf/rules_to_cmdt.py and deploy (salesforce/README.md section 6)")
+
+
+# ---- Flow 1 source (DEC-49 B) ----------------------------------------------------------------
+FLOW1 = SF / "flows" / "DD_Route_Quote.flow-meta.xml"
+FLOW_NS = {"m": "http://soap.sforce.com/2006/04/metadata"}
+FLOW_STANDARD = {
+    "Quote": {"Id", "AccountId"},
+    "QuoteLineItem": {"Id", "QuoteId", "Quantity", "ListPrice"},
+    "Contract": {"Id", "Status", "AccountId", "StartDate", "EndDate"},
+    "Deal_Desk_Rule__mdt": {"DeveloperName"},
+}
+
+
+def _flow1():
+    import xml.etree.ElementTree as ET
+    root = ET.parse(FLOW1).getroot()
+
+    def text(e, tag):
+        x = e.find("m:" + tag, FLOW_NS)
+        return None if x is None else x.text
+
+    return root, text
+
+
+def test_route_flow_references_resolve():
+    """Every resource, element and record field the Flow names exists, and every element is reachable."""
+    root, text = _flow1()
+    kinds = ("assignments", "decisions", "loops", "recordLookups", "recordUpdates", "formulas", "variables", "textTemplates")
+    names = {text(e, "name"): k for k in kinds for e in root.findall("m:" + k, FLOW_NS)}
+    objects = {text(e, "name"): text(e, "object") for e in root.findall("m:recordLookups", FLOW_NS)}
+    objects["varLine"] = "QuoteLineItem"
+    ref_tags = {"elementReference", "targetReference", "leftValueReference", "assignToReference", "inputReference",
+                "collectionReference", "assignNextValueToReference"}
+    refs = set()
+    for e in root.iter():
+        tag = e.tag.split("}")[1]
+        if tag in ref_tags and e.text:
+            refs.add(e.text)
+        elif tag in ("expression", "text") and e.text:
+            refs |= set(re.findall(r"\{!([^}$][^}]*)\}", e.text))
+    for ref in refs:
+        head, _, fld = ref.partition(".")
+        assert head in names, f"Flow 1 names an undefined resource: {ref}"
+        if fld:
+            obj = objects[head]
+            assert fld in fields_of(obj) | FLOW_STANDARD[obj], f"Flow 1: {obj}.{fld} not in source"
+    for e in root.findall("m:recordUpdates", FLOW_NS):
+        for a in e.findall("m:inputAssignments", FLOW_NS):
+            assert text(a, "field") in fields_of("Quote")
+    targets = {e.text for e in root.iter() if e.tag.endswith("targetReference")}
+    for name, kind in names.items():
+        if kind in kinds[:5]:
+            assert name in targets, f"Flow 1 element {name} is never reached"
+    assert all(len(text(e, "expression")) <= 3900 for e in root.findall("m:formulas", FLOW_NS))
+
+
+def test_route_flow_reads_existing_rule_records_and_types_no_threshold():
+    """Thresholds come from Deal_Desk_Rule__mdt records that the generator writes; no rule number is typed in."""
+    root, text = _flow1()
+    names = {r.name for r in r2c.build_records(load_rules(r2c.DEFAULT_RULES))}
+    for e in root.findall("m:recordLookups", FLOW_NS):
+        if text(e, "object") != "Deal_Desk_Rule__mdt":
+            continue
+        for f in e.findall("m:filters", FLOW_NS):
+            v = f.find("m:value/m:stringValue", FLOW_NS)
+            if text(f, "field") == "DeveloperName" and v is not None:
+                assert v.text in names, f"Flow 1 reads Deal_Desk_Rule.{v.text}, which the rules don't generate"
+    exprs = " ".join(text(e, "expression") for e in root.findall("m:formulas", FLOW_NS))
+    for n in ("250000", "500000", "36", "90", "0.6", "25"):
+        assert not re.search(rf"(?<![\w.]){re.escape(n)}(?![\w.])", exprs), f"Flow 1 types the number {n}"
+
+
+def test_route_flow_names_are_unique():
+    """Salesforce needs every API name in a Flow to be unique, decision outcomes included."""
+    root, text = _flow1()
+    names = [e.text for e in root.iter() if e.tag.endswith("}name") and e.text]
+    names = [n for n in names if not n.startswith(("BuilderType", "CanvasMode", "OriginBuilderType"))]
+    dupes = sorted({n for n in names if names.count(n) > 1})
+    assert not dupes, f"duplicate names in Flow 1: {dupes}"
