@@ -6,5 +6,4 @@
     <inlineHelpText>P-12 / Q-08: the academic price book may be used only when this is ticked.</inlineHelpText>
     <defaultValue>false</defaultValue>
     <type>Checkbox</type>
-    <trackHistory>true</trackHistory>
 </CustomField>

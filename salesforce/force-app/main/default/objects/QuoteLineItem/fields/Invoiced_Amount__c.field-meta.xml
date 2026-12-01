@@ -2,9 +2,9 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Invoiced_Amount__c</fullName>
     <label>Invoiced Amount</label>
-    <description>Recurring: TotalPrice less free months; one_off: TotalPrice; usage and bonus: 0. Sums to TCV (DD-002).</description>
-    <inlineHelpText>Recurring: TotalPrice less free months; one_off: TotalPrice; usage and bonus: 0. Sums to TCV (DD-002).</inlineHelpText>
-    <formula>CASE(Line_Kind__c, "recurring", TotalPrice * (Months_In_Year__c - BLANKVALUE(Free_Months__c, 0)) / Months_In_Year__c, "one_off", TotalPrice, 0)</formula>
+    <description>Line net (UnitPrice x Quantity x (1 - Discount), the same as TotalPrice, which formulas can't read). Recurring: less free months; one_off: as is; usage and bonus: 0. Sums to TCV (DD-002).</description>
+    <inlineHelpText>Line net (UnitPrice x Quantity x (1 - Discount), the same as TotalPrice, which formulas can't read). Recurring: less free months; one_off: as is; usage and bonus: 0. Sums to TCV (DD-002).</inlineHelpText>
+    <formula>CASE(Line_Kind__c, "recurring", UnitPrice * Quantity * (1 - BLANKVALUE(Discount, 0)) * (Months_In_Year__c - BLANKVALUE(Free_Months__c, 0)) / Months_In_Year__c, "one_off", UnitPrice * Quantity * (1 - BLANKVALUE(Discount, 0)), 0)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <precision>16</precision>
     <scale>2</scale>

@@ -4,7 +4,7 @@
     <label>Annual Run Rate</label>
     <description>Recurring lines at full yearly rate (free months ignored): sums to ARR for the contract year.</description>
     <inlineHelpText>Recurring lines at full yearly rate (free months ignored): sums to ARR for the contract year.</inlineHelpText>
-    <formula>IF(Line_Kind__c = "recurring", TotalPrice * 12 / Months_In_Year__c, 0)</formula>
+    <formula>IF(Line_Kind__c = "recurring", UnitPrice * Quantity * (1 - BLANKVALUE(Discount, 0)) * 12 / Months_In_Year__c, 0)</formula>
     <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
     <precision>16</precision>
     <scale>2</scale>
