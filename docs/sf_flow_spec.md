@@ -30,7 +30,7 @@ rule, e.g. `N-01: Net 75`.
 
 ## Flow 1. `DD_Route_Quote` (autolaunched subflow)
 
-**Input variable:** `recordId` (Text, available for input). **Output variables:** `outDealDesk`, `outFinance`, `outCFO`, `outCRO`, `outLegal` (that role's reasons, `; `-separated; Flow 2 writes them to `Rules__c`). **Runs in:** system context without sharing.
+**Input variables:** `recordId` (Text, available for input); `varExcludeLineId` (Text, available for input, blank except from the delete Flow). **Output variables:** `outDealDesk`, `outFinance`, `outCFO`, `outCRO`, `outLegal` (that role's reasons, `; `-separated; Flow 2 writes them to `Rules__c`). **Runs in:** system context without sharing.
 
 **Source (DEC-49 B):** `salesforce/force-app/main/default/flows/DD_Route_Quote.flow-meta.xml`. The source mostly uses formula resources instead of one Decision per rule: each rule has `fx<rule>` (fires), `fx<rule>Ap` (approvers from its Custom Metadata record) and `fx<rule>Line` (reason); each role's reasons are `fxR<role>`. Percent fields are first copied into Number variables (`varUpliftPct`, `varRolloverPct`), so every comparison uses the number shown (3 = 3%).
 
@@ -39,7 +39,7 @@ rule, e.g. `N-01: Net 75`.
 | Element | Settings |
 |---|---|
 | Get `getQuote` | Quote where Id = `recordId`; first record; all fields |
-| Get `getLines` | Quote Line Item where QuoteId = `recordId`; all records; sort by `Contract_Year__c` ascending |
+| Get `getLines` | Quote Line Item where QuoteId = `recordId` and Id ≠ `varExcludeLineId`; all records; sort by `Contract_Year__c` ascending |
 | Get `getRule_<NAME>` | One Get per Custom Metadata record used below, Deal Desk Rule where DeveloperName = `<NAME>` (A_02, A_03, A_04, N_01_STD, N_01_B1, N_01_B2, N_02_QUARTERLY, N_02_MONTHLY, N_03_MAX, N_03_STD, N_04, N_05_MIN_CAP, N_05_CYCLES, N_09, N_11, N_12, N_13_B1, N_13_B2, N_13_B3, P_06_T1..T3, P_12). Custom Metadata Gets don't count against query limits |
 
 Variables: `varDealDesk`, `varFinance`, `varCFO`, `varCRO`, `varLegal` (Text, reasons per role);
@@ -143,7 +143,7 @@ The validation rules `DD_Block_*` stop the Status change in step 3 if `Blocking_
 1. Subflow `DD_Route_Quote` with `recordId = $Record.QuoteId`.
 2. A-05: if the parent quote's Status is In Review or Approved, run the same supersede steps as Flow 2 path 2.
 
-Build a second record-triggered Flow `DD_Quote_Line_After_Delete` (after delete) with the same two steps, using `$Record.QuoteId`.
+Build a second record-triggered Flow `DD_Quote_Line_After_Delete` (after delete) with the same two steps, using `$Record.QuoteId`. Salesforce runs a delete-triggered Flow before the line is removed, so the line is still in the database: the subflow call also passes `varExcludeLineId = $Record.Id`, and Flow 1's `getLines` leaves that line out.
 
 ## Flow 4. `DD_Quote_Approval_Decided` (Quote Approval, after save, update)
 

@@ -1344,6 +1344,13 @@
                 <elementReference>recordId</elementReference>
             </value>
         </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>varExcludeLineId</elementReference>
+            </value>
+        </filters>
         <getFirstRecordOnly>false</getFirstRecordOnly>
         <object>QuoteLineItem</object>
         <sortField>Contract_Year__c</sortField>
@@ -2035,6 +2042,14 @@
     </textTemplates>
     <variables>
         <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>DD-005 Flow 3 delete: the before-delete Flow passes the line being deleted, so routing ignores it. Blank on every other call.</description>
+        <name>varExcludeLineId</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>true</isInput>
