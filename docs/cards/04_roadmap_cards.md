@@ -944,7 +944,7 @@ The `<…>` values come from the DD-003 hand workings; they aren't invented here
 - [x] Validation rules for the blocking Q-rules Salesforce can see on the quote (Q-01 dates, Q-08 academic eligibility) and the "not allowed" terms (N-07 other opt-out shapes, N-08 rollover > 25%, N-10 non-EUR). Q-10 is checked by the Quote Flow in C, reading the segment from `Amended_Contract__c`, never from an account-wide query. Product-setup checks (Q-02 to Q-05, Q-09) stay in CPQ (DEC-16)
 - [x] Custom object `Quote_Approval__c` (required lookup to Quote, owned by the role's queue; DEC-47 B changed it from master-detail, because queue ownership needs an owner field): `Role__c`, `Status__c` (Pending, Approved, Rejected, Superseded), `Rules__c` (the rules and reasons that put the role there), `Approver__c`, `Decided_At__c`, `Business_Days__c`
 - [ ] One queue per role; approvers decide with the "Approve / Reject" screen Flow, which only queue members can use (DEC-47 B replaced the one-step Approval Processes); owner of the quote can't approve (A-06 validation rule); A-08 business days exclude the Spanish national holidays from rules v1.5 (DEC-48 A)
-- [ ] A-05: a change to price, quantity, term or dates on an approved quote supersedes its approvals and creates new ones
+- [x] A-05: a change to price, quantity, term or dates on an approved quote supersedes its approvals and creates new ones
 - [x] Manual test script `docs/sf_test_script.md`: one quote per N-rule, plus DD-002 worked example 1 (expected: Deal Desk, CRO, CFO in parallel)
 
 **C. Record-triggered Flows**
@@ -971,7 +971,7 @@ The `<…>` values come from the DD-003 hand workings; they aren't invented here
 | Flow spec (6 record-triggered or subflows and the Approve / Reject screen Flow) | `docs/sf_flow_spec.md` | Built in Setup, active, retrieved into `salesforce/force-app` (8 `DD_` Flows, the Approve / Reject action, the Quote Approval layout). DEC-51 B (clean error text) and DEC-52 A (supersede on resubmit and on reject) added |
 | Flow 1 `DD_Route_Quote` as source (DEC-49 B) | `salesforce/force-app/main/default/flows/DD_Route_Quote.flow-meta.xml` | Deployed and active (v2: delete trigger passes `varExcludeLineId`, so a deleted line is left out of routing) |
 | Parity script | `tools/sf/parity_check.py` → `docs/sf_parity_report.md` | Done; 15 of 15 quotes match |
-| Manual test script | `docs/sf_test_script.md` | Run on 2026-12-03: T-B1 to T-B26, T-A1 to T-A3, T-A5 to T-A8, T-A10, T-C1 and section D pass. **FAIL: A-05 on a line change** (Flows 3 have no supersede step). NOT RUN (UI as Ada or a permission change): T-A4, T-A9, T-B26b, T-B26c, T-B27 second half, T-B28. Screenshots to add |
+| Manual test script | `docs/sf_test_script.md` | Run on 2026-12-03: T-B1 to T-B26, T-A1 to T-A3, T-A5 to T-A8, T-A10, T-C1 and section D pass. A-05 on a line change failed, then passed after the supersede step was added to both line Flows. NOT RUN (UI as Ada or a permission change): T-A4, T-A9, T-B26b, T-B26c, T-B27 second half, T-B28. Screenshots to add |
 | Offline tests (CMDT current, every CSV column and formula field exists, nets reproduce, parity logic) | `tests/test_sf_tools.py` | 23 tests pass offline (incl. Flow 1 references and no typed thresholds) |
 
 Design points settled while building (no options needed):

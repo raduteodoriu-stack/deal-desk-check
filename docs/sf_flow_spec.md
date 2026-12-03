@@ -142,6 +142,7 @@ The validation rules `DD_Block_*` stop the Status change in step 3 if `Blocking_
 
 1. Subflow `DD_Route_Quote` with `recordId = $Record.QuoteId`.
 2. A-05: if the parent quote's Status is In Review or Approved, run the same supersede steps as Flow 2 path 2.
+   Elements (in source, both line Flows): `getParentQuote` (Quote where Id = `$Record.QuoteId`) → Decision `dQuoteLocked` (Status = In Review or Approved) → `updSupersedeLine` (Quote Approval where `Quote__c = $Record.QuoteId` and Status Pending or Approved → Superseded) → `updQuoteToDraft`. The quote's update to Draft runs Flow 2's route path only (it isn't a submit), and Flow 4 ignores Superseded.
 
 Build a second record-triggered Flow `DD_Quote_Line_After_Delete` (after delete) with the same two steps, using `$Record.QuoteId`. Salesforce runs a delete-triggered Flow before the line is removed, so the line is still in the database: the subflow call also passes `varExcludeLineId = $Record.Id`, and Flow 1's `getLines` leaves that line out.
 

@@ -12,6 +12,10 @@ Billing contacts (names, emails) are NOT loaded: nothing in the slice needs them
     python tools/sf/build_test_data.py --std-pricebook-id 01s...         # step 2: + price book entries
     python tools/sf/build_test_data.py --pbe-ids out/sf/pbe_ids.csv      # step 3: + quote lines
 
+Add --ae-username (or set SF_AE_USERNAME) so the AE user owns every opportunity and quote: A-06 and
+the "owner can't clear" rule are tested against her, not the admin who runs the load. The username is
+org-specific, so it is passed in, never stored in the repo.
+
 Output goes to out/sf/ (git-ignored, like the DD-008 CSVs).
 """
 from __future__ import annotations
@@ -19,6 +23,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -230,6 +235,19 @@ def quote_row(rules: Rules, key: str, q: dict) -> dict:
     }
 
 
+# User.Username is an idLookup field, so bulk upserts can match on it. Quote.Owner is polymorphic
+# (a user or a queue), so the Bulk API needs the object type in front of it.
+OPP_OWNER_COLUMN = "Owner.Username"
+QUOTE_OWNER_COLUMN = "User:Owner.Username"
+
+
+def with_owner(columns: list[str], rows: list[dict], username: Optional[str], column: str) -> tuple[list[str], list[dict]]:
+    """Add the AE as owner of every row when a username is given; otherwise leave the loader as owner."""
+    if not username:
+        return columns, rows
+    return columns + [column], [{**r, column: username} for r in rows]
+
+
 LINE_COLUMNS = ["Line_Key__c", "Quote.Quote_Key__c", "PricebookEntryId", "Line_No__c", "Contract_Year__c", "Quantity",
                 "UnitPrice", "Discount", "Bonus__c", "Free_Months__c", "Discount_Approved_By__c", "CPQ_Approval_Ref__c"]
 
@@ -274,6 +292,8 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--std-pricebook-id", help="ID of the org's Standard Price Book (step 2)")
     ap.add_argument("--pbe-ids", help="CSV from the price book entry query (step 3)")
+    ap.add_argument("--ae-username", default=os.environ.get("SF_AE_USERNAME"),
+                    help="username of the AE user who owns the opportunities and quotes (default: $SF_AE_USERNAME)")
     args = ap.parse_args(argv)
     rules = load_rules(args.rules)
     out = Path(args.out)
@@ -288,8 +308,8 @@ def main(argv=None) -> int:
         _write(out / "03_contracts_activate.csv", ["Contract_Ref__c", "Status"], activate),
         _write(out / "04_products.csv", ["SKU__c", "ProductCode", "Name", "IsActive", "Rule_Id__c", "Rule_Family__c", "Line_Type__c", "Academic_Eligible__c", "Is_Base_Platform__c", "Description"], product_rows(rules)),
         _write(out / "05_pricebooks.csv", ["Pricebook_Key__c", "Name", "IsActive", "Is_Academic__c", "Description"], pricebook_rows()),
-        _write(out / "08_opportunities.csv", OPP_COLUMNS, opportunity_rows(rules, quotes, deals)),
-        _write(out / "09_quotes.csv", QUOTE_COLUMNS, [quote_row(rules, c["key"], c["quote"]) for c in quotes]),
+        _write(out / "08_opportunities.csv", *with_owner(OPP_COLUMNS, opportunity_rows(rules, quotes, deals), args.ae_username, OPP_OWNER_COLUMN)),
+        _write(out / "09_quotes.csv", *with_owner(QUOTE_COLUMNS, [quote_row(rules, c["key"], c["quote"]) for c in quotes], args.ae_username, QUOTE_OWNER_COLUMN)),
     ]
     if args.std_pricebook_id:
         std, custom = pbe_rows(rules, args.std_pricebook_id)
@@ -298,6 +318,8 @@ def main(argv=None) -> int:
         written.append(_write(out / "07_pbe_custom.csv", ["Pricebook2.Pricebook_Key__c"] + cols[1:], custom))
     if args.pbe_ids:
         written.append(_write(out / "10_quote_lines.csv", LINE_COLUMNS, line_rows(rules, quotes, read_pbe_ids(Path(args.pbe_ids)))))
+    if not args.ae_username:
+        print("note: no --ae-username / SF_AE_USERNAME, so you will own the opportunities and quotes (A-06 and owner tests need the AE)")
     for p in written:
         n = sum(1 for _ in p.open(encoding="utf-8")) - 1
         print(f"{p.relative_to(ROOT) if p.is_relative_to(ROOT) else p}: {n} rows")

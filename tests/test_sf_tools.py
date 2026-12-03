@@ -164,7 +164,22 @@ def test_build_writes_keyed_files(tmp_path):
     assert not (tmp_path / "10_quote_lines.csv").exists()  # lines need the PBE IDs first
 
 
-def test_no_contact_personal_data_in_load_files(tmp_path):
+def test_ae_owns_opportunities_and_quotes_when_given(tmp_path, monkeypatch):
+    monkeypatch.delenv("SF_AE_USERNAME", raising=False)
+    btd.main(["--out", str(tmp_path / "none")])
+    for name, col in (("08_opportunities.csv", btd.OPP_OWNER_COLUMN), ("09_quotes.csv", btd.QUOTE_OWNER_COLUMN)):
+        with (tmp_path / "none" / name).open() as fh:
+            assert col not in next(csv.reader(fh))
+    monkeypatch.setenv("SF_AE_USERNAME", "ae@example.invalid")
+    btd.main(["--out", str(tmp_path / "ae")])
+    for name, col, n in (("08_opportunities.csv", btd.OPP_OWNER_COLUMN, 30), ("09_quotes.csv", btd.QUOTE_OWNER_COLUMN, 15)):
+        with (tmp_path / "ae" / name).open() as fh:
+            owners = [r[col] for r in csv.DictReader(fh)]
+        assert owners == ["ae@example.invalid"] * n
+
+
+def test_no_contact_personal_data_in_load_files(tmp_path, monkeypatch):
+    monkeypatch.delenv("SF_AE_USERNAME", raising=False)
     btd.main(["--out", str(tmp_path)])
     text = "".join(p.read_text() for p in tmp_path.glob("*.csv"))
     assert "@" not in text  # billing contact emails are not loaded

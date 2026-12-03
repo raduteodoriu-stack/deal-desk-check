@@ -11,8 +11,8 @@ Run from the repo root with the venv on, after the deploy in `salesforce/README.
 | 3 | Products, price books | 11, 2 |
 | 4 | Standard price book ID | |
 | 5 | Price book entries (standard, then MoP Standard + MoP Academic) | 11, 22 |
-| 6 | Opportunities (15 QT open, 15 DL Closed Won) | 30 |
-| 7 | Quotes | 15 |
+| 6 | Opportunities (15 QT open, 15 DL Closed Won), owned by the AE | 30 |
+| 7 | Quotes, owned by the AE | 15 |
 | 8 | Price book entry IDs, then quote lines | 42 |
 | 9 | Parity query and report | |
 
@@ -20,7 +20,10 @@ Run from the repo root with the venv on, after the deploy in `salesforce/README.
 cd ~/Desktop/DealDeskS/deal-desk-check
 source .venv/bin/activate
 
-# 1. build the CSVs (no IDs needed yet)
+# 1. build the CSVs (no IDs needed yet). The AE user (Ada) owns every opportunity and quote, so A-06
+#    and the "owner can't clear" rule are tested against her; her username is org-specific, so it
+#    stays out of the repo (Setup → Users → Ada AE → Username)
+export SF_AE_USERNAME=ada.ae@your-org.example
 python tools/sf/build_test_data.py
 
 # 2. accounts and contracts (a contract can't be created Activated, so it's two passes)
@@ -45,6 +48,7 @@ sf data import bulk --sobject PricebookEntry --file out/sf/07_pbe_custom.csv   -
 sf data upsert bulk --sobject Opportunity --file out/sf/08_opportunities.csv --external-id Deal_Id__c --wait 10
 
 # 7. quotes (all in Draft, so the blocking rules show in Blocking_Rule__c instead of stopping the load)
+#    the owner column needs Quote Settings → "Enable quotes without parent opportunities" (salesforce/README.md)
 sf data upsert bulk --sobject Quote --file out/sf/09_quotes.csv --external-id Quote_Key__c --wait 10
 
 # 8. quote lines need the price book entry IDs
