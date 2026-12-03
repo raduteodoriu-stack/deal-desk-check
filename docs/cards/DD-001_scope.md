@@ -16,7 +16,7 @@ The deal desk fixes these with one written policy, an approval path the system w
 | # | Deliverable | Where | What it contains |
 |---|---|---|---|
 | 1 | Scope statement | This card: In scope / Out of scope | The MVP boundary and the deferred list, so every later card can be checked against it |
-| 2 | Decision log | This card: Decisions | DEC-01 to DEC-43 with the option chosen and why. New decisions get the next DEC number here |
+| 2 | Decision log | This card: Decisions | DEC-01 to DEC-52 with the option chosen and why. New decisions get the next DEC number here |
 | 3 | Stakeholder map and RACI | This card: Stakeholders, RACI | Who needs what, and who is Responsible / Accountable / Consulted / Informed at each step |
 | 4 | To-be process map | This card: Process map | The quote-to-booking flow the MVP implements, with the system steps and the human steps |
 | 5 | Glossary | This card: Glossary | Each term links to its definition in DD-002, so there is one definition per term |
@@ -159,6 +159,8 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 | DEC-48 | DD-005 Spanish holidays in A-08 business days | A. Holiday dates in the rules JSON (v1.5), generated into Custom Metadata, subtracted by the Flow / B. Business Hours + Holidays in Setup and Apex `BusinessHours.diff` / C. Weekdays only | **A:** no code, the JSON stays the only source, and reporting (K-01, K-02) can reuse the list. Rules v1.5 is data only: the ten national holidays common to every region, 2026 to 2028; regional, local and Sunday-moved days excluded. Example: submitted Fri 3 Dec 2027, decided Thu 9 Dec 2027 = 2 business days, not 4. The owner checked and approved the 2026 to 2028 dates; each Q4 a new rules version adds the next year (a test fails when it is missing) |
 | DEC-49 | DD-005 how Flow 1 `DD_Route_Quote` (about 120 elements) reaches the org | A. Click it in Flow Builder as DEC-44 A planned / B. Claude writes Flow 1 as source, the owner deploys and reviews it in Flow Builder and clicks Flows 2 to 7 / C. All seven Flows as source | **B:** about an hour instead of a day, and a typo in 120 hand-clicked elements would surface only as a parity miss. The parity check still proves Flow 1 against the hand-written DD-003 answer keys; the owner's clicking goes into the Flows that show admin judgement (before vs after save, queues, the screen Flow, fault paths). Changes DEC-44 A for this one Flow only. Example: QT-05 needs N-03 twice (> 36 months to CFO, non-standard length to Deal Desk) plus A-04, about 40 elements in the clicked version |
 | DEC-50 | DD-005 where the parity result lives | A. DD-008 comparator keeps the parity block in test_report.md / B. Parity writes its own docs/sf_parity_report.md, test_report.md links to it / C. Rerun parity by hand after every comparator run | **B:** one owner per report; the comparator rewrote test_report.md and wiped the 15/15 parity table, B makes that impossible |
+| DEC-51 | DD-005 what the Approve / Reject Error screen shows when the save fails | A. Pre-check A-06 and the reject comment in Flow 7 before saving / B. A formula `fxFaultReason` keeps only the validation rule's message, falling back to the full fault message / C. Leave the raw `$Flow.FaultMessage` | **B:** the approver reads one plain sentence ("Say why you reject: the comment is required.") instead of an API error; the rules stay in the validation rules, so there is one place to change them |
+| DEC-52 | DD-005 what happens to earlier approvals on resubmit and on reject | A. Flow 2 supersedes every earlier non-Superseded approval on submit, and Flow 4 supersedes the other Pending siblings on reject / B. Flow 4 only / C. Leave them | **A:** the quote shows only the current round's decisions, old approvals stay as history, and an approver can't act on a quote that is already Rejected |
 
 ## Glossary
 One definition per term, kept in DD-002. This list only points to it.
@@ -210,7 +212,7 @@ Measured on the synthetic test set. These are not claims about real impact.
 
 ## Acceptance criteria
 - [x] Scope, out of scope and stakeholders agreed
-- [x] DEC-01 to DEC-50 decided and recorded here
+- [x] DEC-01 to DEC-52 decided and recorded here
 - [x] RACI reviewed and agreed by the owner (Finance books and owns the booking; Deal Desk clears)
 - [x] To-be process map reviewed by the owner; it matches the DD-005 Flows (parallel approvals, no placeholder check, separate Review and Blocked, Finance books) and the DD-008 outcomes
 - [x] Glossary terms link to DD-002, with no second definition anywhere else

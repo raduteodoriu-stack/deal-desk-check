@@ -926,52 +926,52 @@ The `<…>` values come from the DD-003 hand workings; they aren't invented here
 5. Finance tries to set Booked → the validation rule stops it. Deal Desk sends it back; the contract is corrected; `R002` PASS → Ready to Book → Finance books.
 
 **A. Booking gate**
-- [ ] Opportunity fields: `Deal_Id__c` (External ID, unique), `Booking_Status__c` (Not Ready, Checking, Review, Blocked, Ready to Book, Booked), `Booked_ARR__c`, `ACV__c`, `TCV__c`, `Concession_Value__c`, `Term_Months__c`, `Booking_Date__c`
-- [ ] Custom object `Contract_Check__c` (lookup to Opportunity): `Check_Key__c` (External ID, unique; deal ID + run ID, DD-008), `Outcome__c` (PASS / REVIEW / BLOCK), `Failed_Rules__c`, `Rules_Version__c`, `Run_At__c`, `Is_Latest__c`, `Security_Flag__c`, `Cleared_By__c` (User), `Cleared_At__c`, `Clear_Reason_Code__c` (the 5 DD-002 override codes), `Clear_Reason__c`
-- [ ] Child object `Contract_Check_Finding__c` (master-detail): `Finding_Key__c` (External ID, unique; check key + rule + item, DD-008), `Rule__c`, `Severity__c`, `Expected__c`, `Found__c`, `Evidence__c`, `Follows_From__c`
+- [x] Opportunity fields: `Deal_Id__c` (External ID, unique), `Booking_Status__c` (Not Ready, Checking, Review, Blocked, Ready to Book, Booked), `Booked_ARR__c`, `ACV__c`, `TCV__c`, `Concession_Value__c`, `Term_Months__c`, `Booking_Date__c`
+- [x] Custom object `Contract_Check__c` (lookup to Opportunity): `Check_Key__c` (External ID, unique; deal ID + run ID, DD-008), `Outcome__c` (PASS / REVIEW / BLOCK), `Failed_Rules__c`, `Rules_Version__c`, `Run_At__c`, `Is_Latest__c`, `Security_Flag__c`, `Cleared_By__c` (User), `Cleared_At__c`, `Clear_Reason_Code__c` (the 5 DD-002 override codes), `Clear_Reason__c`
+- [x] Child object `Contract_Check_Finding__c` (master-detail): `Finding_Key__c` (External ID, unique; check key + rule + item, DD-008), `Rule__c`, `Severity__c`, `Expected__c`, `Found__c`, `Evidence__c`, `Follows_From__c`
 - [ ] Opportunity fields for the latest check (`Latest_Check_Outcome__c`, `Latest_Check_Cleared__c`), set by the Flow in C
 - [ ] Validation rule on Contract_Check__c: a clearance needs the `Clear_Contract_Check` permission, Cleared_By, Cleared_At and a Reason Code; code `other` needs Clear_Reason__c text; the Opportunity owner can't clear
 - [ ] Validation rule on Opportunity: Booked only if the latest check is PASS or cleared, and only with the `Book_Deal` permission
 - [ ] Field history tracking on Booking_Status__c and the clearance fields
-- [ ] DD-008 results loaded with the two CLI upserts (`sf data upsert bulk`; checks link by `Opportunity__r.Deal_Id__c`, findings by `Contract_Check__r.Check_Key__c`) for all 15 DD-003 deals; running the same import twice creates no duplicates
+- [x] DD-008 results loaded with the two CLI upserts (`sf data upsert bulk`; checks link by `Opportunity__r.Deal_Id__c`, findings by `Contract_Check__r.Check_Key__c`) for all 15 DD-003 deals; running the same import twice creates no duplicates
 - [ ] Permission sets: AE, Sales Manager, Deal Desk (`Clear_Contract_Check`), Finance (`Book_Deal`), Legal
 
 **B. Price book and non-standard terms approval**
-- [ ] Quotes enabled; Product2 for every price-book SKU (P-01 to P-11); Pricebooks "MoP Standard" and "MoP Academic" (P-12)
-- [ ] CMP-CRED has one PricebookEntry at €1.00; the tier price is stored on the line as `Applicable_List__c` (standard price books have no volume tiers)
-- [ ] QuoteLineItem fields: `Contract_Year__c`, `Applicable_List__c`, `Rule_Family__c`, `Discount_Approved_By__c`, `CPQ_Approval_Ref__c` (discount fields stay as data; price approval is upstream in CPQ)
-- [ ] Quote fields for the N-rule terms: `Payment_Terms_Days__c`, `Billing_Frequency__c`, `Auto_Renewal__c`, `Non_Renewal_Notice_Days__c`, `Uplift_Cap_Pct__c`, `Uplift_Cap_Basis__c`, `Uplift_Cap_Cycles__c`, `Uplift_Cap_On_Usage__c`, `Opt_Out__c`, `Opt_Out_Notice_Days__c`, `Credit_Rollover_Pct__c`, `Liability_Cap_Months__c`, `Governing_Law__c`, plus `Required_Approvers__c` (multi-select: Deal Desk, Finance, CFO, CRO, Legal) and `Amended_Contract__c` (lookup to Contract; also on Opportunity), standing in for the CPQ amendment / renewal lookup. Added by DEC-45 A: `Quote_Key__c`, `Quote_Date__c`, `Start_Date__c`, `End_Date__c`, `Term_Months__c`, `Deal_Type__c`, `Opt_Out_At_Month__c`, `Uncapped_Liability__c`, `MFN__c`, `Custom_SLA_Credits__c`, `Custom_Data_Residency__c`, `Currency_Code__c`; line `Bonus__c`, `Free_Months__c`, `Line_No__c`, `Line_Key__c`; Contract `Contract_Ref__c`, `Platform_SKU__c`; Account `Account_Ref__c`, `Academic_Verified__c`
+- [x] Quotes enabled; Product2 for every price-book SKU (P-01 to P-11); Pricebooks "MoP Standard" and "MoP Academic" (P-12)
+- [x] CMP-CRED has one PricebookEntry at €1.00; the tier price is stored on the line as `Applicable_List__c` (standard price books have no volume tiers)
+- [x] QuoteLineItem fields: `Contract_Year__c`, `Applicable_List__c`, `Rule_Family__c`, `Discount_Approved_By__c`, `CPQ_Approval_Ref__c` (discount fields stay as data; price approval is upstream in CPQ)
+- [x] Quote fields for the N-rule terms: `Payment_Terms_Days__c`, `Billing_Frequency__c`, `Auto_Renewal__c`, `Non_Renewal_Notice_Days__c`, `Uplift_Cap_Pct__c`, `Uplift_Cap_Basis__c`, `Uplift_Cap_Cycles__c`, `Uplift_Cap_On_Usage__c`, `Opt_Out__c`, `Opt_Out_Notice_Days__c`, `Credit_Rollover_Pct__c`, `Liability_Cap_Months__c`, `Governing_Law__c`, plus `Required_Approvers__c` (multi-select: Deal Desk, Finance, CFO, CRO, Legal) and `Amended_Contract__c` (lookup to Contract; also on Opportunity), standing in for the CPQ amendment / renewal lookup. Added by DEC-45 A: `Quote_Key__c`, `Quote_Date__c`, `Start_Date__c`, `End_Date__c`, `Term_Months__c`, `Deal_Type__c`, `Opt_Out_At_Month__c`, `Uncapped_Liability__c`, `MFN__c`, `Custom_SLA_Credits__c`, `Custom_Data_Residency__c`, `Currency_Code__c`; line `Bonus__c`, `Free_Months__c`, `Line_No__c`, `Line_Key__c`; Contract `Contract_Ref__c`, `Platform_SKU__c`; Account `Account_Ref__c`, `Academic_Verified__c`
 - [ ] Validation rules for the blocking Q-rules Salesforce can see on the quote (Q-01 dates, Q-08 academic eligibility) and the "not allowed" terms (N-07 other opt-out shapes, N-08 rollover > 25%, N-10 non-EUR). Q-10 is checked by the Quote Flow in C, reading the segment from `Amended_Contract__c`, never from an account-wide query. Product-setup checks (Q-02 to Q-05, Q-09) stay in CPQ (DEC-16)
-- [ ] Custom object `Quote_Approval__c` (required lookup to Quote, owned by the role's queue; DEC-47 B changed it from master-detail, because queue ownership needs an owner field): `Role__c`, `Status__c` (Pending, Approved, Rejected, Superseded), `Rules__c` (the rules and reasons that put the role there), `Approver__c`, `Decided_At__c`, `Business_Days__c`
+- [x] Custom object `Quote_Approval__c` (required lookup to Quote, owned by the role's queue; DEC-47 B changed it from master-detail, because queue ownership needs an owner field): `Role__c`, `Status__c` (Pending, Approved, Rejected, Superseded), `Rules__c` (the rules and reasons that put the role there), `Approver__c`, `Decided_At__c`, `Business_Days__c`
 - [ ] One queue per role; approvers decide with the "Approve / Reject" screen Flow, which only queue members can use (DEC-47 B replaced the one-step Approval Processes); owner of the quote can't approve (A-06 validation rule); A-08 business days exclude the Spanish national holidays from rules v1.5 (DEC-48 A)
 - [ ] A-05: a change to price, quantity, term or dates on an approved quote supersedes its approvals and creates new ones
 - [ ] Manual test script `docs/sf_test_script.md`: one quote per N-rule, plus DD-002 worked example 1 (expected: Deal Desk, CRO, CFO in parallel)
 
 **C. Record-triggered Flows**
-- [ ] Quote / QuoteLineItem Flow: sets `Applicable_List__c`, sets `Required_Approvers__c` from the N-rule terms and the A-02/A-03 TCV thresholds, then creates one `Quote_Approval__c` per role
-- [ ] Quote_Approval__c Flow: all approved → Quote Status Approved; any rejected → Rejected; the quote is never Approved while any child is Pending
-- [ ] Thresholds stored in Custom Metadata (`Deal_Desk_Rule__mdt`) generated from the rules JSON by `tools/sf/rules_to_cmdt.py`, not typed into the Flow
+- [x] Quote / QuoteLineItem Flow: sets `Applicable_List__c`, sets `Required_Approvers__c` from the N-rule terms and the A-02/A-03 TCV thresholds, then creates one `Quote_Approval__c` per role
+- [x] Quote_Approval__c Flow: all approved → Quote Status Approved; any rejected → Rejected; the quote is never Approved while any child is Pending
+- [x] Thresholds stored in Custom Metadata (`Deal_Desk_Rule__mdt`) generated from the rules JSON by `tools/sf/rules_to_cmdt.py`, not typed into the Flow
 - [ ] Opportunity Flow: Stage becomes Closed Won → `Booking_Status__c = Checking` (no placeholder check)
 - [ ] Contract_Check__c Flow: on import, mark the newest check as latest, untick older ones, copy outcome and clearance to the Opportunity, set Booking_Status__c (PASS → Ready to Book, REVIEW → Review, BLOCK → Blocked)
-- [ ] Parity test: for every DD-003 quote, the Flow's `Required_Approvers__c` equals the DD-004 output (`tools/sf/parity_check.py`)
+- [x] Parity test: for every DD-003 quote, the Flow's `Required_Approvers__c` equals the DD-004 output (`tools/sf/parity_check.py`)
 
 **Shared**
-- [ ] Metadata retrieved into `salesforce/` with the Salesforce CLI, plus a README of Setup steps for anything not retrieved
-- [ ] Test data loaded from DD-003 only (small volume)
+- [x] Metadata retrieved into `salesforce/` with the Salesforce CLI, plus a README of Setup steps for anything not retrieved
+- [x] Test data loaded from DD-003 only (small volume)
 
-**Build notes** (owner approved DEC-44 A, DEC-45 A, DEC-46 A, DEC-47 B, DEC-48 A, DEC-49 B and DEC-50 B)
+**Build notes** (owner approved DEC-44 A, DEC-45 A, DEC-46 A, DEC-47 B, DEC-48 A, DEC-49 B, DEC-50 B, DEC-51 B and DEC-52 A)
 
 | Deliverable | Where | State |
 |---|---|---|
-| Data model source: 5 objects (`Contract_Check__c`, `Contract_Check_Finding__c`, `Quote_Approval__c`, `Deal_Desk_Rule__mdt`, plus fields on Account, Contract, Product2, Pricebook2, Opportunity, Quote, QuoteLineItem), 14 validation rules, 2 custom permissions, 5 permission sets, 5 queues | `salesforce/force-app/main/default/` | Written; converts with `sf project convert source`; not yet deployed |
+| Data model source: 5 objects (`Contract_Check__c`, `Contract_Check_Finding__c`, `Quote_Approval__c`, `Deal_Desk_Rule__mdt`, plus fields on Account, Contract, Product2, Pricebook2, Opportunity, Quote, QuoteLineItem), 14 validation rules, 2 custom permissions, 5 permission sets, 5 queues | `salesforce/force-app/main/default/` | Deployed to the Developer Edition org |
 | Rules-to-metadata script, 60 records for rules v1.5 (37 thresholds and bands, 23 weekday holidays) | `tools/sf/rules_to_cmdt.py` | Done; `--check` guards staleness |
 | Setup and deploy runbook | `salesforce/README.md` | Done |
-| Test data builder + runbook (30 accounts, 6 contracts, 11 products, 2 price books, 30 opportunities, 15 quotes, 43 lines) | `tools/sf/build_test_data.py`, `tools/sf/load_test_data.md` | Done |
+| Test data builder + runbook (30 accounts, 6 contracts, 11 products, 2 price books, 30 opportunities, 15 quotes, 42 lines) | `tools/sf/build_test_data.py`, `tools/sf/load_test_data.md` | Done |
 | DD-008 import runbook | `tools/sf/import_checks.md` | Done |
-| Flow spec (6 record-triggered or subflows and the Approve / Reject screen Flow) | `docs/sf_flow_spec.md` | Written; owner builds Flows 2 to 7 in Setup |
-| Flow 1 `DD_Route_Quote` as source (DEC-49 B) | `salesforce/force-app/main/default/flows/DD_Route_Quote.flow-meta.xml` | Written; deploy, then review in Flow Builder |
-| Parity script | `tools/sf/parity_check.py` → `docs/sf_parity_report.md` | Done; runs after the Flows exist |
-| Manual test script | `docs/sf_test_script.md` | Written; screenshots when run |
+| Flow spec (6 record-triggered or subflows and the Approve / Reject screen Flow) | `docs/sf_flow_spec.md` | Built in Setup, active, retrieved into `salesforce/force-app` (8 `DD_` Flows, the Approve / Reject action, the Quote Approval layout). DEC-51 B (clean error text) and DEC-52 A (supersede on resubmit and on reject) added |
+| Flow 1 `DD_Route_Quote` as source (DEC-49 B) | `salesforce/force-app/main/default/flows/DD_Route_Quote.flow-meta.xml` | Deployed and active (v2: delete trigger passes `varExcludeLineId`, so a deleted line is left out of routing) |
+| Parity script | `tools/sf/parity_check.py` → `docs/sf_parity_report.md` | Done; 15 of 15 quotes match |
+| Manual test script | `docs/sf_test_script.md` | Partly run on 2026-12-03: approval flow T-B21 to T-B26, A-05, A-07 submit, auto-approve, DEC-51/52, delete fix, T-A1, T-A2, T-C1 pass; the rest NOT RUN (see the Result column); screenshots to add |
 | Offline tests (CMDT current, every CSV column and formula field exists, nets reproduce, parity logic) | `tests/test_sf_tools.py` | 23 tests pass offline (incl. Flow 1 references and no typed thresholds) |
 
 Design points settled while building (no options needed):

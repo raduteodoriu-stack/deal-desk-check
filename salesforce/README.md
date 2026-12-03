@@ -13,7 +13,7 @@ Synthetic data only (DD-003). No CPQ: price and discount approvals happen upstre
 | Objects, fields, validation rules, custom permissions, permission sets, queues | Deployed from source (DEC-44 A) | `force-app/main/default/objects`, `customPermissions`, `permissionsets`, `queues` |
 | Rule thresholds and the A-08 holiday calendar (`Deal_Desk_Rule__mdt`, 60 records) | Generated from rules v1.5, then deployed (DEC-48 A) | `../tools/sf/rules_to_cmdt.py` → `force-app/main/default/customMetadata` |
 | Flow 1 `DD_Route_Quote` (the routing subflow, about 120 elements) | Written as source, deployed, reviewed in Flow Builder (DEC-49 B) | `force-app/main/default/flows/DD_Route_Quote.flow-meta.xml` |
-| Flows 2 to 7 (incl. the Approve / Reject screen Flow) and the "Approve / Reject" action | Built in Setup from the spec, then retrieved (DEC-44 A, DEC-47 B) | `../docs/sf_flow_spec.md` → `force-app/main/default/flows`, `quickActions` |
+| Flows 2 to 7 (incl. the Approve / Reject screen Flow), the "Approve / Reject" action and the Quote Approval layout | Built in Setup from the spec, then retrieved (DEC-44 A, DEC-47 B); all in source now | `../docs/sf_flow_spec.md` → `force-app/main/default/flows`, `quickActions`, `layouts` |
 | Things the CLI can't set (below) | Setup clicks | this README |
 | Test data | CLI bulk loads | `../tools/sf/load_test_data.md` |
 | DD-008 results | CLI bulk upsert | `../tools/sf/import_checks.md` |
@@ -46,7 +46,7 @@ The login opens a browser; the CLI keeps the token in its own store (outside the
 
 Do these in Setup first, because the deploy references them.
 
-1. **Enable Quotes:** Setup → Quick Find "Quote Settings" → Enable Quotes → Save (no need to add it to page layouts in the wizard).
+1. **Enable Quotes:** Setup → Quick Find "Quote Settings" → Enable Quotes → Save (no need to add it to page layouts in the wizard). On the same page tick **Enable quotes without parent opportunities**: without it the quote Owner can't be changed, and the A-06 and approve tests need the quote owned by the AE.
 2. **Field history on Opportunity:** Setup → Object Manager → Opportunity → Fields & Relationships → Set History Tracking → make sure "Enable Opportunity Field History" is ticked (it usually is). The deploy then switches tracking on for the six DD-005 fields.
 3. **Company currency:** Setup → Company Information → Currency Locale = Spanish (Spain) or any EUR locale. Leave multi-currency OFF (enabling it can't be undone). N-10 uses the text field `Quote.Currency_Code__c` instead.
 
@@ -88,6 +88,8 @@ sf project retrieve start --metadata Flow QuickAction Layout ListView --target-o
 ```
 
 This pulls every Flow, action, layout and list view in the org, including standard ones; commit only the `DD_` Flows, the Quote Approval action, and the layouts and list views you changed.
+
+All eight `DD_` Flows (active versions), `Quote_Approval__c.Approve_Reject` and `Quote_Approval__c-Quote Approval Layout` are in source. `DD_Route_Quote` is kept as the hand-written file: a retrieve gives the same Flow with elements re-sorted, `"` escaped as `&quot;` and `0` as `0.0`, so don't commit that noise.
 
 ## 6. Every Q4: next year's holiday calendar (A-08 business days)
 

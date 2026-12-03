@@ -129,7 +129,7 @@ Paths:
 
 1. **Route (always):** Subflow `DD_Route_Quote` with `recordId = $Record.Id`.
 2. **A-05 supersede:** Decide `isApprovedVersionChanged`: `TEXT(PRIOR($Record.Status))` in ("In Review", "Approved") and any of term, start, end or quote date changed and Status did not change in this save → Get the quote's `Quote_Approval__c` with `Status__c` in (Pending, Approved) → set each to Superseded (Update; nothing is locked, because there is no Approval Process) → Update the quote `Status = "Draft"`. The AE resubmits; new approval records are created.
-3. **Submit:** Decide `isSubmitted`: `ISCHANGED(Status)` and `Status = "Needs Review"`. Get the quote again (fresh Flow 1 output).
+3. **Submit:** Decide `isSubmitted`: `ISCHANGED(Status)` and `Status = "Needs Review"`. First `updSupersedeAll` (DEC-52 A): Update `Quote_Approval__c` where `Quote__c = $Record.Id` and `Status__c ≠ Superseded` → `Status__c = Superseded`, so a resubmit starts a clean round and the earlier decisions stay as history. Then get the quote again (`getQuoteNow`, fresh Flow 1 output).
    - Required Approvers blank → Update quote `Status = "Approved"` (no non-standard terms; DL-08 walkthrough step 1).
    - Otherwise loop the five roles (a Text collection Deal Desk, Finance, CFO, CRO, Legal); for each role contained in `Required_Approvers__c`: Get the queue (Group where Type = "Queue" and DeveloperName = `SUBSTITUTE(role, " ", "_") & "_Approvals"`), then add a `Quote_Approval__c` to a collection: `Quote__c`, `OwnerId` = the queue's Id, `Role__c`, `Status__c = Pending`, `Rules__c` = that role's output from the subflow (`outDealDesk` etc.), `Submitted_At__c = NOW()`, `Target_Business_Days__c` from `A_08_<role>`. Create the whole collection in one Create Records, so every role starts at the same moment. Update the quote `Status = "In Review"`.
    - A-07: if `ExpirationDate < TODAY()`, Custom Error "A-07: this quote has expired; issue a new version" instead of submitting.
@@ -153,6 +153,7 @@ It runs because Flow 7 saves the record normally (DEC-47 B).
 1. Get siblings: `Quote_Approval__c` where `Quote__c = $Record.Quote__c` and `Status__c ≠ Superseded`.
 2. Decide:
    - any sibling Rejected → Update quote `Status = "Rejected"`.
+     Then `updSupersedePending` (DEC-52 A): Update the other `Quote_Approval__c` where `Quote__c = $Record.Quote__c` and `Status__c = Pending` → Superseded, so nobody decides on a quote that is already Rejected.
    - none Pending (all Approved) → Update quote `Status = "Approved"`.
    - otherwise: nothing (the quote stays In Review; never Approved while a child is Pending).
 
@@ -183,19 +184,21 @@ Assign `$Record.Booking_Status__c = "Checking"`. No check record is created here
 validation rule and Flow 4 always run. Each role's approval is its own record, created together, so
 approvals stay parallel (DEC-23 decision 1 B): the quote waits for the slowest approver, not the sum.
 
+**Action and layout:** Quick action `Quote_Approval__c.Approve_Reject` (Flow action → `DD_Approval_Decide`), placed first in the Quote Approval layout's actions; the layout shows Approver, Decided At, Decision Comment and Business Days in the Information section. Both are retrieved into `salesforce/force-app` (`quickActions/`, `layouts/`).
+
 **Input variable:** `recordId` (Text). **Runs in:** system context without sharing (users only have
 read access to Quote Approval fields, so the Flow is the one way to decide).
 
 | # | Element | Settings |
 |---|---|---|
-| 1 | Get `getApproval` | Quote Approval where Id = `recordId` (fields include `Quote__r.ExpirationDate`, `Quote__r.Status`) |
+| 1 | Get `getApproval` | Quote Approval where **Id** = `recordId` (not `Quote__c`) (fields include `Quote__r.ExpirationDate`, `Quote__r.Status`) |
 | 2 | Decide `isOpen` | `Status__c = Pending` and quote Status = In Review; else Screen "This approval is no longer open (status: {Status})" → end |
 | 3 | Get `getQueue` + `getMember` | Group where Type = "Queue" and DeveloperName = `SUBSTITUTE(Role__c, " ", "_") & "_Approvals"`; GroupMember where GroupId = queue Id and UserOrGroupId = `$User.Id`. None → Screen "Only members of the {Role} Approvals queue can decide this" → end |
 | 4 | Decide `isExpired` (A-07) | `Quote__r.ExpirationDate < TODAY()` → Screen "A-07: the quote expired on {date}; the AE issues a new version" → end |
 | 5 | Screen `decide` | Radio "Decision": Approve / Reject. Text area "Comment" (required when Reject, max 255). Shows Role, Rules, Submitted At, Target Business Days |
 | 6 | Business days (A-08, DEC-48 A) | Formula `fxWeekdays` (Number): weekdays between `DATEVALUE(Submitted_At__c)` and `TODAY()`, same expression as below. Get `getHolidays`: Deal Desk Rule where `Rule_Id__c = "A-08"` and `Date_Value__c > DATEVALUE(Submitted_At__c)` and `Date_Value__c <= TODAY()` (all records). Assign `varHolidayCount` = count of `getHolidays` (Assignment operator "Equals Count"). Formula `fxBusinessDays = MAX(0, fxWeekdays - varHolidayCount)` |
 | 7 | Update `getApproval` | `Status__c` = Approved / Rejected, `Approver__c = $User.Id`, `Decided_At__c = NOW()`, `Decision_Comment__c` = comment, `Business_Days__c = fxBusinessDays` |
-| 8 | Fault path on 7 | Screen showing `{!$Flow.FaultMessage}` (this is where the A-06 message appears) |
+| 8 | Fault path on 7 (DEC-51 B) | Error screen "The decision was not saved: `{!fxFaultReason}`". `fxFaultReason` keeps the text between `FIELD_CUSTOM_VALIDATION_EXCEPTION: ` and `. You can look up` (the validation rule's own message, e.g. A-06 or "Say why you reject: the comment is required."); any other fault shows the full `$Flow.FaultMessage` |
 
 `fxWeekdays`:
 ```
