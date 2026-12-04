@@ -152,6 +152,7 @@
         <scale>2</scale>
     </formulas>
     <interviewLabel>DD Approval Decide {!$Flow.CurrentDateTime}</interviewLabel>
+    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
     <label>DD Approval Decide</label>
     <processMetadataValues>
         <name>BuilderType</name>

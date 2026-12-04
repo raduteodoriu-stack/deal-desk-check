@@ -1,4 +1,4 @@
-# Roadmap: cards DD-001 to DD-014
+# Roadmap: cards DD-001 to DD-015
 
 Order matters: rules → answer keys → deterministic code → AI only where needed → Salesforce → packaging.
 **MVP build order:** DD-001 → DD-002 → DD-003 → DD-004 → DD-006 → DD-014 → DD-007 → DD-008 → DD-005 → DD-013.
@@ -21,8 +21,9 @@ DD-005 needs only DD-002 and the DD-003 answer keys, so it can run alongside DD-
 | DD-009 | Orchestration in n8n | Post-MVP | 005, 008 | 1.5 | "n8n, Workato, or Zapier"; "integrations… test before rollout" |
 | DD-010 | Booking queue & Finance export | Post-MVP | 005, 009 | 1 | "Reconcile bookings with Finance" |
 | DD-011 | Deal desk analytics (dbt + Superset) | Post-MVP | 004, 010 | 1.5 | "Snowflake, dbt, Superset"; "analyse… turn findings into recommendations" |
+| DD-015 | Approval recall | Post-MVP (improvement) | 005 | 0.5 | "Keep approvals moving" |
 
-**MVP total: about 11.5 days.** Post-MVP: about 5 days.
+**MVP total: about 11.5 days.** Post-MVP: about 5.5 days.
 
 ---
 
@@ -930,11 +931,11 @@ The `<…>` values come from the DD-003 hand workings; they aren't invented here
 - [x] Custom object `Contract_Check__c` (lookup to Opportunity): `Check_Key__c` (External ID, unique; deal ID + run ID, DD-008), `Outcome__c` (PASS / REVIEW / BLOCK), `Failed_Rules__c`, `Rules_Version__c`, `Run_At__c`, `Is_Latest__c`, `Security_Flag__c`, `Cleared_By__c` (User), `Cleared_At__c`, `Clear_Reason_Code__c` (the 5 DD-002 override codes), `Clear_Reason__c`
 - [x] Child object `Contract_Check_Finding__c` (master-detail): `Finding_Key__c` (External ID, unique; check key + rule + item, DD-008), `Rule__c`, `Severity__c`, `Expected__c`, `Found__c`, `Evidence__c`, `Follows_From__c`
 - [x] Opportunity fields for the latest check (`Latest_Check_Outcome__c`, `Latest_Check_Cleared__c`), set by the Flow in C
-- [ ] Validation rule on Contract_Check__c: a clearance needs the `Clear_Contract_Check` permission, Cleared_By, Cleared_At and a Reason Code; code `other` needs Clear_Reason__c text; the Opportunity owner can't clear
-- [ ] Validation rule on Opportunity: Booked only if the latest check is PASS or cleared, and only with the `Book_Deal` permission
+- [x] Validation rule on Contract_Check__c: a clearance needs the `Clear_Contract_Check` permission, Cleared_By, Cleared_At and a Reason Code; code `other` needs Clear_Reason__c text; the Opportunity owner can't clear
+- [x] Validation rule on Opportunity: Booked only if the latest check is PASS or cleared, and only with the `Book_Deal` permission
 - [x] Field history tracking on Booking_Status__c and the clearance fields
 - [x] DD-008 results loaded with the two CLI upserts (`sf data upsert bulk`; checks link by `Opportunity__r.Deal_Id__c`, findings by `Contract_Check__r.Check_Key__c`) for all 15 DD-003 deals; running the same import twice creates no duplicates
-- [ ] Permission sets: AE, Sales Manager, Deal Desk (`Clear_Contract_Check`), Finance (`Book_Deal`), Legal
+- [x] Permission sets: AE, Sales Manager, Deal Desk (`Clear_Contract_Check`), Finance (`Book_Deal`), Legal
 
 **B. Price book and non-standard terms approval**
 - [x] Quotes enabled; Product2 for every price-book SKU (P-01 to P-11); Pricebooks "MoP Standard" and "MoP Academic" (P-12)
@@ -971,7 +972,7 @@ The `<…>` values come from the DD-003 hand workings; they aren't invented here
 | Flow spec (6 record-triggered or subflows and the Approve / Reject screen Flow) | `docs/sf_flow_spec.md` | Built in Setup, active, retrieved into `salesforce/force-app` (8 `DD_` Flows, the Approve / Reject action, the Quote Approval layout). DEC-51 B (clean error text) and DEC-52 A (supersede on resubmit and on reject) added |
 | Flow 1 `DD_Route_Quote` as source (DEC-49 B) | `salesforce/force-app/main/default/flows/DD_Route_Quote.flow-meta.xml` | Deployed and active (v2: delete trigger passes `varExcludeLineId`, so a deleted line is left out of routing) |
 | Parity script | `tools/sf/parity_check.py` → `docs/sf_parity_report.md` | Done; 15 of 15 quotes match |
-| Manual test script | `docs/sf_test_script.md` | Run on 2026-12-03: T-B1 to T-B26, T-A1 to T-A3, T-A5 to T-A8, T-A10, T-C1 and section D pass. A-05 on a line change failed, then passed after the supersede step was added to both line Flows. NOT RUN (UI as Ada or a permission change): T-A4, T-A9, T-B26b, T-B26c, T-B27 second half, T-B28. Screenshots to add |
+| Manual test script | `docs/sf_test_script.md` | Run on 2026-12-03: T-B1 to T-B26, T-A1 to T-A3, T-A5 to T-A8, T-A10, T-C1 and section D pass. A-05 on a line change failed, then passed after the supersede step was added to both line Flows. UI checks on 2026-12-04: T-A4, T-A9, T-B26c, T-B27 and T-B28 pass. OPEN: T-B26b (Approve / Reject hidden for users without Run Flows; DD_Approval_Decide now has the access override on, deploy pending). Known limit: a quote set back to Draft by hand keeps its approvals Pending (Flow 7 won't decide them); recall is post-MVP card DD-015 (DEC-53). Screenshots to add |
 | Offline tests (CMDT current, every CSV column and formula field exists, nets reproduce, parity logic) | `tests/test_sf_tools.py` | 23 tests pass offline (incl. Flow 1 references and no typed thresholds) |
 
 Design points settled while building (no options needed):
@@ -1023,3 +1024,23 @@ Deferred: not part of the MVP (see DD-001). Card text kept for later.
 - [ ] K-01 to K-08 as dbt models with tests; K-09 to K-11 from the test report
 - [ ] Superset dashboard: one page that passes the 5-second test (turnaround, discount trend, outcome mix, queue age)
 - [ ] One-page findings memo: 3 recommendations with the KPI each one moves
+
+### DD-015 — Approval recall (improvement after the MVP)
+**Purpose:** let the AE take a quote back while it is In Review, so approvers never decide on terms the AE has already withdrawn.
+
+**Story:** found in the DD-005 UI checks. Today an AE can set a quote from In Review back to Draft, but its approvals stay Pending in the queues. Flow 7 refuses a decision on them (the quote is no longer In Review), so nothing is wrongly approved, but approvers see work that isn't real and K-01 queue age is overstated. The only clean way back is A-05 (change a term or a line). The owner chose to close DD-005 first and add recall as an improvement after the MVP (DEC-53).
+
+**Decisions (open, decide when the card starts)**
+| Option | How it works | Trade-offs |
+|---|---|---|
+| R1. Status back to Draft is the recall | Flow 2 gets a path: Status changed from In Review to Draft → supersede the quote's Pending approvals | No new button; about 3 Flow elements; same pattern as A-05. No reason captured |
+| R2. "Recall" action on the Quote | Small screen Flow for the quote owner: asks for a reason, supersedes the Pending approvals, sets Draft, logs the reason | Reason logged for KPIs and audit; one more Flow and action to build and grant |
+| R3. Leave as is | AE recalls by changing a term (A-05) | No build; stale Pending approvals stay in the queues |
+
+**Acceptance criteria**
+- [ ] Decision R1 / R2 / R3 recorded in DD-001
+- [ ] Recalling an In Review quote sets every Pending approval to Superseded and the quote to Draft; Approved siblings of the same round are superseded too
+- [ ] An approver opening a superseded approval gets "This approval is no longer open"
+- [ ] Only the quote owner (or Deal Desk) can recall; the recall is logged with who and when (and the reason, if R2)
+- [ ] Test rows added to `docs/sf_test_script.md`; parity stays 15 of 15
+
