@@ -187,6 +187,8 @@ approvals stay parallel (DEC-23 decision 1 B): the quote waits for the slowest a
 
 **Action and layout:** Quick action `Quote_Approval__c.Approve_Reject` (Flow action → `DD_Approval_Decide`), placed first in the Quote Approval layout's actions; the layout shows Approver, Decided At, Decision Comment and Business Days in the Information section. Both are retrieved into `salesforce/force-app` (`quickActions/`, `layouts/`).
 
+**Access:** every `DD_` permission set grants Flow Access to this Flow (`flowAccesses`). Without it, a user without Run Flows (any standard profile) doesn't see the action at all; the admin tests hid this.
+
 **Input variable:** `recordId` (Text). **Runs in:** system context without sharing (users only have
 read access to Quote Approval fields, so the Flow is the one way to decide).
 

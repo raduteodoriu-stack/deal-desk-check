@@ -2,6 +2,10 @@
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <label>DD Legal</label>
     <description>Approves in the Legal queue; reads checks and findings.</description>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>DD_Approval_Decide</flow>
+    </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <fieldPermissions>
         <editable>false</editable>

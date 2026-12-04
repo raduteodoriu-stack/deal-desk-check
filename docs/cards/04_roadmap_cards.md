@@ -963,7 +963,7 @@ The `<…>` values come from the DD-003 hand workings; they aren't invented here
 
 | Deliverable | Where | State |
 |---|---|---|
-| Data model source: 5 objects (`Contract_Check__c`, `Contract_Check_Finding__c`, `Quote_Approval__c`, `Deal_Desk_Rule__mdt`, plus fields on Account, Contract, Product2, Pricebook2, Opportunity, Quote, QuoteLineItem), 14 validation rules, 2 custom permissions, 5 permission sets, 5 queues | `salesforce/force-app/main/default/` | Deployed to the Developer Edition org |
+| Data model source: 5 objects (`Contract_Check__c`, `Contract_Check_Finding__c`, `Quote_Approval__c`, `Deal_Desk_Rule__mdt`, plus fields on Account, Contract, Product2, Pricebook2, Opportunity, Quote, QuoteLineItem), 14 validation rules, 2 custom permissions, the Quote Approval and Contract Check layouts, 6 permission sets (all with Flow Access to `DD_Approval_Decide`), 5 queues | `salesforce/force-app/main/default/` | Deployed to the Developer Edition org |
 | Rules-to-metadata script, 60 records for rules v1.5 (37 thresholds and bands, 23 weekday holidays) | `tools/sf/rules_to_cmdt.py` | Done; `--check` guards staleness |
 | Setup and deploy runbook | `salesforce/README.md` | Done |
 | Test data builder + runbook (30 accounts, 6 contracts, 11 products, 2 price books, 30 opportunities, 15 quotes, 42 lines) | `tools/sf/build_test_data.py`, `tools/sf/load_test_data.md` | Done |

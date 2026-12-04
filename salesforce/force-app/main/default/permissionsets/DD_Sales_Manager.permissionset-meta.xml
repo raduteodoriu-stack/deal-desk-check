@@ -2,6 +2,10 @@
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <label>DD Sales Manager</label>
     <description>Same as AE (reads the pipeline, approvals and checks); can't clear or book.</description>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>DD_Approval_Decide</flow>
+    </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <fieldPermissions>
         <editable>false</editable>

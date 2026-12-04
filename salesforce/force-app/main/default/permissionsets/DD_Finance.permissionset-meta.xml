@@ -2,6 +2,10 @@
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
     <label>DD Finance</label>
     <description>Approves in the Finance / CFO queues and books deals (Book_Deal).</description>
+    <flowAccesses>
+        <enabled>true</enabled>
+        <flow>DD_Approval_Decide</flow>
+    </flowAccesses>
     <hasActivationRequired>false</hasActivationRequired>
     <customPermissions>
         <enabled>true</enabled>
