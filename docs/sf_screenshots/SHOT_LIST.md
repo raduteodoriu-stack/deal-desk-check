@@ -1,6 +1,6 @@
 # Salesforce slice: screenshot shot list (DD-013, DEC-55)
 
-Eight screenshots that show the DD-005 slice working. The README links to these file names, so save each PNG in this folder (`docs/sf_screenshots/`) with the exact name given.
+Eleven screenshots: eight record pages that show the DD-005 slice working, and three Flow Builder canvases that show how it is built. The README links to these file names, so save each PNG in this folder (`docs/sf_screenshots/`) with the exact name given.
 
 **Users**
 - **You**: the System Administrator, with the DD Deal Desk, DD Finance and DD Legal permission sets, and a member of all five approval queues.
@@ -18,7 +18,7 @@ Eight screenshots that show the DD-005 slice working. The README links to these 
 - Every record is synthetic, so you don't need to blur anything.
 - The org domain in the address bar is fine to show, but you can crop it out.
 
-Take the shots in this order, because shots 2–3 and 6–8 build on each other.
+Take the shots in this order, because shots 2–3 and 6–8 build on each other. You can take shots 9–11 at any time.
 
 | # | File name | Record | User | Proves |
 |---|---|---|---|---|
@@ -30,6 +30,9 @@ Take the shots in this order, because shots 2–3 and 6–8 build on each other.
 | 6 | `06_clearance_with_reason.png` | CC-00012 (DL-12) | You | A named person clears a REVIEW with a reason code and text |
 | 7 | `07_booked_as_finance.png` | Opportunity DL-12 | You (DD Finance) | Booking allowed after clearance; field history shows who and when |
 | 8 | `08_ada_read_only.png` | CC-00012 (DL-12) | Ada | The AE can see the check but can't edit or clear it |
+| 9 | `09_flow_route_quote.png` | Flow DD_Route_Quote (Flow 1) | You | Routing logic: policy thresholds read from Custom Metadata, not hard-coded |
+| 10 | `10_flow_quote_after_save.png` | Flow DD_Quote_After_Save (Flow 2) | You | Submit → supersede earlier approvals → one approval per role (A-05, A-07, DEC-52) |
+| 11 | `11_flow_approval_decide.png` | Flow DD_Approval_Decide (Flow 7) | You | Queue membership, expiry and open checks before any decision is saved (A-06, A-07, A-08) |
 
 ## 1. `01_quote_routing_preview.png`: quote routing preview
 - **Record:** quote QT-09 Q-2027-0209 v1.
@@ -37,11 +40,10 @@ Take the shots in this order, because shots 2–3 and 6–8 build on each other.
 - **Click path:** App Launcher → **Quotes** → **All Quotes** → open **QT-09 Q-2027-0209 v1** → **Details** tab.
 - **Must be visible:**
   - the quote name;
-  - Status = Draft;
-  - **Required Approvers** = `Deal Desk;Finance;CFO;CRO`;
-  - **Blocking Rule** empty;
-  - Term, Payment Terms, and the TCV / discount fields that drive the routing;
-  - if they fit, the quote line items in the Related tab or below the details.
+  - Status = Draft and Grand Total (€660,000) in **Quote Information** / **Totals**;
+  - the **Deal Desk Routing** section: **Required Approvers** = `Deal Desk;Finance;CFO;CRO`, **Blocking Rule** empty, Segment, Approval Reasons;
+  - the **Deal Terms** section: Term (months), Payment Terms (days), Start Date / End Date.
+- **Fit:** collapse Prepared For, Address Information and System Information (click their headers) so Quote Information, Deal Desk Routing, Deal Terms and Totals fit on one screen.
 - **Why:** the approvers are worked out on every save, before anyone submits. The AE can see who will need to approve before sending the quote. This is the same answer the DD-004 engine gives; see [sf_parity_report.md](../sf_parity_report.md), 15/15.
 
 ## 2. `02_approvals_per_role.png`: approvals created per role, in parallel
@@ -132,9 +134,50 @@ Take the shots in this order, because shots 2–3 and 6–8 build on each other.
 - **Why:** the AE who owns the deal can see why it is held, but can't clear it herself (separation of duties, T-A4).
 - **Optional second crop:** QA-00017 as Ada, with Status read-only (T-B26c).
 
-## After all eight
+## Flow canvases (shots 9–11)
+**For all three:**
+- **User:** You.
+- **Click path:**
+  1. Setup → Quick Find "Flows" → **Flows**.
+  2. Open the Flow name. That opens the active version; check that the version shown at the top is the Active one.
+  3. Turn **Auto-Layout** on (toolbar toggle, top left of the canvas).
+  4. Use **Zoom to fit**, then zoom in until the element labels are readable.
+  5. Close the left Toolbox panel to gain width.
+- **Must be visible:** the Flow name and Active status in the header, and element labels you can read without zooming the image.
+- **Don't save anything.** If Flow Builder asks to save a new version when you leave, choose **Don't save**.
+
+### 9. `09_flow_route_quote.png`: DD_Route_Quote (Flow 1)
+- **Caption:** "Routes every quote on save: reads the thresholds from Custom Metadata, so changing the policy needs no Flow edit."
+- **Fit:** this Flow has about 120 elements, so zoom to fit is unreadable. Take one zoomed crop of the section where the N-rules write Required Approvers:
+  - the **Get Rule N_01_STD … N_13_B3** lookups, which read each N-rule threshold from Custom Metadata;
+  - **Blocked?**;
+  - **Set Outputs**;
+  - **Update Quote Routed**, which writes `Required_Approvers__c`.
+- **Note:** each N-rule test is a formula resource (`fxN01`, `fxN01Ap`, …), not a separate Decision box. That's why the canvas shows the lookups and the single assignment.
+- **Optional second crop:** to show the N-rule logic itself, open the **Toolbox → Manager** tab, type `fxN0` in the search box and capture the list of formulas. Name it `09b_flow_route_quote_formulas.png`.
+
+### 10. `10_flow_quote_after_save.png`: DD_Quote_After_Save (Flow 2)
+- **Caption:** "On submit: stops expired quotes (A-07), supersedes earlier approvals (DEC-52), auto-approves when no one is needed, or creates one approval per role in its queue. A change to an approved quote sends it back to Draft (A-05)."
+- **Must be visible:**
+  - **What happened?** with its Submitted / Expired / Approved version changed paths;
+  - **Supersede earlier approvals**;
+  - **Any approvers?** → **Auto-approve**;
+  - **Loop roles** → **Get queue** → **Build approval** → **Create approvals**.
+- **Fit:** it has about 30 elements, so zoom to fit should work.
+
+### 11. `11_flow_approval_decide.png`: DD_Approval_Decide (Flow 7)
+- **Caption:** "The Approve / Reject screen: only queue members can decide (A-06), only while the quote is In Review and not expired (A-07); business days exclude Spanish holidays (A-08); a failed save shows the rule's message."
+- **Must be visible:**
+  - **Get approval** / **Get quote**;
+  - **Still open?**, **Quote expired?** and **In the queue?**, with the **Not Open**, **A-07 expired** and **Not in queue** screens;
+  - **Count holidays**;
+  - the **Decide** screen → **Save decision**, and the **Error** fault path;
+  - **Done**.
+- **Fit:** zoom to fit should work.
+
+## After all eleven
 - **Optional:** put DL-12 back to its test state, as after T-A7:
   1. Set Booking Status = Review and blank the Booking Date on the opportunity.
   2. Blank the four clearance fields on CC-00012.
 - If you leave it booked, the 15 checks still match their answer keys. Only DL-12's Booking Status differs from T-A1.
-- Tell me when the PNGs are in this folder. I'll check that the names match the README and tick the DD-013 screenshot box.
+- Tell me when the PNGs are in this folder (eight record shots plus three Flow shots). I'll check that the names match the README and tick the DD-013 screenshot box.

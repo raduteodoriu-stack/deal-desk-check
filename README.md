@@ -101,7 +101,7 @@ All numbers come from committed reports. The test set is 15 synthetic deals: 3 c
 | Automated tests | 605 passing (`pytest -q`, offline, no network) | `tests/` |
 
 ### Salesforce slice (screenshots)
-The shots are listed in [docs/sf_screenshots/SHOT_LIST.md](docs/sf_screenshots/SHOT_LIST.md). Links below that don't open yet are shots still to be taken.
+The shots are listed in [docs/sf_screenshots/SHOT_LIST.md](docs/sf_screenshots/SHOT_LIST.md). Shots 01–08 are record pages; 09–11 are Flow Builder canvases. All eight Flows are also in source under [salesforce/force-app/main/default/flows/](salesforce/force-app/main/default/flows/), with their spec in [docs/sf_flow_spec.md](docs/sf_flow_spec.md). Links below that don't open yet are shots still to be taken.
 
 | # | What it shows |
 |---|---|
@@ -113,6 +113,9 @@ The shots are listed in [docs/sf_screenshots/SHOT_LIST.md](docs/sf_screenshots/S
 | [06](docs/sf_screenshots/06_clearance_with_reason.png) | A named Deal Desk user clears a REVIEW with a reason code |
 | [07](docs/sf_screenshots/07_booked_as_finance.png) | Finance books the cleared deal; field history shows who and when |
 | [08](docs/sf_screenshots/08_ada_read_only.png) | The AE's view: she can see the check but can't edit or clear it |
+| [09](docs/sf_screenshots/09_flow_route_quote.png) | Flow `DD_Route_Quote`: routes every quote on save, with thresholds read from Custom Metadata |
+| [10](docs/sf_screenshots/10_flow_quote_after_save.png) | Flow `DD_Quote_After_Save`: on submit, supersedes old approvals and creates one per role; a change sends an approved quote back to Draft (A-05) |
+| [11](docs/sf_screenshots/11_flow_approval_decide.png) | Flow `DD_Approval_Decide`: queue, open and expiry checks before a decision is saved; business days exclude holidays (A-08) |
 
 ## How to run
 Everything except the Salesforce slice runs offline in Python. No API key is needed, because the LLM answers are replayed from recorded fixtures.
@@ -166,11 +169,11 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 |---|---|
 | Review quotes, keep approvals moving, structure non-standard terms | Policy with 13 N-rules and approval routing (DD-002); quote engine (DD-004); parallel queue approvals with business-day targets and the Approve / Reject screen (DD-005) |
 | Check every closed-won deal against the signed contract before booking | Contract-to-booking check with 23 C-rules; booking gate validation rule; clearance by a named person with a reason code (DD-008, DD-005) |
-| Salesforce admin: fields, layouts, validation rules, flows | 8 Flows, 14 validation rules, 6 permission sets, layouts, a quick action, and Custom Metadata generated from the rules JSON (`salesforce/force-app`) |
+| Salesforce admin: fields, layouts, validation rules, flows | 8 Flows, 14 validation rules, 6 permission sets, layouts, a quick action, and Custom Metadata generated from the rules JSON (`salesforce/force-app`); Flow canvases in shots [09](docs/sf_screenshots/09_flow_route_quote.png), [10](docs/sf_screenshots/10_flow_quote_after_save.png), [11](docs/sf_screenshots/11_flow_approval_decide.png) |
 | Price books and SKUs | Price book and SKUs (P-rules) loaded as Product2 / PricebookEntry; credit tiers and the committed vs overage split (DD-002 §2) |
 | Reconcile numbers; ARR / TCV | ARR schedule, ACV and TCV to the cent against hand-worked examples; Salesforce routing reconciled with the engine 15/15 |
 | AI workflows that remove manual work | LLM limited to the 3 of 238 clauses that rules can't read, with verbatim snippets and a spend cap; model comparison with a local fallback (DD-007) |
-| Redesigned a commercial process end to end | Scope, policy, answer keys, build and tests in versioned cards, with 55 logged decisions (DD-001 to DD-014) |
+| Redesigned a commercial process end to end | Scope, policy, answer keys, build and tests in versioned cards, with 56 logged decisions (DD-001 to DD-014) |
 | Runbooks and system documentation | Load, import and test runbooks; Flow spec; manual test script with dated results |
 | AI-assisted development reviewed through a change process | Built with Claude Code. The owner reviewed and deployed every change, every rule change is versioned (v1.0 to v1.5), and every decision is logged |
 
@@ -182,7 +185,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
   - The test set is small: 15 deals plus one extra case. Eight C-rules that no deal plants are proven by unit tests only.
 
 ## Decisions and cards
-- Every design choice is logged with its options and the reason, as **DEC-01 to DEC-55**, in [docs/cards/DD-001_scope.md](docs/cards/DD-001_scope.md).
+- Every design choice is logged with its options and the reason, as **DEC-01 to DEC-56**, in [docs/cards/DD-001_scope.md](docs/cards/DD-001_scope.md).
 - The cards and their acceptance criteria are in [docs/cards/04_roadmap_cards.md](docs/cards/04_roadmap_cards.md).
 - The policy is in [docs/cards/DD-002_deal_desk_policy_v1.md](docs/cards/DD-002_deal_desk_policy_v1.md). The JSON wins if the two disagree.
 
