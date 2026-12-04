@@ -1,6 +1,6 @@
 # Salesforce slice: screenshot shot list (DD-013, DEC-55)
 
-Eleven screenshots: eight record pages that show the DD-005 slice working, and three Flow Builder canvases that show how it is built. The README links to these file names, so save each PNG in this folder (`docs/sf_screenshots/`) with the exact name given.
+Twelve screenshots: nine record pages that show the DD-005 slice working (01–08 plus 03b), and three Flow Builder canvases that show how it is built (09–11). 09b is optional. The README links to these file names, so save each PNG in this folder (`docs/sf_screenshots/`) with the exact name given.
 
 **Users**
 - **You**: the System Administrator, with the DD Deal Desk, DD Finance and DD Legal permission sets, and a member of all five approval queues.
@@ -18,13 +18,14 @@ Eleven screenshots: eight record pages that show the DD-005 slice working, and t
 - Every record is synthetic, so you don't need to blur anything.
 - The org domain in the address bar is fine to show, but you can crop it out.
 
-Take the shots in this order, because shots 2–3 and 6–8 build on each other. You can take shots 9–11 at any time.
+Take the shots in this order, because shots 2 → 3 → 3b and 6 → 7 → 8 build on each other. You can take shots 9–11 at any time.
 
 | # | File name | Record | User | Proves |
 |---|---|---|---|---|
 | 1 | `01_quote_routing_preview.png` | QT-09 | You or Ada | Routing preview (Flow `DD_Route_Quote`: N-rules plus A-02 to A-04) |
 | 2 | `02_approvals_per_role.png` | QT-09 → Quote Approvals | Ada submits; You capture | One approval per role, owned by its queue, all in parallel |
-| 3 | `03_reject_needs_comment.png` | A QT-09 Quote Approval | You | Approve / Reject screen Flow; reject comment rule (DEC-51) |
+| 3 | `03_approvals_decided_sla.png` | QT-09 → Quote Approvals | You | Every decision has a named approver and a time, measured in business days against its target (A-08, K-02) |
+| 3b | `03b_reapproval_on_change.png` | QT-09 → Quote Approvals | Ada changes; You capture | A change after approval supersedes every approval and sends the quote back to Draft (A-05) |
 | 4 | `04_contract_check_block.png` | CC-00008 (DL-08) | You | BLOCK with findings: expected vs found, with contract evidence |
 | 5 | `05_booking_refused.png` | Opportunity DL-08 | You | Booking gate validation rule `DD_Booked_Needs_Passed_Check` |
 | 6 | `06_clearance_with_reason.png` | CC-00012 (DL-12) | You | A named person clears a REVIEW with a reason code and text |
@@ -61,18 +62,33 @@ Take the shots in this order, because shots 2–3 and 6–8 build on each other.
   - quote Status = **In Review** (use a second crop or the breadcrumb if it doesn't fit).
 - **Why:** all approvers work in parallel, and the queue owns each record, so nobody waits for a named person (DEC-46).
 
-## 3. `03_reject_needs_comment.png`: the Approve / Reject screen stops a reject without a reason
-- **Record:** the **Deal Desk** Quote Approval from shot 2.
+## 3. `03_approvals_decided_sla.png`: approvals decided, measured against their targets
+- **Record:** QT-09, after shot 2 (four Pending approvals, quote In Review).
 - **User:** You.
 - **Click path:**
-  1. Open the Deal Desk approval → **Approve / Reject** (action button on the record).
-  2. Choose **Reject** and leave the comment empty.
-  3. Click **Next / Finish**.
-- **Must be visible:** the error screen with the text "The decision was not saved: Say why you reject: the comment is required." The record stays Pending.
-- **Alternative (A-06):** a self-approval error ("A-06: you own this quote, so you can't approve or reject it…") also works. That needs a quote you own (see T-B26 in [sf_test_script.md](../sf_test_script.md)), so the reject comment is the easier one.
-- **After the shot (clean-up):**
-  - Approve all four QT-09 approvals with Approve / Reject → **Approve**, so the quote ends as **Approved** and no Pending approvals are left in the queues.
-  - This doesn't affect parity, which compares approvers and blocking rules, not Status.
+  1. Open QT-09 → **Related** tab → **Quote Approvals** → **View All**.
+  2. Open each approval (Deal Desk, Finance, CFO, CRO) → **Approve / Reject** → **Approve**, with a short comment (e.g. "Within policy: TCV and bonus credits as quoted") → **Next / Finish**.
+  3. Go back to the QT-09 Quote Approvals list (refresh it).
+- **Must be visible:**
+  - four records, Status **Approved**;
+  - **Approver** (you) and **Decided At** on each;
+  - **Business Days** next to **Target Business Days**: the targets are Deal Desk 1 and Finance / CFO / CRO 2. Business Days is 0 because you decide on the same day.
+  - quote Status **Approved** (the breadcrumb, or a second crop of the quote's status path).
+- **Why:** this is the A-08 approval SLA. Each step is timed in business days, Monday to Friday, with Spanish national holidays excluded. That timing feeds K-02 (approval cycle time: business hours per approver step, compared with the A-08 targets). The approver and the time are recorded on every decision.
+
+## 3b. `03b_reapproval_on_change.png`: a change after approval needs re-approval
+- **Record:** QT-09 line **QT-09-2** (Committed compute credits, year 1, quantity 300,000), then the QT-09 Quote Approvals list.
+- **User:** Ada makes the change; You capture.
+- **Click path:**
+  1. Log in as Ada.
+  2. Open QT-09 → **Related** tab → **Quote Line Items** → the row with quantity 300,000 and Contract Year 1 → **Edit** → Quantity **310,000** → **Save**.
+  3. Log out back to You.
+  4. Open QT-09 → **Related** tab → **Quote Approvals** → **View All**, then refresh.
+- **Must be visible:**
+  - the four approvals from shot 3, now **Superseded** (Approver and Decided At still filled, so the history is kept);
+  - quote Status **Draft**.
+- **Why:** A-05: an approval is valid only for the exact quote version approved. A change to price, quantity, term, dates or terms after approval cancels the approvals, so nobody can raise the volume on an approved quote and book it.
+- **After the shot (clean-up):** as Ada, set the QT-09-2 quantity back to **300,000**. The quote stays Draft with Superseded approvals, which is the same state it was in before shot 2. Parity is not affected, because Required Approvers is recalculated on save.
 
 ## 4. `04_contract_check_block.png`: Contract Check with BLOCK and its findings
 - **Record:** Contract Check **CC-00008** (opportunity DL-08).
@@ -175,9 +191,9 @@ Take the shots in this order, because shots 2–3 and 6–8 build on each other.
   - **Done**.
 - **Fit:** zoom to fit should work.
 
-## After all eleven
+## After all twelve
 - **Optional:** put DL-12 back to its test state, as after T-A7:
   1. Set Booking Status = Review and blank the Booking Date on the opportunity.
   2. Blank the four clearance fields on CC-00012.
 - If you leave it booked, the 15 checks still match their answer keys. Only DL-12's Booking Status differs from T-A1.
-- Tell me when the PNGs are in this folder (eight record shots plus three Flow shots). I'll check that the names match the README and tick the DD-013 screenshot box.
+- Tell me when the PNGs are in this folder (nine record shots plus three Flow shots). I'll check that the names match the README and tick the DD-013 screenshot box.

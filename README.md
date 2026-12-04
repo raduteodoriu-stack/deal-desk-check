@@ -101,13 +101,14 @@ All numbers come from committed reports. The test set is 15 synthetic deals: 3 c
 | Automated tests | 605 passing (`pytest -q`, offline, no network) | `tests/` |
 
 ### Salesforce slice (screenshots)
-The shots are listed in [docs/sf_screenshots/SHOT_LIST.md](docs/sf_screenshots/SHOT_LIST.md). Shots 01–08 are record pages; 09–11 are Flow Builder canvases. All eight Flows are also in source under [salesforce/force-app/main/default/flows/](salesforce/force-app/main/default/flows/), with their spec in [docs/sf_flow_spec.md](docs/sf_flow_spec.md). Links below that don't open yet are shots still to be taken.
+The shots are listed in [docs/sf_screenshots/SHOT_LIST.md](docs/sf_screenshots/SHOT_LIST.md). Shots 01–08 and 03b are record pages; 09–11 are Flow Builder canvases. All eight Flows are also in source under [salesforce/force-app/main/default/flows/](salesforce/force-app/main/default/flows/), with their spec in [docs/sf_flow_spec.md](docs/sf_flow_spec.md). Links below that don't open yet are shots still to be taken.
 
 | # | What it shows |
 |---|---|
 | [01](docs/sf_screenshots/01_quote_routing_preview.png) | Routing preview: Required Approvers on a quote before it is submitted |
 | [02](docs/sf_screenshots/02_approvals_per_role.png) | One approval per role, each owned by its queue, all in parallel |
-| [03](docs/sf_screenshots/03_reject_needs_comment.png) | Approve / Reject screen refusing a rejection without a reason |
+| [03](docs/sf_screenshots/03_approvals_decided_sla.png) | All four approved: named approver, decision time, and business days against each role's target (A-08 SLA, K-02 approval cycle time) |
+| [03b](docs/sf_screenshots/03b_reapproval_on_change.png) | The AE changes a line after approval: every approval is Superseded and the quote goes back to Draft (A-05) |
 | [04](docs/sf_screenshots/04_contract_check_block.png) | Contract Check with BLOCK and its findings (expected, found, contract text) |
 | [05](docs/sf_screenshots/05_booking_refused.png) | Booking refused before the check is cleared |
 | [06](docs/sf_screenshots/06_clearance_with_reason.png) | A named Deal Desk user clears a REVIEW with a reason code |
@@ -173,7 +174,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 | Price books and SKUs | Price book and SKUs (P-rules) loaded as Product2 / PricebookEntry; credit tiers and the committed vs overage split (DD-002 §2) |
 | Reconcile numbers; ARR / TCV | ARR schedule, ACV and TCV to the cent against hand-worked examples; Salesforce routing reconciled with the engine 15/15 |
 | AI workflows that remove manual work | LLM limited to the 3 of 238 clauses that rules can't read, with verbatim snippets and a spend cap; model comparison with a local fallback (DD-007) |
-| Redesigned a commercial process end to end | Scope, policy, answer keys, build and tests in versioned cards, with 56 logged decisions (DD-001 to DD-014) |
+| Redesigned a commercial process end to end | Scope, policy, answer keys, build and tests in versioned cards, with 57 logged decisions (DD-001 to DD-014) |
 | Runbooks and system documentation | Load, import and test runbooks; Flow spec; manual test script with dated results |
 | AI-assisted development reviewed through a change process | Built with Claude Code. The owner reviewed and deployed every change, every rule change is versioned (v1.0 to v1.5), and every decision is logged |
 
@@ -185,7 +186,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
   - The test set is small: 15 deals plus one extra case. Eight C-rules that no deal plants are proven by unit tests only.
 
 ## Decisions and cards
-- Every design choice is logged with its options and the reason, as **DEC-01 to DEC-56**, in [docs/cards/DD-001_scope.md](docs/cards/DD-001_scope.md).
+- Every design choice is logged with its options and the reason, as **DEC-01 to DEC-57**, in [docs/cards/DD-001_scope.md](docs/cards/DD-001_scope.md).
 - The cards and their acceptance criteria are in [docs/cards/04_roadmap_cards.md](docs/cards/04_roadmap_cards.md).
 - The policy is in [docs/cards/DD-002_deal_desk_policy_v1.md](docs/cards/DD-002_deal_desk_policy_v1.md). The JSON wins if the two disagree.
 
