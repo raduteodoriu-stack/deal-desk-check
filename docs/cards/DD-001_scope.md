@@ -16,7 +16,7 @@ The deal desk fixes these with one written policy, an approval path the system w
 | # | Deliverable | Where | What it contains |
 |---|---|---|---|
 | 1 | Scope statement | This card: In scope / Out of scope | The MVP boundary and the deferred list, so every later card can be checked against it |
-| 2 | Decision log | This card: Decisions | DEC-01 to DEC-53 with the option chosen and why. New decisions get the next DEC number here |
+| 2 | Decision log | This card: Decisions | DEC-01 to DEC-55 with the option chosen and why. New decisions get the next DEC number here |
 | 3 | Stakeholder map and RACI | This card: Stakeholders, RACI | Who needs what, and who is Responsible / Accountable / Consulted / Informed at each step |
 | 4 | To-be process map | This card: Process map | The quote-to-booking flow the MVP implements, with the system steps and the human steps |
 | 5 | Glossary | This card: Glossary | Each term links to its definition in DD-002, so there is one definition per term |
@@ -162,6 +162,8 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 | DEC-51 | DD-005 what the Approve / Reject Error screen shows when the save fails | A. Pre-check A-06 and the reject comment in Flow 7 before saving / B. A formula `fxFaultReason` keeps only the validation rule's message, falling back to the full fault message / C. Leave the raw `$Flow.FaultMessage` | **B:** the approver reads one plain sentence ("Say why you reject: the comment is required.") instead of an API error; the rules stay in the validation rules, so there is one place to change them |
 | DEC-52 | DD-005 what happens to earlier approvals on resubmit and on reject | A. Flow 2 supersedes every earlier non-Superseded approval on submit, and Flow 4 supersedes the other Pending siblings on reject / B. Flow 4 only / C. Leave them | **A:** the quote shows only the current round's decisions, old approvals stay as history, and an approver can't act on a quote that is already Rejected |
 | DEC-53 | Approval recall (AE takes back an In Review quote) | A. Add a follow-up card and do it after the MVP / B. Build it in DD-005 now (R1 Status-to-Draft path in Flow 2, or R2 Recall action) / C. Leave it | **A:** DD-005 closes first; recall becomes post-MVP card DD-015 with R1 / R2 / R3 still open. Until then: changing a term supersedes the approvals (A-05); setting the quote back to Draft by hand leaves them Pending, but Flow 7 refuses a decision on a quote that isn't In Review |
+| DEC-54 | DD-013 architecture diagram format | A. Mermaid in the README (renders on GitHub, lives in git, diffable) / B. Drawn image (draw.io / Excalidraw PNG) / C. Both | **A:** one source of truth that changes with the code and costs nothing to maintain; an image can be added later if a slide needs one |
+| DEC-55 | DD-013 evidence for the Salesforce slice | A. 6 to 8 screenshots the owner takes from a written shot list / B. A short screen recording / C. Both | **A:** screenshots are quick to take, readable on GitHub without playing anything, and each one maps to a passed test in `docs/sf_test_script.md`; a recording stays optional for the interview |
 
 ## Glossary
 One definition per term, kept in DD-002. This list only points to it.
@@ -213,7 +215,7 @@ Measured on the synthetic test set. These are not claims about real impact.
 
 ## Acceptance criteria
 - [x] Scope, out of scope and stakeholders agreed
-- [x] DEC-01 to DEC-53 decided and recorded here
+- [x] DEC-01 to DEC-55 decided and recorded here
 - [x] RACI reviewed and agreed by the owner (Finance books and owns the booking; Deal Desk clears)
 - [x] To-be process map reviewed by the owner; it matches the DD-005 Flows (parallel approvals, no placeholder check, separate Review and Blocked, Finance books) and the DD-008 outcomes
 - [x] Glossary terms link to DD-002, with no second definition anywhere else

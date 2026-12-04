@@ -1,113 +1,236 @@
 # Deal Desk & Contract-to-Booking Check
 
-> Portfolio project · synthetic data only · fictional company **MoP Cloud** (research-technology SaaS, ES/PT/FR) · pricing structure modelled on Seqera's public model (platform plans + committed compute credits)
+> Portfolio project · synthetic data only · fictional company **MoP Cloud** (research-technology SaaS selling in Spain, Portugal and France) · pricing structure modelled on Seqera's public model (platform plans plus committed compute credits)
 
 ## The problem
-As deals get more complex (multi-year terms, step-ups, committed credits, non-standard terms), three things break:
-1. Quotes go out with discounts and terms nobody approved.
-2. Approvals stall because nobody knows who has to approve what.
-3. Bookings don't match the signed contract, and Finance finds out at month-end close or at renewal.
+Deals get more complex as they grow: multi-year terms, step-ups, committed credits and non-standard terms. As that happens, three things break:
+1. **Quotes go out with terms nobody approved.** A 75-day payment term or a 40% credit rollover reaches the customer before Finance or Legal has seen it.
+2. **Approvals stall.** Nobody knows who has to approve what, so the quote waits in someone's inbox.
+3. **Bookings don't match the signed contract.** A wrong year-3 amount, a missing uplift cap or an extra opt-out goes into the CRM as signed. Finance finds out at month-end close or at renewal, and the ARR reported to the board is wrong.
 
 ## What this does
-- **Quote review:** checks every quote against one versioned policy (price book, discount bands, non-standard terms), computes ARR / ACV / TCV, and works out the approval path. Salesforce routes the approvals.
-- **Contract-to-booking check:** before a Closed Won deal is booked, the signed contract is compared with a standard template and playbook (hash, diff, regex). An LLM reads only the clauses that changed, and must quote its source. Deterministic code then runs 23 checks against the Opportunity, Quote and Account and returns **PASS / REVIEW / BLOCK**. A Salesforce validation rule blocks booking until the check passes or a named person clears it with a reason.
+Two jobs, both driven by one versioned policy file (`rules/deal_desk_rules_v1.x.json`):
 
-## Status
-| Card | Title | Phase | Status |
-|---|---|---|---|
-| DD-001 | Scope & governance | MVP | Done |
-| DD-002 | Policy & rules v1.4 | MVP | Done |
-| DD-003 | Test deal set & answer keys | MVP | Done |
-| DD-004 | Quote engine (slim) | MVP | Done |
-| DD-006 | Standard contract, clause playbook, generator | MVP | Done |
-| DD-014 | Deterministic pre-check: hash, diff, regex | MVP | Done |
-| DD-007 | LLM extraction for changed clauses | MVP | Done |
-| DD-008 | Comparator & decision | MVP | Done |
-| DD-005 | Salesforce thin slice: gate, approvals, Flows | MVP | In progress (source and runbooks built; org steps next) |
-| DD-013 | Portfolio (slim) | MVP | Not started |
-| DD-012 | Claude skills | Post-MVP | Deferred |
-| DD-009 | n8n orchestration | Post-MVP | Deferred |
-| DD-010 | Booking queue & Finance export | Post-MVP | Deferred |
-| DD-011 | Analytics (dbt + Superset) | Post-MVP | Deferred |
+- **Quote review.** Every quote is checked against the price book, the discount bands, the quote-validation rules and the non-standard-term rules. The review computes the contract values and works out who has to approve.
+  - In Salesforce, a Flow shows the required approvers on every save.
+  - Submitting the quote creates one approval per role, and the approvals run in parallel.
+  - An Approve / Reject screen enforces the rules on every decision: no self-approval (A-06), a decision is refused once the quote has expired (A-07), and targets are measured in business days (A-08).
+- **Contract-to-booking check.** Before a Closed Won deal is booked, the signed contract is compared with the Opportunity, the Quote and the Account.
+  - Deterministic steps handle the standard text: a hash, a diff against the template, and regex extraction of numbers and dates.
+  - An LLM reads only the clauses that changed, and it must quote its source.
+  - Plain code runs 23 checks (C-01 to C-23) and returns **PASS / REVIEW / BLOCK**.
+  - In Salesforce, a validation rule stops anyone booking until the latest check passes, or until a named Deal Desk user clears it with a reason code.
 
-Progress is tracked as one GitHub issue per card on the project board. Card details: `docs/cards/04_roadmap_cards.md`.
+Definitions used below (from [DD-002 §6](docs/cards/DD-002_deal_desk_policy_v1.md)):
+- **ARR_y** is the net recurring amount for contract year *y*, at run-rate. One-offs and overage are excluded.
+- **Booked ARR** is ARR for year 1.
+- **ACV** is the recurring amount invoiced over the term ÷ the term in years.
+- **TCV** is the recurring amount invoiced over the term plus net one-off amounts.
+- **Booking** means Booking Status is set to Booked on the Opportunity.
 
-## Repo layout
+## Architecture
+The LLM extracts and code decides. Only clauses that the deterministic pre-check can't recognise go to the LLM, and every value it returns must come with a snippet that matches the contract word for word.
+
+```mermaid
+flowchart LR
+  R[("rules JSON<br/>v1.4 engine · v1.5 org")]
+
+  subgraph Q["Quote review"]
+    direction TB
+    QE["DD-004 quote engine (Python)<br/>ARR / ACV / TCV, approvers"]
+    QT["Salesforce Quote + lines"] --> F1["Flow DD_Route_Quote<br/>thresholds from Custom Metadata"]
+    F1 -->|"Required Approvers"| QA["Quote Approval per role<br/>queues, in parallel"]
+    QA --> D["Approve / Reject screen Flow<br/>A-06 · A-07 · A-08"]
+    QE -.->|"parity 15/15"| F1
+  end
+
+  subgraph C["Contract-to-booking check (Python, offline)"]
+    direction TB
+    K["Signed contract text"] --> H["Hash vs template<br/>(DD-014)"]
+    H --> DF["Diff + playbook variants"]
+    DF --> RX["Regex / parser<br/>numbers, dates"]
+    RX -->|"changed or unreadable<br/>clauses only"| L["LLM extraction, Mistral<br/>verbatim snippet required (DD-007)"]
+    RX --> CMP["Comparator C-01 to C-23<br/>PASS / REVIEW / BLOCK (DD-008)"]
+    L --> CMP
+  end
+
+  R --> QE
+  R --> F1
+  R --> CMP
+  CMP --> CSV["CSV: checks + findings"]
+  CSV -->|"sf data upsert bulk"| CC["Contract Check<br/>on the Opportunity"]
+  CC --> G{"Booking gate<br/>validation rule"}
+  G -->|"PASS, or cleared by Deal Desk<br/>with a reason"| B["Finance books"]
+  G -->|"BLOCK / REVIEW not cleared"| X["Booking refused"]
 ```
-rules/       versioned policy (deal_desk_rules_vX.Y.json): the single source of truth
-schemas/     contract_extraction_v1.2.json (extraction output contract)
-docs/cards/  DD-xxx cards (scope, policy, roadmap, test method, architecture)
-contracts/   standard template + clause playbook (DD-006)
-dealdesk/    engine: quote engine, pre-check, comparator (DD-004, DD-014, DD-008)
-extractor/   LLM extraction, provider-agnostic (DD-007)
-prompts/     versioned prompts
-tests/       deals, answer keys + pytest
-salesforce/  Salesforce metadata (SF CLI project, DD-005)
-tools/github/ issue bodies + setup script for the GitHub Project
-n8n/, reporting/, skills/   post-MVP (DD-009, DD-011, DD-012)
-```
 
-## Run the tests
+Why the split, the environments and the data handling (GDPR, retention, where the LLM processes data) are covered in [06_architecture.md](docs/cards/06_architecture.md).
+
+## Results
+All numbers come from committed reports. The test set is 15 synthetic deals: 3 clean, and 12 with one planted error each. Every deal has an answer key that was written by hand before any code existed.
+
+**Contract-to-booking check**, from [docs/test_report.md](docs/test_report.md) (rules v1.4, run R001):
+
+| KPI | Definition | Result |
+|---|---|---|
+| K-09 catch rate | planted errors flagged with the right C-rule ÷ planted errors | **100%** (12/12) |
+| K-10 false block rate | clean deals given BLOCK ÷ clean deals | **0%** (0/3) |
+| K-11 finding precision | correct rule findings ÷ all rule findings raised | **100%** (17/17) |
+| Recall, all rules | correct rule findings ÷ expected rule findings | **100%** (17/17) |
+| Outcome match | PASS / REVIEW / BLOCK equal to the key | **15/15** |
+
+**Deterministic first, LLM last:**
+
+| Measure | Result | Source |
+|---|---|---|
+| Clauses read by the pre-check | 238 | DD-014 pre-check on the 15 deals |
+| Clauses sent to the LLM | 3 (DL-10, DL-11, DL-12: one call each) | [docs/test_report.md](docs/test_report.md) |
+| LLM calls on clean deals | 0 | same |
+| LLM cost of the test-set run | €0.0047 (0.20 calls per contract) | same |
+| Field accuracy, Mistral (mistral-small-latest) | 27/27 (100%), mean latency 1,190 ms | [reports/model_comparison.md](reports/model_comparison.md) |
+| Field accuracy, Ollama llama3.1:8b (local) | 21/27 (78%), mean latency 10,297 ms | same |
+| LLM spend, whole project so far | €0.0347 in the spend ledger (€0.0174 for the recorded fixtures); hard stop in code at €4, project cap €5 | same |
+
+**Quote review and Salesforce:**
+
+| Measure | Result | Source |
+|---|---|---|
+| Quote engine vs answer keys | 15 deals + 15 quote-only cases match (valid flag, blocking rule, approvers, booked ARR, ACV, TCV) | `tests/answer_keys.csv`, `tests/quote_keys.csv` |
+| Salesforce routing vs the engine | **15 of 15** quotes give the same approvers or blocking rule | [docs/sf_parity_report.md](docs/sf_parity_report.md) |
+| Salesforce manual tests | **48/48 PASS**: booking gate, approvals, routing per N-rule, Flow edge cases | [docs/sf_test_script.md](docs/sf_test_script.md) |
+| Automated tests | 605 passing (`pytest -q`, offline, no network) | `tests/` |
+
+### Salesforce slice (screenshots)
+The shots are listed in [docs/sf_screenshots/SHOT_LIST.md](docs/sf_screenshots/SHOT_LIST.md). Links below that don't open yet are shots still to be taken.
+
+| # | What it shows |
+|---|---|
+| [01](docs/sf_screenshots/01_quote_routing_preview.png) | Routing preview: Required Approvers on a quote before it is submitted |
+| [02](docs/sf_screenshots/02_approvals_per_role.png) | One approval per role, each owned by its queue, all in parallel |
+| [03](docs/sf_screenshots/03_reject_needs_comment.png) | Approve / Reject screen refusing a rejection without a reason |
+| [04](docs/sf_screenshots/04_contract_check_block.png) | Contract Check with BLOCK and its findings (expected, found, contract text) |
+| [05](docs/sf_screenshots/05_booking_refused.png) | Booking refused before the check is cleared |
+| [06](docs/sf_screenshots/06_clearance_with_reason.png) | A named Deal Desk user clears a REVIEW with a reason code |
+| [07](docs/sf_screenshots/07_booked_as_finance.png) | Finance books the cleared deal; field history shows who and when |
+| [08](docs/sf_screenshots/08_ada_read_only.png) | The AE's view: she can see the check but can't edit or clear it |
+
+## How to run
+Everything except the Salesforce slice runs offline in Python. No API key is needed, because the LLM answers are replayed from recorded fixtures.
+
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pytest -q
 ```
 
-## Review a quote (DD-004)
 ```bash
-# one quote: prints quote_review_result/v1 (ARR schedule, ACV, TCV, approvers, warnings)
+# Quote review (DD-004): one quote, then every test case as CSV for the Salesforce parity check
 python -m dealdesk.review tests/deals/DL-01 --rules rules/deal_desk_rules_v1.4.json
-# every test case: one CSV row per quote (used by the DD-005 Flow parity check)
 python -m dealdesk.review --batch tests/deals tests/quotes --rules rules/deal_desk_rules_v1.4.json --csv out.csv
-```
-Q-11 / Q-12 discount warnings are also appended to `records/discount_warnings.csv` (git-ignored).
 
-## Generate the test contracts (DD-006)
-```bash
-# one deal: writes tests/deals/DL-10/contract.txt and contract_manifest.json
-python -m dealdesk.contracts.generate tests/deals/DL-10
-# every deal, or check that the committed contracts are current
+# Contracts (DD-006): generate the synthetic contracts from each deal's contract_spec.json
 python -m dealdesk.contracts.generate --all
-python -m dealdesk.contracts.generate --check --all
-# rebuild the readable playbook from contracts/playbook_v1.json
-python -m dealdesk.contracts.render_playbook
-```
-The standard template is `contracts/template/standard_v1.txt` (18 clauses, one clause ID per heading); `standard_v1.json` holds page layout, slot formats and masked hashes; `contracts/playbook_v1.json` holds allowed variants and forbidden examples. Every contract starts with `FICTIONAL SAMPLE`.
 
-## Pre-check a contract (DD-014)
-```bash
-# one deal: writes precheck_extraction.json (contract_extraction/v1.2) and precheck_report.json
-python -m dealdesk.precheck tests/deals/DL-10
-# every deal, or check that the committed outputs are current
+# Deterministic pre-check (DD-014): hash, diff, regex; writes llm_queue
 python -m dealdesk.precheck --all
-python -m dealdesk.precheck --check --all
-```
-No LLM and no network. Each clause is matched against the standard wording and the playbook's allowed variants (typed slot patterns built from `standard_v1.json` and `playbook_v1.json`), fingerprinted with the masked SHA-256, and its values read with their source line. Only changed or unrecognised clauses, or a value that can't be read, go to `llm_queue` for DD-007. Missing pages (C-20), missing required clauses and text aimed at an AI (C-21) are flagged; a flagged clause is never queued. Field meanings and injection phrases are in `contracts/precheck_v1.json`. On the test set: 238 clauses read, 3 queued, 0 calls for the 3 clean deals.
 
-## Extract changed clauses with an LLM (DD-007)
-```bash
-# offline: replay the recorded model answers (no key, no network, 0 EUR)
+# LLM extraction (DD-007): replay recorded answers (0 EUR), then compare the two models
 python -m extractor.run --all
-python -m extractor.run --all --check
-python -m extractor.compare          # writes reports/model_comparison.md from the fixtures
-# live (owner only): Mistral free Experiment plan by default, Ollama locally for the comparison
-python -m extractor.run --all --uv --live --record --runs 3      # prompt extract_v2 (DEC-40)
-python -m extractor.run --all --uv --provider ollama --live --record --runs 3
-```
-Only the clauses DD-014 queued are sent, one call each, with known names and emails redacted. Every value must come with a snippet found word for word in the clause, or it is dropped and C-19 is raised. The LLM never decides PASS / REVIEW / BLOCK. Settings are in `.env` (see `.env.example`); a spend guard stops live calls at 4 EUR, under the 5 EUR project cap. Data handling: Mistral's API needed the minimum paid credits in practice (DEC-39); the whole recorded test set cost 0.0174 EUR, 0.0347 EUR with the earlier prompt. Mistral may use requests for training on its free plan, which is acceptable here only because every contract is synthetic; the Ollama model runs on the local machine. Results: `reports/model_comparison.md` (Mistral 100% of fields, llama3.1:8b 78%: it missed the credits on DL-10).
+python -m extractor.compare
 
-## Check a contract before booking (DD-008)
-```bash
-python -m dealdesk.compare tests/deals/DL-08          # one deal: outcome and every finding
-python -m dealdesk.compare --all                      # 15 deals + UV-01, CSVs for Salesforce, docs/test_report.md
-python -m dealdesk.compare --all --check              # fail if a committed result or the report is stale
-python -m dealdesk.compare tests/deals/DL-10 --provider ollama   # same deal with the comparison model's answers
+# Comparator (DD-008): PASS / REVIEW / BLOCK for every deal, CSVs for Salesforce, docs/test_report.md
+python -m dealdesk.compare --all
+python -m dealdesk.compare tests/deals/DL-08     # one deal, every finding
 ```
-Plain code applies C-01 to C-23 to the contract values from DD-014 and DD-007 and returns PASS / REVIEW / BLOCK, with expected, found, page and the contract text for every finding. Expected terms are the approved quote terms where an approval is recorded, otherwise the standard. Nothing books automatically: BLOCK and REVIEW need a named Deal Desk user and a reason code in Salesforce. `out/contract_checks.csv` and `out/contract_check_findings.csv` load into DD-005 with `sf data upsert bulk`. Results on the test set: `docs/test_report.md` (K-09 catch rate 100%, K-10 false block rate 0%, K-11 finding precision 100%).
+
+The generate, pre-check, extraction and comparator steps also take `--check`, which fails if a committed output is stale.
+
+Live LLM calls are for the owner only. They need a `.env` file, and `.env.example` lists the variables. To record new answers:
+- Mistral: `python -m extractor.run --all --uv --live --record --runs 3`
+- Ollama: add `--provider ollama`.
+
+Only the queued clauses are sent, with known names and emails redacted.
+
+**Salesforce (Developer Edition):**
+- [salesforce/README.md](salesforce/README.md) covers the deploy and the Setup steps.
+- [tools/sf/load_test_data.md](tools/sf/load_test_data.md) loads the test data.
+- [tools/sf/import_checks.md](tools/sf/import_checks.md) imports the contract checks.
+- [docs/sf_flow_spec.md](docs/sf_flow_spec.md) specifies the eight `DD_` Flows.
+
+No Salesforce CPQ or Revenue Cloud is used: everything is built on standard Sales Cloud objects plus custom objects and fields.
+
+## What this proves
+Each line maps to a responsibility or requirement in a Business Operations / RevOps analyst role.
+
+| Role requirement | Evidence here |
+|---|---|
+| Review quotes, keep approvals moving, structure non-standard terms | Policy with 13 N-rules and approval routing (DD-002); quote engine (DD-004); parallel queue approvals with business-day targets and the Approve / Reject screen (DD-005) |
+| Check every closed-won deal against the signed contract before booking | Contract-to-booking check with 23 C-rules; booking gate validation rule; clearance by a named person with a reason code (DD-008, DD-005) |
+| Salesforce admin: fields, layouts, validation rules, flows | 8 Flows, 14 validation rules, 6 permission sets, layouts, a quick action, and Custom Metadata generated from the rules JSON (`salesforce/force-app`) |
+| Price books and SKUs | Price book and SKUs (P-rules) loaded as Product2 / PricebookEntry; credit tiers and the committed vs overage split (DD-002 §2) |
+| Reconcile numbers; ARR / TCV | ARR schedule, ACV and TCV to the cent against hand-worked examples; Salesforce routing reconciled with the engine 15/15 |
+| AI workflows that remove manual work | LLM limited to the 3 of 238 clauses that rules can't read, with verbatim snippets and a spend cap; model comparison with a local fallback (DD-007) |
+| Redesigned a commercial process end to end | Scope, policy, answer keys, build and tests in versioned cards, with 55 logged decisions (DD-001 to DD-014) |
+| Runbooks and system documentation | Load, import and test runbooks; Flow spec; manual test script with dated results |
+| AI-assisted development reviewed through a change process | Built with Claude Code. The owner reviewed and deployed every change, every rule change is versioned (v1.0 to v1.5), and every decision is logged |
+
+## Known limits
+- **Approval recall (DD-015, post-MVP).** An AE can't take back a quote that is In Review. If someone sets it back to Draft by hand, its approvals stay Pending in the queues. The Approve / Reject Flow refuses any decision on a quote that isn't In Review, so nothing is wrongly approved, but the queue isn't cleaned up. See DEC-53.
+- **Rules version.** The Python engine and the committed reports run on rules **v1.4**. The Salesforce org runs **v1.5**, which differs only by the Spanish national holiday dates used for A-08 business days. There are no rule, threshold or approver changes.
+- **Scope.** All data is synthetic, and the contracts are plain text, not scanned PDFs.
+  - The comparator runs offline: its CSVs are loaded with `sf data upsert bulk`, not pushed by an integration. Orchestration (n8n), the Finance booking export and analytics are post-MVP cards.
+  - The test set is small: 15 deals plus one extra case. Eight C-rules that no deal plants are proven by unit tests only.
+
+## Decisions and cards
+- Every design choice is logged with its options and the reason, as **DEC-01 to DEC-55**, in [docs/cards/DD-001_scope.md](docs/cards/DD-001_scope.md).
+- The cards and their acceptance criteria are in [docs/cards/04_roadmap_cards.md](docs/cards/04_roadmap_cards.md).
+- The policy is in [docs/cards/DD-002_deal_desk_policy_v1.md](docs/cards/DD-002_deal_desk_policy_v1.md). The JSON wins if the two disagree.
+
+## Status
+| Card | Title | Phase | Status |
+|---|---|---|---|
+| DD-001 | Scope & governance | MVP | Done |
+| DD-002 | Policy & rules (v1.4; v1.5 adds holiday dates) | MVP | Done |
+| DD-003 | Test deal set & answer keys | MVP | Done |
+| DD-004 | Quote engine (slim) | MVP | Done |
+| DD-006 | Standard contract, clause playbook, generator | MVP | Done |
+| DD-014 | Deterministic pre-check: hash, diff, regex | MVP | Done |
+| DD-007 | LLM extraction for changed clauses | MVP | Done |
+| DD-008 | Comparator & decision | MVP | Done |
+| DD-005 | Salesforce thin slice: gate, approvals, Flows | MVP | Done |
+| DD-013 | Portfolio (slim) | MVP | In progress (screenshots to take) |
+| DD-012 | Claude skills | Post-MVP | Deferred |
+| DD-009 | n8n orchestration | Post-MVP | Deferred |
+| DD-010 | Booking queue & Finance export | Post-MVP | Deferred |
+| DD-011 | Analytics (dbt + Superset) | Post-MVP | Deferred |
+| DD-015 | Approval recall | Post-MVP (improvement) | Deferred |
+
+Progress is tracked as one GitHub issue per card on the project board.
+
+## Repo layout
+```
+rules/        versioned policy (deal_desk_rules_vX.Y.json): the single source of truth
+schemas/      contract_extraction_v1.2.json (extraction output contract)
+docs/         cards (scope, policy, roadmap, test method, architecture), test and parity reports,
+              Salesforce Flow spec, manual test script, screenshots
+contracts/    standard template + clause playbook (DD-006)
+dealdesk/     quote engine, contract generator, pre-check, comparator (DD-004, DD-006, DD-014, DD-008)
+extractor/    LLM extraction, provider-agnostic (DD-007)
+prompts/      versioned prompts
+reports/      model comparison
+tests/        deals, quotes, answer keys, recorded LLM fixtures + pytest
+salesforce/   Salesforce metadata (SF CLI project, DD-005)
+tools/        Salesforce loaders and parity check; GitHub issue bodies
+```
 
 ## Principles
-Rules before code · hand-written answer keys before code · deterministic checks before AI · the LLM extracts, code decides · a human books · synthetic data only · no secrets in git.
+- Rules before code.
+- Hand-written answer keys before code.
+- Deterministic checks before AI.
+- The LLM extracts; code decides.
+- A human books.
+- Synthetic data only.
+- No secrets in git.
 
 ## Licence
 MIT
