@@ -202,7 +202,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 | DD-007 | LLM extraction for changed clauses | MVP | Done |
 | DD-008 | Comparator & decision | MVP | Done |
 | DD-005 | Salesforce thin slice: gate, approvals, Flows | MVP | Done |
-| DD-013 | Portfolio (slim) | MVP | In progress (last check: diagrams render on GitHub) |
+| DD-013 | Portfolio (slim) | MVP | Done (pitch, interview Q&A and 30/60/90 plan deferred) |
 | DD-012 | Claude skills | Post-MVP | Deferred |
 | DD-009 | n8n orchestration | Post-MVP | Deferred |
 | DD-010 | Booking queue & Finance export | Post-MVP | Deferred |
