@@ -1,6 +1,6 @@
 # Salesforce slice: screenshot shot list (DD-013, DEC-55)
 
-Eleven screenshots: ten record pages that show the DD-005 slice working (01–08 plus 02b and 03b), and one Setup page that shows all eight Flows active (09). How the Flows are built is shown by diagrams generated from the Flow source, in [../sf_flows.md](../sf_flows.md), not by Flow Builder canvas shots (DEC-58: the canvases are too large to capture readably). The README links to these file names, so save each PNG in this folder (`docs/sf_screenshots/`) with the exact name given.
+Twelve screenshots: ten record pages that show the DD-005 slice working (01–08 plus 02b and 03b), one Setup page that shows all eight Flows active (09), and one dashboard page added with DD-010 (10). How the Flows are built is shown by diagrams generated from the Flow source, in [../sf_flows.md](../sf_flows.md), not by Flow Builder canvas shots (DEC-58: the canvases are too large to capture readably). The README links to these file names, so save each PNG in this folder (`docs/sf_screenshots/`) with the exact name given.
 
 **Users**
 - **You**: the System Administrator, with the DD Deal Desk, DD Finance and DD Legal permission sets, and a member of all five approval queues.
@@ -35,6 +35,7 @@ Take the shots in this order, because shots 2 → 2b → 3 → 3b and 6 → 7 �
 | 7 | `07_booked_as_finance.png` | Opportunity DL-12 | You (DD Finance) | Booking allowed after clearance; field history shows who and when |
 | 8 | `08_ada_read_only.png` | CC-00012 (DL-12) | Ada | The AE can see the check but can't edit or clear it |
 | 9 | `09_flows_active.png` | Setup → Flows | You | All eight `DD_` Flows are active in the org; their logic is in `docs/sf_flows.md` |
+| 10 | `10_booking_queue_dashboard.png` | Dashboard "Booking queue" | You | Finance and Deal Desk see the ARR waiting to be booked and how old it is; chart, metric and table tie out (DD-010) |
 
 ## 1. `01_quote_routing_preview.png`: quote routing preview
 - **Record:** quote QT-09 Q-2027-0209 v1.
@@ -174,9 +175,20 @@ Take the shots in this order, because shots 2 → 2b → 3 → 3b and 6 → 7 �
 - **Why:** it proves the Flows are live in the org, not only files in the repo. What each one does is in [../sf_flows.md](../sf_flows.md), generated from the same files by `tools/sf/flow_to_mermaid.py`.
 - **Not taken:** Flow Builder canvas shots. `DD_Route_Quote` has 57 elements and 117 formulas, so a canvas that fits the screen can't be read (DEC-58).
 
-## After all eleven
+## 10. `10_booking_queue_dashboard.png`: booking queue dashboard
+- **Caption:** "Dashboard 'Booking queue' in the Developer Edition org: Booked ARR waiting to be booked, by booking status, with the number of deals and the oldest wait per status. All three widgets read the report 'Booking queue by status'."
+- **User:** You.
+- **Click path:** App Launcher → **Dashboards** → folder **DD Booking Dashboards** → **Booking queue**.
+- **Must be visible:**
+  - the bar chart of ARR waiting by booking status (Review €162K, Blocked €829K);
+  - the metric **ARR waiting to book**: €990K;
+  - the table by status with Sum of Booked ARR, Average Days in Queue, Record Count and Oldest (days).
+- **Why:** Finance and Deal Desk see what is waiting to be booked and how old it is, and the three widgets tie out: €161,725 (Review, 2 deals) + €828,640 (Blocked, 8 deals) = €990,365.
+- **Taken after DD-010:** 10 deals are waiting and 5 are Booked (DL-12, DL-01, DL-02, DL-03, DL-08), so there is no Ready to Book row. This shot is not part of the 2 → 3b and 6 → 8 sequences above.
+
+## After all twelve
 - **Optional:** put DL-12 back to its test state, as after T-A7:
   1. Set Booking Status = Review and blank the Booking Date on the opportunity.
   2. Blank the four clearance fields on CC-00012.
 - If you leave it booked, the 15 checks still match their answer keys. Only DL-12's Booking Status differs from T-A1.
-- All eleven PNGs are in this folder and were checked against this list.
+- All twelve PNGs are in this folder and were checked against this list.

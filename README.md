@@ -97,11 +97,11 @@ All numbers come from committed reports. The test set is 15 synthetic deals: 3 c
 |---|---|---|
 | Quote engine vs answer keys | 15 deals + 15 quote-only cases match (valid flag, blocking rule, approvers, booked ARR, ACV, TCV) | `tests/answer_keys.csv`, `tests/quote_keys.csv` |
 | Salesforce routing vs the engine | **15 of 15** quotes give the same approvers or blocking rule | [docs/sf_parity_report.md](docs/sf_parity_report.md) |
-| Salesforce manual tests | **48/48 PASS**: booking gate, approvals, routing per N-rule, Flow edge cases | [docs/sf_test_script.md](docs/sf_test_script.md) |
-| Automated tests | 610 passing (`pytest -q`, offline, no network) | `tests/` |
+| Salesforce manual tests | **62/62 PASS**: booking gate, approvals, routing per N-rule, Flow edge cases, booking queue and Finance export | [docs/sf_test_script.md](docs/sf_test_script.md) |
+| Automated tests | 638 passing (`pytest -q`, offline, no network) | `tests/` |
 
 ### Salesforce slice (screenshots)
-The shots are listed in [docs/sf_screenshots/SHOT_LIST.md](docs/sf_screenshots/SHOT_LIST.md). Shots 01–08, 02b and 03b are record pages; 09 is the Setup list with all eight Flows active. The Flows themselves are drawn in [docs/sf_flows.md](docs/sf_flows.md): a [life-of-a-deal diagram](docs/sf_flows.md#life-of-a-deal) that follows one deal from a new quote to booking across all eight Flows, then one diagram per Flow, generated from the Flow files in [salesforce/force-app/main/default/flows/](salesforce/force-app/main/default/flows/) that are deployed to the org, so the diagrams can't drift from the build (a test fails if they do). The written spec is in [docs/sf_flow_spec.md](docs/sf_flow_spec.md).
+The shots are listed in [docs/sf_screenshots/SHOT_LIST.md](docs/sf_screenshots/SHOT_LIST.md). Shots 01–08, 02b and 03b are record pages; 09 is the Setup list with all eight Flows active; 10 is the booking queue dashboard added with DD-010. The Flows themselves are drawn in [docs/sf_flows.md](docs/sf_flows.md): a [life-of-a-deal diagram](docs/sf_flows.md#life-of-a-deal) that follows one deal from a new quote to booking across all eight Flows, then one diagram per Flow, generated from the Flow files in [salesforce/force-app/main/default/flows/](salesforce/force-app/main/default/flows/) that are deployed to the org, so the diagrams can't drift from the build (a test fails if they do). The written spec is in [docs/sf_flow_spec.md](docs/sf_flow_spec.md).
 
 | # | What it shows |
 |---|---|
@@ -116,6 +116,7 @@ The shots are listed in [docs/sf_screenshots/SHOT_LIST.md](docs/sf_screenshots/S
 | [07](docs/sf_screenshots/07_booked_as_finance.png) | Finance books the cleared deal: the check still reads REVIEW, marked cleared, and the field history beside it shows who cleared and who booked, and when |
 | [08](docs/sf_screenshots/08_ada_read_only.png) | The AE's view: she can see the check but can't edit or clear it |
 | [09](docs/sf_screenshots/09_flows_active.png) | Setup → Flows: all eight `DD_` Flows active in the org (six record-triggered, one subflow, one screen Flow). Their logic is in [docs/sf_flows.md](docs/sf_flows.md) |
+| [10](docs/sf_screenshots/10_booking_queue_dashboard.png) | Booking queue dashboard: ARR waiting by status, €990K waiting, oldest days (DD-010) |
 
 ## How to run
 Everything except the Salesforce slice runs offline in Python. No API key is needed, because the LLM answers are replayed from recorded fixtures.
@@ -204,7 +205,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 | DD-005 | Salesforce thin slice: gate, approvals, Flows | MVP | Done |
 | DD-013 | Portfolio (slim) | MVP | Done (pitch, interview Q&A and 30/60/90 plan deferred) |
 | DD-012 | Claude skills | Post-MVP | Deferred |
-| DD-010 | Booking queue & Finance export | Post-MVP | Done (dashboard optional) |
+| DD-010 | Booking queue & Finance export | Post-MVP | Done |
 | DD-011 | Analytics (dbt + Superset) | Post-MVP | Next |
 | DD-009 | n8n orchestration | Post-MVP | Last |
 | DD-015 | Approval recall | Post-MVP (improvement) | Deferred |

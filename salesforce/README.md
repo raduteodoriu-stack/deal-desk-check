@@ -148,7 +148,14 @@ Setup clicks after the deploy:
 1. **Dashboard** (Reports → Dashboards → New, folder DD Booking, name "Booking queue"): component 1 = report "Booking queue
    by status", horizontal bar, Booked ARR by Booking Status; component 2 = the same report, metric, Sum of Booked ARR
    ("ARR waiting to book"); component 3 = the same report, table, Booking Status with Record Count and Oldest (days).
-   Save, then retrieve it: `sf project retrieve start --metadata "Dashboard:DD_Booking/*" --target-org dd-dev`.
+   Save, then retrieve it. The dashboard folder has its own API name (`DDBookingDashboards` on dd-dev; the report
+   folder is `DD_Booking`), so list it first:
+   `sf org list metadata --metadata-type Dashboard --folder DDBookingDashboards --target-org dd-dev`, then
+   `sf project retrieve start --metadata "Dashboard:DDBookingDashboards/<name>" --metadata "DashboardFolder:DDBookingDashboards" --target-org dd-dev`.
+   The retrieved files are in `force-app/main/default/dashboards/`. The org username is kept out of source: the
+   dashboard's `<owner>` and `<runningUser>` and the folder's `<sharedTo>` hold the placeholder
+   `REPLACE_WITH_ORG_USERNAME`. Put your own org username there before deploying these two files, and put the
+   placeholder back after any new retrieve (don't commit the username).
 2. **Pin the list view:** Opportunities tab → list view "Booking queue" → pin it, so Deal Desk and Finance land on it.
 
 Month-end export (Finance, any month with bookings):

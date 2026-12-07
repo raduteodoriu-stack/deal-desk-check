@@ -1065,7 +1065,7 @@ Deferred: not part of the MVP (see DD-001). Card text kept for later.
 - [x] Comparator export adds `Summary__c` (root causes first, at most 3 rules, ≤ 255 characters, empty on PASS); `Contract_Check__c.Summary__c` field; Flow 5 copies it to `Opportunity.Latest_Check_Reason__c`
 - [x] Opportunity fields `Queue_Entered_At__c` (stamped by Flow 6 at Closed Won), `Days_In_Queue__c` (frozen at the booking date), `Next_Owner__c`; existing deals backfilled from their first check run
 - [x] List view "Booking queue" (Checking, Review, Blocked, Sent Back, Ready to Book) with status, next owner, days, ARR and reason
-- [ ] Report "Booking queue by status" (Booked ARR waiting by status, average and oldest days) with a chart, plus a one-page dashboard built from it in Setup and retrieved
+- [x] Report "Booking queue by status" (Booked ARR waiting by status, average and oldest days) with a chart, plus a one-page dashboard built from it in Setup and retrieved
 
 *Actions and log (DEC-61)*
 - [x] Booking Status gets "Sent Back"; rules v1.6 adds `send_back_reason_codes`; `Send_Back_Reason_Code__c` picklist = the rules list (test)
