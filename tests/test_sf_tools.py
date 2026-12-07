@@ -433,3 +433,13 @@ def test_route_quote_lookups_are_grouped_not_dropped():
     group = [n for n in nodes.values() if n.members]
     assert group and all(n.obj == "Deal_Desk_Rule__mdt" for n in group)
     assert len(nodes) < len(flow.nodes)
+
+
+def test_life_of_a_deal_names_every_flow_and_only_real_ones():
+    flows = {f.api_name for f in f2m.load_flows(f2m.FLOW_DIR)}
+    named = set(re.findall(r"DD_[A-Za-z_]+", f2m.LIFE_OF_A_DEAL))
+    rule = "DD_Booked_Needs_Passed_Check"
+    assert (ROOT / "salesforce/force-app/main/default/objects/Opportunity/validationRules"
+            / f"{rule}.validationRule-meta.xml").exists()
+    assert named - {rule} == flows
+    assert "## Life of a deal" in f2m.render(f2m.load_flows(f2m.FLOW_DIR))

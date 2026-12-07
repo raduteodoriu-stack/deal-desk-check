@@ -223,7 +223,7 @@
             <label>Approved version changed</label>
         </rules>
     </decisions>
-    <description>DD-005 Flow 2. After a quote is created, or a deal desk term or its status changes, it reruns the routing subflow so Required Approvers always shows a preview (DEC-46 A). Submission (approval records per role) and A-05 (supersede on change) are added in the next step.</description>
+    <description>DD-005 Flow 2. After a quote is created, or a deal desk term or its status changes, it reruns the routing subflow so Required Approvers always shows a preview (DEC-46 A). On submit (Needs Review) it stops an expired quote (A-07), supersedes earlier approvals (DEC-52), then auto-approves when no approver is needed or creates one Quote Approval per role, owned by the role&apos;s queue with its target business days (A-08), and sets the quote to In Review. When an approved or in-review quote changes, it supersedes the approvals and sets the quote back to Draft (A-05).</description>
     <environments>Default</environments>
     <formulas>
         <name>fxExpired</name>

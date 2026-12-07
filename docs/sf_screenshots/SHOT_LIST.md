@@ -164,6 +164,7 @@ Take the shots in this order, because shots 2 → 2b → 3 → 3b and 6 → 7 �
 - **Optional second crop:** QA-00017 as Ada, with Status read-only (T-B26c).
 
 ## 9. `09_flows_active.png`: all eight Flows active
+- **Caption:** "Setup → Flows in the Developer Edition org: the eight unmanaged `DD` Flows, all Active (seven autolaunched, one screen Flow). The two Managed-Installed rows below them ship with the org and are not part of this project." The same caption sits under the image in `docs/sf_flows.md`.
 - **User:** You.
 - **Click path:** Setup → Quick Find "Flows" → **Flows** → list view **All Flows**, sorted by **Package State** so the eight Unmanaged `DD` Flows come first.
 - **Must be visible:**

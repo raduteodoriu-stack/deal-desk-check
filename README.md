@@ -98,10 +98,10 @@ All numbers come from committed reports. The test set is 15 synthetic deals: 3 c
 | Quote engine vs answer keys | 15 deals + 15 quote-only cases match (valid flag, blocking rule, approvers, booked ARR, ACV, TCV) | `tests/answer_keys.csv`, `tests/quote_keys.csv` |
 | Salesforce routing vs the engine | **15 of 15** quotes give the same approvers or blocking rule | [docs/sf_parity_report.md](docs/sf_parity_report.md) |
 | Salesforce manual tests | **48/48 PASS**: booking gate, approvals, routing per N-rule, Flow edge cases | [docs/sf_test_script.md](docs/sf_test_script.md) |
-| Automated tests | 609 passing (`pytest -q`, offline, no network) | `tests/` |
+| Automated tests | 610 passing (`pytest -q`, offline, no network) | `tests/` |
 
 ### Salesforce slice (screenshots)
-The shots are listed in [docs/sf_screenshots/SHOT_LIST.md](docs/sf_screenshots/SHOT_LIST.md). Shots 01–08, 02b and 03b are record pages; 09 is the Setup list with all eight Flows active. The Flows themselves are drawn in [docs/sf_flows.md](docs/sf_flows.md): one diagram per Flow, generated from the Flow files in [salesforce/force-app/main/default/flows/](salesforce/force-app/main/default/flows/) that are deployed to the org, so the diagrams can't drift from the build (a test fails if they do). The written spec is in [docs/sf_flow_spec.md](docs/sf_flow_spec.md).
+The shots are listed in [docs/sf_screenshots/SHOT_LIST.md](docs/sf_screenshots/SHOT_LIST.md). Shots 01–08, 02b and 03b are record pages; 09 is the Setup list with all eight Flows active. The Flows themselves are drawn in [docs/sf_flows.md](docs/sf_flows.md): a [life-of-a-deal diagram](docs/sf_flows.md#life-of-a-deal) that follows one deal from a new quote to booking across all eight Flows, then one diagram per Flow, generated from the Flow files in [salesforce/force-app/main/default/flows/](salesforce/force-app/main/default/flows/) that are deployed to the org, so the diagrams can't drift from the build (a test fails if they do). The written spec is in [docs/sf_flow_spec.md](docs/sf_flow_spec.md).
 
 | # | What it shows |
 |---|---|

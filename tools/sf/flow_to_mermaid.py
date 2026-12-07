@@ -299,6 +299,54 @@ def load_flows(flow_dir: Path = FLOW_DIR) -> list:
     return sorted(flows, key=lambda f: (f.number, f.api_name))
 
 
+# Written by hand: it joins the Flows into one story, which no single Flow file holds.
+# tests/test_sf_tools.py checks that it names every DD_ Flow and no Flow that doesn't exist.
+LIFE_OF_A_DEAL = """flowchart TD
+  subgraph QR["Quote review"]
+    q1(["AE creates or changes a quote or a quote line"])
+    f3["DD_Quote_After_Save, DD_Quote_Line_After_Save,<br/>DD_Quote_Line_After_Delete<br/>rerun the routing on every change"]
+    f1[["DD_Route_Quote<br/>sets Required Approvers, the reasons and any blocking rule<br/>from the thresholds in Custom Metadata"]]
+    q2(["AE submits: Status = Needs Review"])
+    f2{"DD_Quote_After_Save<br/>What happened?"}
+    eExp[["Stop the save: quote expired (A-07)"]]
+    qa["One Quote Approval per role, owned by the role's queue<br/>Quote = In Review"]
+    f7[/"DD_Approval_Decide (screen)<br/>a queue member approves or rejects;<br/>business days are counted against the target (A-08)"/]
+    f4{"DD_Quote_Approval_Decided<br/>All roles decided?"}
+    qRej(["Quote = Rejected"])
+    qApp(["Quote = Approved"])
+    q1 --> f3 --> f1 --> q2 --> f2
+    f2 -->|"Expired"| eExp
+    f2 -->|"Submitted, no approver needed"| qApp
+    f2 -->|"Submitted, approvers needed"| qa
+    qa --> f7 --> f4
+    f4 -->|"A role is still Pending"| f7
+    f4 -->|"Any role rejected"| qRej
+    f4 -->|"None Pending, none rejected"| qApp
+    qApp -.->|"Approved quote changed (A-05):<br/>approvals Superseded, back to Draft"| q1
+  end
+  subgraph CB["Contract-to-booking check"]
+    won(["Opportunity is set to Closed Won"])
+    f6["DD_Opportunity_Closed_Won<br/>Booking Status = Checking"]
+    chk["Contract checker (Python, outside Salesforce)<br/>compares the signed contract with the quote;<br/>the result is imported as a Contract Check"]
+    f5{"DD_Contract_Check_Latest<br/>Outcome of the newest check?"}
+    bRev["Booking Status = Review or Blocked"]
+    clr["A named person with the clearance permission,<br/>not the deal owner, clears it with a reason"]
+    bReady["Booking Status = Ready to Book"]
+    gate{"Finance sets Booked<br/>Validation rule DD_Booked_Needs_Passed_Check"}
+    booked(["Booked"])
+    refused[["Save refused"]]
+    won --> f6 --> chk --> f5
+    f5 -->|"PASS"| bReady
+    f5 -->|"REVIEW or BLOCK"| bRev
+    bRev --> clr -->|"DD_Contract_Check_Latest runs again"| bReady
+    bReady --> gate
+    bRev -->|"Someone tries to book"| gate
+    gate -->|"Check is PASS or cleared, user has Book Deal"| booked
+    gate -->|"Otherwise"| refused
+  end
+  qApp --> won"""
+
+
 def render(flows: list) -> str:
     out = [
         "# Salesforce Flows (generated from source)",
@@ -308,7 +356,7 @@ def render(flows: list) -> str:
         "",
         "These are the same files that are deployed to the org, so each diagram shows the Flow as built. "
         "A test fails if this file is out of date. The written spec is in [sf_flow_spec.md](sf_flow_spec.md), "
-        "and [sf_screenshots/09_flows_active.png](sf_screenshots/09_flows_active.png) shows all of them active in the org.",
+        "and shot 09 below shows all of them active in the org.",
         "",
         "## Inventory",
         "",
@@ -323,6 +371,24 @@ def render(flows: list) -> str:
     out += ["", f"{len(flows)} Flows, {total} elements and {sum(f.formulas for f in flows)} formulas in total. "
                 + ("All are stored with status Active." if all(f.status == "Active" for f in flows)
                    else "Not active in source: " + ", ".join(f.api_name for f in flows if f.status != "Active") + "."), ""]
+    out += [
+        "## Life of a deal",
+        "",
+        "How the eight Flows fit together, from a new quote to a booked deal. This one diagram is written by hand, "
+        "because no single Flow file holds the whole story; a test checks that it names every Flow below. "
+        "Nothing books automatically: a person approves, a person clears, and Finance books.",
+        "",
+        "```mermaid", LIFE_OF_A_DEAL, "```",
+        "",
+        "## Flows active in the org",
+        "",
+        "![Setup, Flows list: the eight DD Flows, all with the Active box ticked](sf_screenshots/09_flows_active.png)",
+        "",
+        "*Shot 09. Setup → Flows in the Developer Edition org: the eight unmanaged `DD` Flows, all Active "
+        "(seven autolaunched, one screen Flow). The two Managed-Installed rows below them ship with the org "
+        "and are not part of this project.*",
+        "",
+    ]
     out += [
         "## How to read the diagrams",
         "",
