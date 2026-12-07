@@ -1,6 +1,6 @@
 # Salesforce slice: screenshot shot list (DD-013, DEC-55)
 
-Twelve screenshots: nine record pages that show the DD-005 slice working (01–08 plus 03b), and three Flow Builder canvases that show how it is built (09–11). 09b is optional. The README links to these file names, so save each PNG in this folder (`docs/sf_screenshots/`) with the exact name given.
+Eleven screenshots: ten record pages that show the DD-005 slice working (01–08 plus 02b and 03b), and one Setup page that shows all eight Flows active (09). How the Flows are built is shown by diagrams generated from the Flow source, in [../sf_flows.md](../sf_flows.md), not by Flow Builder canvas shots (DEC-58: the canvases are too large to capture readably). The README links to these file names, so save each PNG in this folder (`docs/sf_screenshots/`) with the exact name given.
 
 **Users**
 - **You**: the System Administrator, with the DD Deal Desk, DD Finance and DD Legal permission sets, and a member of all five approval queues.
@@ -12,18 +12,21 @@ Twelve screenshots: nine record pages that show the DD-005 slice working (01–0
 - CC-00008 (DL-08) is BLOCK on C-11.
 - CC-00012 (DL-12) is REVIEW on C-17 and has not been cleared.
 
+**Org state after the shots:** QT-09 is Draft with four Superseded approvals (QA-00021 to QA-00024); DL-12 is Booked and CC-00012 is cleared; DL-08 is still Blocked.
+
 **Before you capture**
 - Use Lightning Experience in a browser window about 1400 px wide.
 - Crop each screenshot to the record, with no bookmarks bar or other tabs visible.
 - Every record is synthetic, so you don't need to blur anything.
 - The org domain in the address bar is fine to show, but you can crop it out.
 
-Take the shots in this order, because shots 2 → 3 → 3b and 6 → 7 → 8 build on each other. You can take shots 9–11 at any time.
+Take the shots in this order, because shots 2 → 2b → 3 → 3b and 6 → 7 → 8 build on each other. You can take shot 9 at any time.
 
 | # | File name | Record | User | Proves |
 |---|---|---|---|---|
 | 1 | `01_quote_routing_preview.png` | QT-09 | You or Ada | Routing preview (Flow `DD_Route_Quote`: N-rules plus A-02 to A-04) |
 | 2 | `02_approvals_per_role.png` | QT-09 → Quote Approvals | Ada submits; You capture | One approval per role, owned by its queue, all in parallel |
+| 2b | `02b_approval_record.png` | QA-00021 (Deal Desk approval of QT-09) | You | What an approver sees: the rule that triggered the approval, the SLA target, the owning queue, and the actions |
 | 3 | `03_approvals_decided_sla.png` | QT-09 → Quote Approvals | You | Every decision has a named approver and a time, measured in business days against its target (A-08, K-02) |
 | 3b | `03b_reapproval_on_change.png` | QT-09 → Quote Approvals | Ada changes; You capture | A change after approval supersedes every approval and sends the quote back to Draft (A-05) |
 | 4 | `04_contract_check_block.png` | CC-00008 (DL-08) | You | BLOCK with findings: expected vs found, with contract evidence |
@@ -31,9 +34,7 @@ Take the shots in this order, because shots 2 → 3 → 3b and 6 → 7 → 8 bui
 | 6 | `06_clearance_with_reason.png` | CC-00012 (DL-12) | You | A named person clears a REVIEW with a reason code and text |
 | 7 | `07_booked_as_finance.png` | Opportunity DL-12 | You (DD Finance) | Booking allowed after clearance; field history shows who and when |
 | 8 | `08_ada_read_only.png` | CC-00012 (DL-12) | Ada | The AE can see the check but can't edit or clear it |
-| 9 | `09_flow_route_quote.png` | Flow DD_Route_Quote (Flow 1) | You | Routing logic: policy thresholds read from Custom Metadata, not hard-coded |
-| 10 | `10_flow_quote_after_save.png` | Flow DD_Quote_After_Save (Flow 2) | You | Submit → supersede earlier approvals → one approval per role (A-05, A-07, DEC-52) |
-| 11 | `11_flow_approval_decide.png` | Flow DD_Approval_Decide (Flow 7) | You | Queue membership, expiry and open checks before any decision is saved (A-06, A-07, A-08) |
+| 9 | `09_flows_active.png` | Setup → Flows | You | All eight `DD_` Flows are active in the org; their logic is in `docs/sf_flows.md` |
 
 ## 1. `01_quote_routing_preview.png`: quote routing preview
 - **Record:** quote QT-09 Q-2027-0209 v1.
@@ -61,6 +62,20 @@ Take the shots in this order, because shots 2 → 3 → 3b and 6 → 7 → 8 bui
   - the same Submitted At on all four;
   - quote Status = **In Review** (use a second crop or the breadcrumb if it doesn't fit).
 - **Why:** all approvers work in parallel, and the queue owns each record, so nobody waits for a named person (DEC-46).
+
+## 2b. `02b_approval_record.png`: one approval, as the approver sees it
+- **Record:** QA-00021, the Deal Desk approval of QT-09, still **Pending** (take it before shot 3).
+- **User:** You.
+- **Click path:** open https://orgfarm-409e948cf3-dev-ed.develop.lightning.force.com/lightning/r/Quote_Approval__c/a02gK00000X6hQfQAJ/view → **Details** tab.
+- **Must be visible:**
+  - the header actions **Approve / Reject**, **Change Owner**, **Sharing**;
+  - Role Deal Desk, Status Pending;
+  - **Rules** (N-13 bonus credits 8%; A-04: N-13, A-02, A-03 triggered);
+  - Submitted At, **Target Business Days 1**;
+  - Owner **Deal Desk Approvals** (the queue);
+  - the Quote link.
+- **Caption:** "What an approver sees: the rule that triggered the approval, the SLA target (1 business day), queue ownership, and the Approve / Reject / Change Owner / Sharing actions."
+- **Why:** the approver doesn't have to open the quote to know why they were asked. The decided state (Approver, Decided At, Business Days) is shown in shot 3.
 
 ## 3. `03_approvals_decided_sla.png`: approvals decided, measured against their targets
 - **Record:** QT-09, after shot 2 (four Pending approvals, quote In Review).
@@ -90,19 +105,16 @@ Take the shots in this order, because shots 2 → 3 → 3b and 6 → 7 → 8 bui
 - **Why:** A-05: an approval is valid only for the exact quote version approved. A change to price, quantity, term, dates or terms after approval cancels the approvals, so nobody can raise the volume on an approved quote and book it.
 - **After the shot (clean-up):** as Ada, set the QT-09-2 quantity back to **300,000**. The quote stays Draft with Superseded approvals, which is the same state it was in before shot 2. Parity is not affected, because Required Approvers is recalculated on save.
 
-## 4. `04_contract_check_block.png`: Contract Check with BLOCK and its findings
-- **Record:** Contract Check **CC-00008** (opportunity DL-08).
+## 4. `04_contract_check_block.png`: Contract Check with BLOCK and its finding
+- **Record:** Contract Check **CC-00008** (opportunity DL-08), finding **CF-000011**.
 - **User:** You.
-- **Click path:** App Launcher → **Contract Checks** → **All** → open **CC-00008** → **Details** tab, then the **Related** tab → **Contract Check Findings**.
+- **Click path:** open CC-00008 → **Related** tab → **Findings** → **View All**.
 - **Must be visible:**
-  - Outcome = **BLOCK**;
-  - Failed Rules = `C-11`;
-  - Rules Version;
-  - Is Latest ticked;
-  - Is Cleared unticked;
-  - the finding row with Rule, Severity, Expected, Found and Evidence (the contract text).
-- **Fit:** if the details and the finding don't fit one screen, use the finding's own record page instead, and make sure Expected / Found / Evidence are readable.
-- **Why:** the check says what the contract says, what the quote says, and where in the contract, so a person can act without opening the PDF.
+  - the breadcrumb **Contract Checks > CC-00008**;
+  - the finding row: Rule **C-11**, Severity **BLOCK**, Expected **30**, Found **60**;
+  - **Evidence**: "p3: Payment is due within 60 days of the invoice date…" (page and the contract's own words).
+- **Optional second crop:** the CC-00008 **Details** tab with Outcome BLOCK, Failed Rules C-11, Rules Version, Is Latest ticked and Is Cleared unticked. Alternatively, open CF-000011 itself: its page shows Rule, Severity, Expected, Found and the full **Contract Evidence** section.
+- **Why:** C-11 checks that the payment terms in the signed contract equal the approved quote terms. The quote was approved at Net 30, but the contract says 60 days, so booking is blocked. The finding gives what was expected, what was found, and the page and words in the contract, so a person can act without opening the PDF.
 
 ## 5. `05_booking_refused.png`: booking refused before clearance
 - **Record:** opportunity **DL-08**.
@@ -133,12 +145,13 @@ Take the shots in this order, because shots 2 → 3 → 3b and 6 → 7 → 8 bui
 - **Click path:**
   1. Open DL-12 and check that Booking Status = **Ready to Book** and Latest Check Cleared is ticked.
   2. **Edit** → Booking Status = **Booked**, Booking Date = today → **Save**.
-  3. Then **Related** tab → **Opportunity Field History**.
+  3. Scroll the right-hand column to **Opportunity Field History** (below Contract Checks), so it sits next to the Booking section.
 - **Must be visible:**
   - Booking Status = **Booked**;
   - Booking Date;
   - Latest Check Outcome = REVIEW with Latest Check Cleared ticked;
-  - the history rows showing who changed Booking Status, and when.
+  - in the right-hand column, **Opportunity Field History**: Review → Ready to Book (the clearance) and Ready to Book → Booked, each with the user and the time. One screen, no second file.
+- **Why:** the outcome stays REVIEW after clearance on purpose. The check records what was found in the contract; the clearance and the booking are separate facts with a name and a time, so the audit trail shows that the deal was booked with an accepted exception.
 
 ## 8. `08_ada_read_only.png`: Ada's read-only view
 - **Record:** Contract Check **CC-00012**.
@@ -150,50 +163,19 @@ Take the shots in this order, because shots 2 → 3 → 3b and 6 → 7 → 8 bui
 - **Why:** the AE who owns the deal can see why it is held, but can't clear it herself (separation of duties, T-A4).
 - **Optional second crop:** QA-00017 as Ada, with Status read-only (T-B26c).
 
-## Flow canvases (shots 9–11)
-**For all three:**
+## 9. `09_flows_active.png`: all eight Flows active
 - **User:** You.
-- **Click path:**
-  1. Setup → Quick Find "Flows" → **Flows**.
-  2. Open the Flow name. That opens the active version; check that the version shown at the top is the Active one.
-  3. Turn **Auto-Layout** on (toolbar toggle, top left of the canvas).
-  4. Use **Zoom to fit**, then zoom in until the element labels are readable.
-  5. Close the left Toolbox panel to gain width.
-- **Must be visible:** the Flow name and Active status in the header, and element labels you can read without zooming the image.
-- **Don't save anything.** If Flow Builder asks to save a new version when you leave, choose **Don't save**.
-
-### 9. `09_flow_route_quote.png`: DD_Route_Quote (Flow 1)
-- **Caption:** "Routes every quote on save: reads the thresholds from Custom Metadata, so changing the policy needs no Flow edit."
-- **Fit:** this Flow has about 120 elements, so zoom to fit is unreadable. Take one zoomed crop of the section where the N-rules write Required Approvers:
-  - the **Get Rule N_01_STD … N_13_B3** lookups, which read each N-rule threshold from Custom Metadata;
-  - **Blocked?**;
-  - **Set Outputs**;
-  - **Update Quote Routed**, which writes `Required_Approvers__c`.
-- **Note:** each N-rule test is a formula resource (`fxN01`, `fxN01Ap`, …), not a separate Decision box. That's why the canvas shows the lookups and the single assignment.
-- **Optional second crop:** to show the N-rule logic itself, open the **Toolbox → Manager** tab, type `fxN0` in the search box and capture the list of formulas. Name it `09b_flow_route_quote_formulas.png`.
-
-### 10. `10_flow_quote_after_save.png`: DD_Quote_After_Save (Flow 2)
-- **Caption:** "On submit: stops expired quotes (A-07), supersedes earlier approvals (DEC-52), auto-approves when no one is needed, or creates one approval per role in its queue. A change to an approved quote sends it back to Draft (A-05)."
+- **Click path:** Setup → Quick Find "Flows" → **Flows** → list view **All Flows**, sorted by **Package State** so the eight Unmanaged `DD` Flows come first.
 - **Must be visible:**
-  - **What happened?** with its Submitted / Expired / Approved version changed paths;
-  - **Supersede earlier approvals**;
-  - **Any approvers?** → **Auto-approve**;
-  - **Loop roles** → **Get queue** → **Build approval** → **Create approvals**.
-- **Fit:** it has about 30 elements, so zoom to fit should work.
+  - the eight Flow labels: DD Route Quote, DD Quote After Save, DD Quote Line After Save, DD Quote Line After Delete, DD Quote Approval Decided, DD Contract Check Latest, DD Opportunity Closed Won, DD Approval Decide;
+  - the **Process Type** column (seven Autolaunched, one Screen Flow);
+  - the **Active** tick on every row.
+- **Why:** it proves the Flows are live in the org, not only files in the repo. What each one does is in [../sf_flows.md](../sf_flows.md), generated from the same files by `tools/sf/flow_to_mermaid.py`.
+- **Not taken:** Flow Builder canvas shots. `DD_Route_Quote` has 57 elements and 117 formulas, so a canvas that fits the screen can't be read (DEC-58).
 
-### 11. `11_flow_approval_decide.png`: DD_Approval_Decide (Flow 7)
-- **Caption:** "The Approve / Reject screen: only queue members can decide (A-06), only while the quote is In Review and not expired (A-07); business days exclude Spanish holidays (A-08); a failed save shows the rule's message."
-- **Must be visible:**
-  - **Get approval** / **Get quote**;
-  - **Still open?**, **Quote expired?** and **In the queue?**, with the **Not Open**, **A-07 expired** and **Not in queue** screens;
-  - **Count holidays**;
-  - the **Decide** screen → **Save decision**, and the **Error** fault path;
-  - **Done**.
-- **Fit:** zoom to fit should work.
-
-## After all twelve
+## After all eleven
 - **Optional:** put DL-12 back to its test state, as after T-A7:
   1. Set Booking Status = Review and blank the Booking Date on the opportunity.
   2. Blank the four clearance fields on CC-00012.
 - If you leave it booked, the 15 checks still match their answer keys. Only DL-12's Booking Status differs from T-A1.
-- Tell me when the PNGs are in this folder (nine record shots plus three Flow shots). I'll check that the names match the README and tick the DD-013 screenshot box.
+- All eleven PNGs are in this folder and were checked against this list.

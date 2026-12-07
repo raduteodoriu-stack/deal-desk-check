@@ -20,6 +20,7 @@ SF = ROOT / "salesforce" / "force-app" / "main" / "default"
 sys.path.insert(0, str(ROOT / "tools" / "sf"))
 
 import build_test_data as btd  # noqa: E402
+import flow_to_mermaid as f2m  # noqa: E402
 import parity_check as pc  # noqa: E402
 import rules_to_cmdt as r2c  # noqa: E402
 from dealdesk.compare.export_sf import CHECK_COLUMNS, FINDING_COLUMNS  # noqa: E402
@@ -390,3 +391,45 @@ def test_route_flow_names_are_unique():
     names = [n for n in names if not n.startswith(("BuilderType", "CanvasMode", "OriginBuilderType"))]
     dupes = sorted({n for n in names if names.count(n) > 1})
     assert not dupes, f"duplicate names in Flow 1: {dupes}"
+
+
+# ---- DD-013: Flow diagrams generated from source (DEC-58) ----
+
+def test_flow_document_is_current():
+    assert f2m.main(["--check"]) == 0
+
+
+def test_flow_document_covers_every_dd_flow():
+    flows = f2m.load_flows()
+    names = {p.name.replace(".flow-meta.xml", "") for p in f2m.FLOW_DIR.glob("DD_*.flow-meta.xml")}
+    assert {f.api_name for f in flows} == names
+    assert all(f.number != "?" for f in flows), "add the new Flow to FLOW_NUMBERS"
+    text = f2m.DEFAULT_OUT.read_text(encoding="utf-8")
+    for flow in flows:
+        assert f"## {flow.api_name}" in text
+
+
+def test_flow_diagrams_keep_every_element_and_connector():
+    for flow in f2m.load_flows():
+        nodes, start = f2m.group_lookups(flow)
+        grouped = sum(len(n.members) - 1 for n in nodes.values() if n.members)
+        assert len(nodes) + grouped == len(flow.nodes), flow.api_name
+        assert start in nodes, flow.api_name
+        diagram = f2m.mermaid(flow)  # raises if a connector points to a missing element
+        assert diagram.count("\n  n_") >= len(nodes)
+        reached, queue = set(), [start]
+        while queue:
+            name = queue.pop()
+            if name in reached:
+                continue
+            reached.add(name)
+            queue.extend(t for t, _, _ in nodes[name].edges)
+        assert reached == set(nodes), f"{flow.api_name}: unreachable {set(nodes) - reached}"
+
+
+def test_route_quote_lookups_are_grouped_not_dropped():
+    flow = next(f for f in f2m.load_flows() if f.api_name == "DD_Route_Quote")
+    nodes, _ = f2m.group_lookups(flow)
+    group = [n for n in nodes.values() if n.members]
+    assert group and all(n.obj == "Deal_Desk_Rule__mdt" for n in group)
+    assert len(nodes) < len(flow.nodes)

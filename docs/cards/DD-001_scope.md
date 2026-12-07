@@ -16,7 +16,7 @@ The deal desk fixes these with one written policy, an approval path the system w
 | # | Deliverable | Where | What it contains |
 |---|---|---|---|
 | 1 | Scope statement | This card: In scope / Out of scope | The MVP boundary and the deferred list, so every later card can be checked against it |
-| 2 | Decision log | This card: Decisions | DEC-01 to DEC-57 with the option chosen and why. New decisions get the next DEC number here |
+| 2 | Decision log | This card: Decisions | DEC-01 to DEC-58 with the option chosen and why. New decisions get the next DEC number here |
 | 3 | Stakeholder map and RACI | This card: Stakeholders, RACI | Who needs what, and who is Responsible / Accountable / Consulted / Informed at each step |
 | 4 | To-be process map | This card: Process map | The quote-to-booking flow the MVP implements, with the system steps and the human steps |
 | 5 | Glossary | This card: Glossary | Each term links to its definition in DD-002, so there is one definition per term |
@@ -165,7 +165,8 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 | DEC-54 | DD-013 architecture diagram format | A. Mermaid in the README (renders on GitHub, lives in git, diffable) / B. Drawn image (draw.io / Excalidraw PNG) / C. Both | **A:** one source of truth that changes with the code and costs nothing to maintain; an image can be added later if a slide needs one |
 | DEC-55 | DD-013 evidence for the Salesforce slice | A. 6 to 8 screenshots the owner takes from a written shot list / B. A short screen recording / C. Both | **A:** screenshots are quick to take, readable on GitHub without playing anything, and each one maps to a passed test in `docs/sf_test_script.md`; a recording stays optional for the interview |
 | DEC-56 | DD-013 Flow evidence (widens DEC-55) | A. Add Flow Builder canvas shots for the three Flows that carry the policy / B. One canvas per Flow, all eight / C. Record pages only | **A** (owner asked for Flow shots): `09_flow_route_quote.png` (Flow 1 routing, one readable crop because it has about 120 elements), `10_flow_quote_after_save.png` (Flow 2 submit, supersede, approvals per role), `11_flow_approval_decide.png` (Flow 7 queue, expiry and open checks, fault path). They show that the automation was built by hand; the other five Flows stay documented in `docs/sf_flow_spec.md` and in source |
-| DEC-57 | DD-013 shot 03 content (refines DEC-55) | A. Approvals decided with business days vs target (A-08) / B. AE refused by the queue check (A-06) / C. Re-approval on change (A-05) / D. Policy block before approval (N-08) / (was: reject without comment) | **A + C** (owner): `03_approvals_decided_sla.png` replaces `03_reject_needs_comment.png`, and `03b_reapproval_on_change.png` is added. They show the SLA and the version control a deal desk lead looks for; the reject-comment rule stays proven by T-B25. Shot set: 9 record pages + 3 Flow canvases, plus optional 09b. Quote layout's Quote Approvals related list gains Business Days and Target Business Days |
+| DEC-57 | DD-013 shot 03 content (refines DEC-55) | A. Approvals decided with business days vs target (A-08) / B. AE refused by the queue check (A-06) / C. Re-approval on change (A-05) / D. Policy block before approval (N-08) / (was: reject without comment) | **A + C** (owner): `03_approvals_decided_sla.png` replaces `03_reject_needs_comment.png`, and `03b_reapproval_on_change.png` is added. They show the SLA and the version control a deal desk lead looks for; the reject-comment rule stays proven by T-B25. Owner also added `02b_approval_record.png` (one Pending approval as the approver sees it: rule, SLA target, queue owner, actions). Shot set: 10 record pages + 3 Flow canvases, plus optional 09b. Quote layout's Quote Approvals related list gains Business Days and Target Business Days |
+| DEC-58 | DD-013 Flow evidence, revised (replaces the three canvas shots of DEC-56) | A. Diagrams generated from the Flow source, plus one Setup → Flows list shot / B. Canvas shots stitched from several crops / C. Screen recording of the canvases | **A** (owner; the canvases don't fit a screen readably): `tools/sf/flow_to_mermaid.py` reads the eight `DD_*.flow-meta.xml` files and writes `docs/sf_flows.md` (inventory table and one Mermaid diagram per Flow); a test fails if the document is out of date or drops an element or connector. `09_flows_active.png` shows all eight active in the org. Shots `09_flow_route_quote.png`, `10_flow_quote_after_save.png`, `11_flow_approval_decide.png` and optional 09b are dropped, so the list is 11 shots: 10 record pages + 1 Setup page. Why: the diagrams come from the deployed files, so they can't drift from the build, and they stay readable on GitHub |
 
 ## Glossary
 One definition per term, kept in DD-002. This list only points to it.
@@ -217,7 +218,7 @@ Measured on the synthetic test set. These are not claims about real impact.
 
 ## Acceptance criteria
 - [x] Scope, out of scope and stakeholders agreed
-- [x] DEC-01 to DEC-57 decided and recorded here
+- [x] DEC-01 to DEC-58 decided and recorded here
 - [x] RACI reviewed and agreed by the owner (Finance books and owns the booking; Deal Desk clears)
 - [x] To-be process map reviewed by the owner; it matches the DD-005 Flows (parallel approvals, no placeholder check, separate Review and Blocked, Finance books) and the DD-008 outcomes
 - [x] Glossary terms link to DD-002, with no second definition anywhere else

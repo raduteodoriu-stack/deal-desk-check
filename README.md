@@ -98,25 +98,24 @@ All numbers come from committed reports. The test set is 15 synthetic deals: 3 c
 | Quote engine vs answer keys | 15 deals + 15 quote-only cases match (valid flag, blocking rule, approvers, booked ARR, ACV, TCV) | `tests/answer_keys.csv`, `tests/quote_keys.csv` |
 | Salesforce routing vs the engine | **15 of 15** quotes give the same approvers or blocking rule | [docs/sf_parity_report.md](docs/sf_parity_report.md) |
 | Salesforce manual tests | **48/48 PASS**: booking gate, approvals, routing per N-rule, Flow edge cases | [docs/sf_test_script.md](docs/sf_test_script.md) |
-| Automated tests | 605 passing (`pytest -q`, offline, no network) | `tests/` |
+| Automated tests | 609 passing (`pytest -q`, offline, no network) | `tests/` |
 
 ### Salesforce slice (screenshots)
-The shots are listed in [docs/sf_screenshots/SHOT_LIST.md](docs/sf_screenshots/SHOT_LIST.md). Shots 01–08 and 03b are record pages; 09–11 are Flow Builder canvases. All eight Flows are also in source under [salesforce/force-app/main/default/flows/](salesforce/force-app/main/default/flows/), with their spec in [docs/sf_flow_spec.md](docs/sf_flow_spec.md). Links below that don't open yet are shots still to be taken.
+The shots are listed in [docs/sf_screenshots/SHOT_LIST.md](docs/sf_screenshots/SHOT_LIST.md). Shots 01–08, 02b and 03b are record pages; 09 is the Setup list with all eight Flows active. The Flows themselves are drawn in [docs/sf_flows.md](docs/sf_flows.md): one diagram per Flow, generated from the Flow files in [salesforce/force-app/main/default/flows/](salesforce/force-app/main/default/flows/) that are deployed to the org, so the diagrams can't drift from the build (a test fails if they do). The written spec is in [docs/sf_flow_spec.md](docs/sf_flow_spec.md).
 
 | # | What it shows |
 |---|---|
 | [01](docs/sf_screenshots/01_quote_routing_preview.png) | Routing preview: Required Approvers on a quote before it is submitted |
 | [02](docs/sf_screenshots/02_approvals_per_role.png) | One approval per role, each owned by its queue, all in parallel |
+| [02b](docs/sf_screenshots/02b_approval_record.png) | What an approver sees: the rule that triggered the approval, the SLA target (1 business day), queue ownership, and the Approve / Reject / Change Owner / Sharing actions |
 | [03](docs/sf_screenshots/03_approvals_decided_sla.png) | All four approved: named approver, decision time, and business days against each role's target (A-08 SLA, K-02 approval cycle time) |
 | [03b](docs/sf_screenshots/03b_reapproval_on_change.png) | The AE changes a line after approval: every approval is Superseded and the quote goes back to Draft (A-05) |
 | [04](docs/sf_screenshots/04_contract_check_block.png) | Contract Check with BLOCK and its findings (expected, found, contract text) |
 | [05](docs/sf_screenshots/05_booking_refused.png) | Booking refused before the check is cleared |
 | [06](docs/sf_screenshots/06_clearance_with_reason.png) | A named Deal Desk user clears a REVIEW with a reason code |
-| [07](docs/sf_screenshots/07_booked_as_finance.png) | Finance books the cleared deal; field history shows who and when |
+| [07](docs/sf_screenshots/07_booked_as_finance.png) | Finance books the cleared deal: the check still reads REVIEW, marked cleared, and the field history beside it shows who cleared and who booked, and when |
 | [08](docs/sf_screenshots/08_ada_read_only.png) | The AE's view: she can see the check but can't edit or clear it |
-| [09](docs/sf_screenshots/09_flow_route_quote.png) | Flow `DD_Route_Quote`: routes every quote on save, with thresholds read from Custom Metadata |
-| [10](docs/sf_screenshots/10_flow_quote_after_save.png) | Flow `DD_Quote_After_Save`: on submit, supersedes old approvals and creates one per role; a change sends an approved quote back to Draft (A-05) |
-| [11](docs/sf_screenshots/11_flow_approval_decide.png) | Flow `DD_Approval_Decide`: queue, open and expiry checks before a decision is saved; business days exclude holidays (A-08) |
+| [09](docs/sf_screenshots/09_flows_active.png) | Setup → Flows: all eight `DD_` Flows active in the org (six record-triggered, one subflow, one screen Flow). Their logic is in [docs/sf_flows.md](docs/sf_flows.md) |
 
 ## How to run
 Everything except the Salesforce slice runs offline in Python. No API key is needed, because the LLM answers are replayed from recorded fixtures.
@@ -160,6 +159,7 @@ Only the queued clauses are sent, with known names and emails redacted.
 - [tools/sf/load_test_data.md](tools/sf/load_test_data.md) loads the test data.
 - [tools/sf/import_checks.md](tools/sf/import_checks.md) imports the contract checks.
 - [docs/sf_flow_spec.md](docs/sf_flow_spec.md) specifies the eight `DD_` Flows.
+- [docs/sf_flows.md](docs/sf_flows.md) draws them from source; regenerate it with `python tools/sf/flow_to_mermaid.py` after any Flow change.
 
 No Salesforce CPQ or Revenue Cloud is used: everything is built on standard Sales Cloud objects plus custom objects and fields.
 
@@ -170,12 +170,12 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 |---|---|
 | Review quotes, keep approvals moving, structure non-standard terms | Policy with 13 N-rules and approval routing (DD-002); quote engine (DD-004); parallel queue approvals with business-day targets and the Approve / Reject screen (DD-005) |
 | Check every closed-won deal against the signed contract before booking | Contract-to-booking check with 23 C-rules; booking gate validation rule; clearance by a named person with a reason code (DD-008, DD-005) |
-| Salesforce admin: fields, layouts, validation rules, flows | 8 Flows, 14 validation rules, 6 permission sets, layouts, a quick action, and Custom Metadata generated from the rules JSON (`salesforce/force-app`); Flow canvases in shots [09](docs/sf_screenshots/09_flow_route_quote.png), [10](docs/sf_screenshots/10_flow_quote_after_save.png), [11](docs/sf_screenshots/11_flow_approval_decide.png) |
+| Salesforce admin: fields, layouts, validation rules, flows | 8 Flows, 14 validation rules, 6 permission sets, layouts, a quick action, and Custom Metadata generated from the rules JSON (`salesforce/force-app`); all eight Flows active in shot [09](docs/sf_screenshots/09_flows_active.png) and drawn from source in [docs/sf_flows.md](docs/sf_flows.md) |
 | Price books and SKUs | Price book and SKUs (P-rules) loaded as Product2 / PricebookEntry; credit tiers and the committed vs overage split (DD-002 §2) |
 | Reconcile numbers; ARR / TCV | ARR schedule, ACV and TCV to the cent against hand-worked examples; Salesforce routing reconciled with the engine 15/15 |
 | AI workflows that remove manual work | LLM limited to the 3 of 238 clauses that rules can't read, with verbatim snippets and a spend cap; model comparison with a local fallback (DD-007) |
-| Redesigned a commercial process end to end | Scope, policy, answer keys, build and tests in versioned cards, with 57 logged decisions (DD-001 to DD-014) |
-| Runbooks and system documentation | Load, import and test runbooks; Flow spec; manual test script with dated results |
+| Redesigned a commercial process end to end | Scope, policy, answer keys, build and tests in versioned cards, with 58 logged decisions (DD-001 to DD-014) |
+| Runbooks and system documentation | Load, import and test runbooks; Flow spec and generated Flow diagrams; manual test script with dated results |
 | AI-assisted development reviewed through a change process | Built with Claude Code. The owner reviewed and deployed every change, every rule change is versioned (v1.0 to v1.5), and every decision is logged |
 
 ## Known limits
@@ -186,7 +186,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
   - The test set is small: 15 deals plus one extra case. Eight C-rules that no deal plants are proven by unit tests only.
 
 ## Decisions and cards
-- Every design choice is logged with its options and the reason, as **DEC-01 to DEC-57**, in [docs/cards/DD-001_scope.md](docs/cards/DD-001_scope.md).
+- Every design choice is logged with its options and the reason, as **DEC-01 to DEC-58**, in [docs/cards/DD-001_scope.md](docs/cards/DD-001_scope.md).
 - The cards and their acceptance criteria are in [docs/cards/04_roadmap_cards.md](docs/cards/04_roadmap_cards.md).
 - The policy is in [docs/cards/DD-002_deal_desk_policy_v1.md](docs/cards/DD-002_deal_desk_policy_v1.md). The JSON wins if the two disagree.
 
@@ -202,7 +202,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 | DD-007 | LLM extraction for changed clauses | MVP | Done |
 | DD-008 | Comparator & decision | MVP | Done |
 | DD-005 | Salesforce thin slice: gate, approvals, Flows | MVP | Done |
-| DD-013 | Portfolio (slim) | MVP | In progress (screenshots to take) |
+| DD-013 | Portfolio (slim) | MVP | In progress (last check: diagrams render on GitHub) |
 | DD-012 | Claude skills | Post-MVP | Deferred |
 | DD-009 | n8n orchestration | Post-MVP | Deferred |
 | DD-010 | Booking queue & Finance export | Post-MVP | Deferred |

@@ -994,7 +994,7 @@ Design points settled while building (no options needed):
 **Acceptance criteria**
 - [x] README: problem → what it does → architecture → results on the test set (precision/recall table, LLM calls and cost) → how to run
 - [x] Architecture diagram showing hash → diff → regex → LLM → comparator → CSV → Salesforce (Mermaid in the README, DEC-54)
-- [ ] Screenshots or a short recording of the Salesforce slice: quote approval routing and a blocked booking being cleared (12 shots listed in `docs/sf_screenshots/SHOT_LIST.md`: 9 record pages, 3 Flow canvases; DEC-55 to DEC-57)
+- [x] Screenshots or a short recording of the Salesforce slice: quote approval routing and a blocked booking being cleared (11 shots listed in `docs/sf_screenshots/SHOT_LIST.md`: 10 record pages and the Setup list of active Flows; the Flows are drawn from source in `docs/sf_flows.md`; DEC-55 to DEC-58)
 - [ ] Deferred: 3-minute pitch, interview Q&A, 30/60/90-day plan
 
 ---

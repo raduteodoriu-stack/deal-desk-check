@@ -120,7 +120,12 @@
         <fields>Severity__c</fields>
         <fields>Expected__c</fields>
         <fields>Found__c</fields>
+        <fields>Evidence__c</fields>
+        <fields>Follows_From__c</fields>
         <relatedList>Contract_Check_Finding__c.Contract_Check__c</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <relatedList>RelatedEntityHistoryList</relatedList>
     </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>false</showHighlightsPanel>
