@@ -29,6 +29,7 @@ extractor/raw/
 
 # ---- Python ----
 .venv/
+.venv*/
 venv/
 __pycache__/
 *.pyc
@@ -59,3 +60,4 @@ n8n/.n8n/
 reporting/target/
 reporting/logs/
 reporting/dbt_packages/
+reporting/.user.yml

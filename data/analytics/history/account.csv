@@ -1,0 +1,199 @@
+account_id,account_ref,name,country,academic_verified,source
+H-ACC-001,ACC-H001,"Laboratorio Ficticio Tajo, S.L. [H001]",ES,false,synthetic_history
+H-ACC-002,ACC-H002,Bioanalyse Fictive Moselle SARL [H002],FR,false,synthetic_history
+H-ACC-003,ACC-H003,"Plataforma Ficticia de Proteómica Ebro, S.A. [H003]",ES,false,synthetic_history
+H-ACC-004,ACC-H004,"Centro Ficticio de Bioinformática Duero, S.L. [H004]",ES,false,synthetic_history
+H-ACC-005,ACC-H005,"Centro Ficticio de Bioinformática Duero, S.L. [H005]",ES,false,synthetic_history
+H-ACC-006,ACC-H006,Institut Fictif de Génomique Marne SAS [H006],FR,false,synthetic_history
+H-ACC-007,ACC-H007,"Análisis Genómico Ficticio Júcar, S.L. [H007]",ES,false,synthetic_history
+H-ACC-008,ACC-H008,Institut Fictif de Recherche Rhône SAS [H008],FR,false,synthetic_history
+H-ACC-009,ACC-H009,"Centro Ficticio de Biología Computacional Arga, S.L. [H009]",ES,false,synthetic_history
+H-ACC-010,ACC-H010,"Análisis Genómico Ficticio Júcar, S.L. [H010]",ES,false,synthetic_history
+H-ACC-011,ACC-H011,Universidad Ficticia del Segura [H011],ES,true,synthetic_history
+H-ACC-012,ACC-H012,Fundación Ficticia de Investigación Tormes [H012],ES,false,synthetic_history
+H-ACC-013,ACC-H013,Universidad Ficticia del Segura [H013],ES,true,synthetic_history
+H-ACC-014,ACC-H014,Institut Fictif de Génomique Marne SAS [H014],FR,false,synthetic_history
+H-ACC-015,ACC-H015,Institut Fictif de Génomique Marne SAS [H015],FR,false,synthetic_history
+H-ACC-016,ACC-H016,Laboratoire Fictif de Génomique Loire SAS [H016],FR,false,synthetic_history
+H-ACC-017,ACC-H017,"Biociencias Ficticias Bidasoa, S.L. [H017]",ES,false,synthetic_history
+H-ACC-018,ACC-H018,"Instituto Ficticio de Neurociencia Sil, S.A. [H018]",ES,false,synthetic_history
+H-ACC-019,ACC-H019,"Centro Ficticio de Biología Computacional Arga, S.L. [H019]",ES,false,synthetic_history
+H-ACC-020,ACC-H020,Biotech Fictive Garonne SARL [H020],FR,false,synthetic_history
+H-ACC-021,ACC-H021,"Centro Ficticio de Bioinformática Duero, S.L. [H021]",ES,false,synthetic_history
+H-ACC-022,ACC-H022,"Laboratorio Ficticio Miño, S.L.U. [H022]",ES,false,synthetic_history
+H-ACC-023,ACC-H023,Recherche Fictive en Biologie Dordogne SAS [H023],FR,false,synthetic_history
+H-ACC-024,ACC-H024,"Laboratorio Ficticio Tajo, S.L. [H024]",ES,false,synthetic_history
+H-ACC-025,ACC-H025,"Análisis Genómico Ficticio Júcar, S.L. [H025]",ES,false,synthetic_history
+H-ACC-026,ACC-H026,"Centro Ficticio de Bioinformática Duero, S.L. [H026]",ES,false,synthetic_history
+H-ACC-027,ACC-H027,"Biocomputación Ficticia Guadalquivir, S.L. [H027]",ES,false,synthetic_history
+H-ACC-028,ACC-H028,"Bioinformática Fictícia Guadiana, Lda. [H028]",PT,false,synthetic_history
+H-ACC-029,ACC-H029,Institut Fictif de Génomique Marne SAS [H029],FR,false,synthetic_history
+H-ACC-030,ACC-H030,"Computação Científica Fictícia Vouga, S.A. [H030]",PT,false,synthetic_history
+H-ACC-031,ACC-H031,Bioanalyse Fictive Moselle SARL [H031],FR,false,synthetic_history
+H-ACC-032,ACC-H032,"Plataforma Ficticia de Genómica Turia, S.L. [H032]",ES,false,synthetic_history
+H-ACC-033,ACC-H033,"Grupo Fictício de Ciências da Vida Cávado, S.A. [H033]",PT,false,synthetic_history
+H-ACC-034,ACC-H034,Recherche Fictive en Biologie Dordogne SAS [H034],FR,false,synthetic_history
+H-ACC-035,ACC-H035,"Centro Fictício de Bioimagem Lima, S.A. [H035]",PT,false,synthetic_history
+H-ACC-036,ACC-H036,Calcul Scientifique Fictif Seine SAS [H036],FR,false,synthetic_history
+H-ACC-037,ACC-H037,"Bioinformática Fictícia Guadiana, Lda. [H037]",PT,false,synthetic_history
+H-ACC-038,ACC-H038,"Laboratorio Ficticio Tajo, S.L. [H038]",ES,false,synthetic_history
+H-ACC-039,ACC-H039,Biotech Fictive Garonne SARL [H039],FR,false,synthetic_history
+H-ACC-040,ACC-H040,"Instituto Fictício de Biologia Mondego, Lda. [H040]",PT,false,synthetic_history
+H-ACC-041,ACC-H041,"Centro Ficticio de Biología Computacional Arga, S.L. [H041]",ES,false,synthetic_history
+H-ACC-042,ACC-H042,Bioanalyse Fictive Moselle SARL [H042],FR,false,synthetic_history
+H-ACC-043,ACC-H043,Bioanalyse Fictive Moselle SARL [H043],FR,false,synthetic_history
+H-ACC-044,ACC-H044,"Centro Ficticio de Biología Computacional Arga, S.L. [H044]",ES,false,synthetic_history
+H-ACC-045,ACC-H045,"Biocomputación Ficticia Guadalquivir, S.L. [H045]",ES,false,synthetic_history
+H-ACC-046,ACC-H046,Laboratoire Fictif de Génomique Loire SAS [H046],FR,false,synthetic_history
+H-ACC-047,ACC-H047,Laboratoire Fictif d'Imagerie Vienne SAS [H047],FR,false,synthetic_history
+H-ACC-048,ACC-H048,"Laboratorio Ficticio de Biofísica Nervión, S.A. [H048]",ES,false,synthetic_history
+H-ACC-049,ACC-H049,"Laboratorio Ficticio Miño, S.L.U. [H049]",ES,false,synthetic_history
+H-ACC-050,ACC-H050,"Genética Ficticia Navia, S.L. [H050]",ES,false,synthetic_history
+H-ACC-051,ACC-H051,Biotech Fictive Garonne SARL [H051],FR,false,synthetic_history
+H-ACC-052,ACC-H052,Calcul Scientifique Fictif Seine SAS [H052],FR,false,synthetic_history
+H-ACC-053,ACC-H053,Universidad Ficticia del Segura [H053],ES,true,synthetic_history
+H-ACC-054,ACC-H054,"Bioinformática Fictícia Guadiana, Lda. [H054]",PT,false,synthetic_history
+H-ACC-055,ACC-H055,"Instituto Ficticio de Neurociencia Sil, S.A. [H055]",ES,false,synthetic_history
+H-ACC-056,ACC-H056,"Laboratorio Ficticio de Biofísica Nervión, S.A. [H056]",ES,false,synthetic_history
+H-ACC-057,ACC-H057,"Centro Fictício de Bioimagem Lima, S.A. [H057]",PT,false,synthetic_history
+H-ACC-058,ACC-H058,Laboratoire Fictif d'Imagerie Vienne SAS [H058],FR,false,synthetic_history
+H-ACC-059,ACC-H059,Bioanalyse Fictive Moselle SARL [H059],FR,false,synthetic_history
+H-ACC-060,ACC-H060,"Plataforma Ficticia de Genómica Turia, S.L. [H060]",ES,false,synthetic_history
+H-ACC-061,ACC-H061,Calcul Scientifique Fictif Seine SAS [H061],FR,false,synthetic_history
+H-ACC-062,ACC-H062,"Centro Ficticio de Biología Computacional Arga, S.L. [H062]",ES,false,synthetic_history
+H-ACC-063,ACC-H063,"Centro Ficticio de Biología Computacional Arga, S.L. [H063]",ES,false,synthetic_history
+H-ACC-064,ACC-H064,"Centro Ficticio de Bioinformática Duero, S.L. [H064]",ES,false,synthetic_history
+H-ACC-065,ACC-H065,"Instituto Ficticio de Neurociencia Sil, S.A. [H065]",ES,false,synthetic_history
+H-ACC-066,ACC-H066,"Laboratorio Ficticio de Biofísica Nervión, S.A. [H066]",ES,false,synthetic_history
+H-ACC-067,ACC-H067,"Instituto Ficticio de Neurociencia Sil, S.A. [H067]",ES,false,synthetic_history
+H-ACC-068,ACC-H068,"Centro Ficticio de Biología Computacional Arga, S.L. [H068]",ES,false,synthetic_history
+H-ACC-069,ACC-H069,"Biociencias Ficticias Bidasoa, S.L. [H069]",ES,false,synthetic_history
+H-ACC-070,ACC-H070,"Bioinformática Fictícia Guadiana, Lda. [H070]",PT,false,synthetic_history
+H-ACC-071,ACC-H071,Biotech Fictive Garonne SARL [H071],FR,false,synthetic_history
+H-ACC-072,ACC-H072,Laboratoire Fictif d'Imagerie Vienne SAS [H072],FR,false,synthetic_history
+H-ACC-073,ACC-H073,Universidad Ficticia del Segura [H073],ES,true,synthetic_history
+H-ACC-074,ACC-H074,"Investigação Fictícia Tejo, S.A. [H074]",PT,false,synthetic_history
+H-ACC-075,ACC-H075,"Investigação Fictícia Tejo, S.A. [H075]",PT,false,synthetic_history
+H-ACC-076,ACC-H076,"Genética Ficticia Navia, S.L. [H076]",ES,false,synthetic_history
+H-ACC-077,ACC-H077,Fundación Ficticia de Investigación Tormes [H077],ES,false,synthetic_history
+H-ACC-078,ACC-H078,"Centro Fictício de Bioimagem Lima, S.A. [H078]",PT,false,synthetic_history
+H-ACC-079,ACC-H079,"Centro Fictício de Bioimagem Lima, S.A. [H079]",PT,false,synthetic_history
+H-ACC-080,ACC-H080,"Instituto Ficticio de Neurociencia Sil, S.A. [H080]",ES,false,synthetic_history
+H-ACC-081,ACC-H081,"Laboratorio Ficticio de Biofísica Nervión, S.A. [H081]",ES,false,synthetic_history
+H-ACC-082,ACC-H082,"Biocomputación Ficticia Guadalquivir, S.L. [H082]",ES,false,synthetic_history
+H-ACC-083,ACC-H083,"Análisis Genómico Ficticio Júcar, S.L. [H083]",ES,false,synthetic_history
+H-ACC-084,ACC-H084,"Laboratorio Ficticio Tajo, S.L. [H084]",ES,false,synthetic_history
+H-ACC-085,ACC-H085,Institut Fictif de Recherche Rhône SAS [H085],FR,false,synthetic_history
+H-ACC-086,ACC-H086,Biotech Fictive Garonne SARL [H086],FR,false,synthetic_history
+H-ACC-087,ACC-H087,Biotech Fictive Garonne SARL [H087],FR,false,synthetic_history
+H-ACC-088,ACC-H088,Laboratoire Fictif d'Imagerie Vienne SAS [H088],FR,false,synthetic_history
+H-ACC-089,ACC-H089,"Centro Fictício de Bioimagem Lima, S.A. [H089]",PT,false,synthetic_history
+H-ACC-090,ACC-H090,"Instituto Ficticio de Neurociencia Sil, S.A. [H090]",ES,false,synthetic_history
+H-ACC-091,ACC-H091,Bioanalyse Fictive Moselle SARL [H091],FR,false,synthetic_history
+H-ACC-092,ACC-H092,"Laboratorio Ficticio de Biofísica Nervión, S.A. [H092]",ES,false,synthetic_history
+H-ACC-093,ACC-H093,"Grupo Fictício de Ciências da Vida Cávado, S.A. [H093]",PT,false,synthetic_history
+H-ACC-094,ACC-H094,"Plataforma Ficticia de Proteómica Ebro, S.A. [H094]",ES,false,synthetic_history
+H-ACC-095,ACC-H095,"Laboratorio Ficticio de Biofísica Nervión, S.A. [H095]",ES,false,synthetic_history
+H-ACC-096,ACC-H096,"Computação Científica Fictícia Vouga, S.A. [H096]",PT,false,synthetic_history
+H-ACC-097,ACC-H097,"Computação Científica Fictícia Vouga, S.A. [H097]",PT,false,synthetic_history
+H-ACC-098,ACC-H098,"Biociencias Ficticias Bidasoa, S.L. [H098]",ES,false,synthetic_history
+H-ACC-099,ACC-H099,Biotech Fictive Garonne SARL [H099],FR,false,synthetic_history
+H-ACC-100,ACC-H100,"Laboratorio Ficticio Tajo, S.L. [H100]",ES,false,synthetic_history
+H-ACC-101,ACC-H101,"Genética Ficticia Navia, S.L. [H101]",ES,false,synthetic_history
+H-ACC-102,ACC-H102,Institut Fictif de Recherche Rhône SAS [H102],FR,false,synthetic_history
+H-ACC-103,ACC-H103,"Centro Ficticio de Biología Computacional Arga, S.L. [H103]",ES,false,synthetic_history
+H-ACC-104,ACC-H104,"Instituto Ficticio de Neurociencia Sil, S.A. [H104]",ES,false,synthetic_history
+H-ACC-105,ACC-H105,"Laboratorio Ficticio Tajo, S.L. [H105]",ES,false,synthetic_history
+H-ACC-106,ACC-H106,"Análisis Genómico Ficticio Júcar, S.L. [H106]",ES,false,synthetic_history
+H-ACC-107,ACC-H107,"Grupo Fictício de Ciências da Vida Cávado, S.A. [H107]",PT,false,synthetic_history
+H-ACC-108,ACC-H108,"Análisis Genómico Ficticio Júcar, S.L. [H108]",ES,false,synthetic_history
+H-ACC-109,ACC-H109,Institut Fictif de Recherche Rhône SAS [H109],FR,false,synthetic_history
+H-ACC-110,ACC-H110,"Instituto Ficticio de Neurociencia Sil, S.A. [H110]",ES,false,synthetic_history
+H-ACC-111,ACC-H111,"Biociencias Ficticias Bidasoa, S.L. [H111]",ES,false,synthetic_history
+H-ACC-112,ACC-H112,"Genética Ficticia Navia, S.L. [H112]",ES,false,synthetic_history
+H-ACC-113,ACC-H113,Institut Fictif de Recherche Rhône SAS [H113],FR,false,synthetic_history
+H-ACC-114,ACC-H114,Bioanalyse Fictive Moselle SARL [H114],FR,false,synthetic_history
+H-ACC-115,ACC-H115,"Plataforma Ficticia de Genómica Turia, S.L. [H115]",ES,false,synthetic_history
+H-ACC-116,ACC-H116,"Investigação Fictícia Tejo, S.A. [H116]",PT,false,synthetic_history
+H-ACC-117,ACC-H117,"Centro Fictício de Genómica Douro, S.A. [H117]",PT,false,synthetic_history
+H-ACC-118,ACC-H118,"Centro Ficticio de Biología Computacional Arga, S.L. [H118]",ES,false,synthetic_history
+H-ACC-119,ACC-H119,"Centro Ficticio de Biología Computacional Arga, S.L. [H119]",ES,false,synthetic_history
+H-ACC-120,ACC-H120,"Biocomputación Ficticia Guadalquivir, S.L. [H120]",ES,false,synthetic_history
+H-ACC-121,ACC-H121,Institut Fictif de Génomique Marne SAS [H121],FR,false,synthetic_history
+H-ACC-122,ACC-H122,"Laboratorio Ficticio Miño, S.L.U. [H122]",ES,false,synthetic_history
+H-ACC-123,ACC-H123,"Laboratorio Ficticio de Biofísica Nervión, S.A. [H123]",ES,false,synthetic_history
+H-ACC-124,ACC-H124,"Centro Ficticio de Biología Computacional Arga, S.L. [H124]",ES,false,synthetic_history
+H-ACC-125,ACC-H125,Laboratoire Fictif de Bioinformatique Allier SAS [H125],FR,false,synthetic_history
+H-ACC-126,ACC-H126,Institut Fictif de Recherche Rhône SAS [H126],FR,false,synthetic_history
+H-ACC-127,ACC-H127,Laboratoire Fictif de Bioinformatique Allier SAS [H127],FR,false,synthetic_history
+H-ACC-128,ACC-H128,Institut Fictif de Génomique Marne SAS [H128],FR,false,synthetic_history
+H-ACC-129,ACC-H129,"Laboratorio Ficticio Miño, S.L.U. [H129]",ES,false,synthetic_history
+H-ACC-130,ACC-H130,Institut Fictif de Recherche Rhône SAS [H130],FR,false,synthetic_history
+H-ACC-131,ACC-H131,"Centro Ficticio de Bioinformática Duero, S.L. [H131]",ES,false,synthetic_history
+H-ACC-132,ACC-H132,Universidad Ficticia del Segura [H132],ES,true,synthetic_history
+H-ACC-133,ACC-H133,Institut Fictif de Génomique Marne SAS [H133],FR,false,synthetic_history
+H-ACC-134,ACC-H134,"Centro Ficticio de Biología Computacional Arga, S.L. [H134]",ES,false,synthetic_history
+H-ACC-135,ACC-H135,"Análisis Genómico Ficticio Júcar, S.L. [H135]",ES,false,synthetic_history
+H-ACC-136,ACC-H136,Universidad Ficticia del Segura [H136],ES,true,synthetic_history
+H-ACC-137,ACC-H137,"Investigação Fictícia Tejo, S.A. [H137]",PT,false,synthetic_history
+H-ACC-138,ACC-H138,"Genética Ficticia Navia, S.L. [H138]",ES,false,synthetic_history
+H-ACC-139,ACC-H139,"Plataforma Ficticia de Genómica Turia, S.L. [H139]",ES,false,synthetic_history
+H-ACC-140,ACC-H140,"Biocomputación Ficticia Guadalquivir, S.L. [H140]",ES,false,synthetic_history
+H-ACC-141,ACC-H141,Laboratoire Fictif d'Imagerie Vienne SAS [H141],FR,false,synthetic_history
+H-ACC-142,ACC-H142,"Plataforma Ficticia de Proteómica Ebro, S.A. [H142]",ES,false,synthetic_history
+H-ACC-143,ACC-H143,"Grupo Fictício de Ciências da Vida Cávado, S.A. [H143]",PT,false,synthetic_history
+H-ACC-144,ACC-H144,Institut Fictif de Recherche Rhône SAS [H144],FR,false,synthetic_history
+H-ACC-145,ACC-H145,Fundación Ficticia de Investigación Tormes [H145],ES,false,synthetic_history
+H-ACC-146,ACC-H146,Laboratoire Fictif de Génomique Loire SAS [H146],FR,false,synthetic_history
+H-ACC-147,ACC-H147,"Instituto Fictício de Biologia Mondego, Lda. [H147]",PT,false,synthetic_history
+H-ACC-148,ACC-H148,"Computação Científica Fictícia Vouga, S.A. [H148]",PT,false,synthetic_history
+H-ACC-149,ACC-H149,Biotech Fictive Garonne SARL [H149],FR,false,synthetic_history
+H-ACC-150,ACC-H150,"Laboratorio Ficticio Tajo, S.L. [H150]",ES,false,synthetic_history
+H-ACC-151,ACC-H151,"Instituto Fictício de Biologia Mondego, Lda. [H151]",PT,false,synthetic_history
+H-ACC-152,ACC-H152,"Centro Fictício de Bioimagem Lima, S.A. [H152]",PT,false,synthetic_history
+H-ACC-153,ACC-H153,Fundación Ficticia de Investigación Tormes [H153],ES,false,synthetic_history
+H-ACC-154,ACC-H154,Bioanalyse Fictive Moselle SARL [H154],FR,false,synthetic_history
+H-ACC-155,ACC-H155,"Centro Fictício de Genómica Douro, S.A. [H155]",PT,false,synthetic_history
+H-ACC-156,ACC-H156,"Biociencias Ficticias Bidasoa, S.L. [H156]",ES,false,synthetic_history
+H-ACC-157,ACC-H157,"Laboratorio Ficticio Tajo, S.L. [H157]",ES,false,synthetic_history
+H-ACC-158,ACC-H158,"Análisis Genómico Ficticio Júcar, S.L. [H158]",ES,false,synthetic_history
+H-ACC-159,ACC-H159,"Instituto Ficticio de Neurociencia Sil, S.A. [H159]",ES,false,synthetic_history
+H-ACC-160,ACC-H160,"Centro Fictício de Bioimagem Lima, S.A. [H160]",PT,false,synthetic_history
+H-ACC-161,ACC-H161,"Plataforma Ficticia de Proteómica Ebro, S.A. [H161]",ES,false,synthetic_history
+H-ACC-162,ACC-H162,"Biociencias Ficticias Bidasoa, S.L. [H162]",ES,false,synthetic_history
+H-ACC-163,ACC-H163,Fundación Ficticia de Investigación Tormes [H163],ES,false,synthetic_history
+H-ACC-164,ACC-H164,"Investigação Fictícia Tejo, S.A. [H164]",PT,false,synthetic_history
+H-ACC-165,ACC-H165,"Computação Científica Fictícia Vouga, S.A. [H165]",PT,false,synthetic_history
+H-ACC-166,ACC-H166,"Genética Ficticia Navia, S.L. [H166]",ES,false,synthetic_history
+H-ACC-167,ACC-H167,"Instituto Ficticio de Neurociencia Sil, S.A. [H167]",ES,false,synthetic_history
+H-ACC-168,ACC-H168,Universidad Ficticia del Segura [H168],ES,true,synthetic_history
+H-ACC-169,ACC-H169,"Laboratorio Ficticio Miño, S.L.U. [H169]",ES,false,synthetic_history
+H-ACC-170,ACC-H170,"Plataforma Ficticia de Genómica Turia, S.L. [H170]",ES,false,synthetic_history
+H-ACC-171,ACC-H171,Laboratoire Fictif de Bioinformatique Allier SAS [H171],FR,false,synthetic_history
+H-ACC-172,ACC-H172,Fundación Ficticia de Investigación Tormes [H172],ES,false,synthetic_history
+H-ACC-173,ACC-H173,"Bioinformática Fictícia Guadiana, Lda. [H173]",PT,false,synthetic_history
+H-ACC-174,ACC-H174,"Grupo Fictício de Ciências da Vida Cávado, S.A. [H174]",PT,false,synthetic_history
+H-ACC-175,ACC-H175,Universidad Ficticia del Segura [H175],ES,true,synthetic_history
+H-ACC-176,ACC-H176,Laboratoire Fictif d'Imagerie Vienne SAS [H176],FR,false,synthetic_history
+H-ACC-177,ACC-H177,Fundación Ficticia de Investigación Tormes [H177],ES,false,synthetic_history
+H-ACC-178,ACC-H178,"Centro Ficticio de Bioinformática Duero, S.L. [H178]",ES,false,synthetic_history
+H-ACC-179,ACC-H179,"Laboratorio Ficticio Miño, S.L.U. [H179]",ES,false,synthetic_history
+H-ACC-180,ACC-H180,"Centro Fictício de Bioimagem Lima, S.A. [H180]",PT,false,synthetic_history
+H-ACC-181,ACC-H181,"Centro Fictício de Bioimagem Lima, S.A. [H181]",PT,false,synthetic_history
+H-ACC-182,ACC-H182,"Computação Científica Fictícia Vouga, S.A. [H182]",PT,false,synthetic_history
+H-ACC-183,ACC-H183,"Instituto Ficticio de Neurociencia Sil, S.A. [H183]",ES,false,synthetic_history
+H-ACC-184,ACC-H184,Biotech Fictive Garonne SARL [H184],FR,false,synthetic_history
+H-ACC-185,ACC-H185,"Análisis Genómico Ficticio Júcar, S.L. [H185]",ES,false,synthetic_history
+H-ACC-186,ACC-H186,Laboratoire Fictif d'Imagerie Vienne SAS [H186],FR,false,synthetic_history
+H-ACC-187,ACC-H187,Bioanalyse Fictive Moselle SARL [H187],FR,false,synthetic_history
+H-ACC-188,ACC-H188,"Plataforma Ficticia de Proteómica Ebro, S.A. [H188]",ES,false,synthetic_history
+H-ACC-189,ACC-H189,"Genética Ficticia Navia, S.L. [H189]",ES,false,synthetic_history
+H-ACC-190,ACC-H190,Institut Fictif de Génomique Marne SAS [H190],FR,false,synthetic_history
+H-ACC-191,ACC-H191,"Centro Ficticio de Bioinformática Duero, S.L. [H191]",ES,false,synthetic_history
+H-ACC-192,ACC-H192,Biotech Fictive Garonne SARL [H192],FR,false,synthetic_history
+H-ACC-193,ACC-H193,"Centro Ficticio de Bioinformática Duero, S.L. [H193]",ES,false,synthetic_history
+H-ACC-194,ACC-H194,"Centro Ficticio de Biología Computacional Arga, S.L. [H194]",ES,false,synthetic_history
+H-ACC-195,ACC-H195,"Investigação Fictícia Tejo, S.A. [H195]",PT,false,synthetic_history
+H-ACC-196,ACC-H196,"Plataforma Ficticia de Proteómica Ebro, S.A. [H196]",ES,false,synthetic_history
+H-ACC-197,ACC-H197,Recherche Fictive en Biologie Dordogne SAS [H197],FR,false,synthetic_history
+H-ACC-198,ACC-H198,Fundación Ficticia de Investigación Tormes [H198],ES,false,synthetic_history

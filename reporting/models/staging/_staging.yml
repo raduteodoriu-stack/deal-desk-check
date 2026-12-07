@@ -1,0 +1,59 @@
+version: 2
+models:
+  - name: stg_opportunities
+    columns:
+      - name: opportunity_id
+        data_tests: [unique, not_null]
+      - name: booking_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Not Ready', 'Checking', 'Review', 'Blocked', 'Sent Back', 'Ready to Book', 'Booked']
+      - name: source
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['salesforce', 'synthetic_history']}
+  - name: stg_quotes
+    columns:
+      - name: quote_id
+        data_tests: [unique, not_null]
+  - name: stg_quote_lines
+    columns:
+      - name: line_id
+        data_tests: [unique, not_null]
+      - name: quote_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_quotes'), field: quote_id}
+  - name: stg_quote_approvals
+    columns:
+      - name: approval_id
+        data_tests: [unique, not_null]
+      - name: role
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['Deal Desk', 'Finance', 'CFO', 'CRO', 'Legal']}
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['Pending', 'Approved', 'Rejected', 'Superseded']}
+  - name: stg_contract_checks
+    columns:
+      - name: check_id
+        data_tests: [unique, not_null]
+      - name: outcome
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['PASS', 'REVIEW', 'BLOCK']}
+      - name: opportunity_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_opportunities'), field: opportunity_id}
+  - name: stg_booking_events
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: opportunity_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stg_opportunities'), field: opportunity_id}

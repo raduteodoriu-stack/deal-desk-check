@@ -1,0 +1,87 @@
+{
+  "seed": 11,
+  "first_day": "2026-01-05",
+  "last_day": "2026-11-30",
+  "quotes_per_month": 18,
+  "quantity_scale": [
+    0.6,
+    1.6
+  ],
+  "step_hours": {
+    "Deal Desk": [
+      4,
+      0.6
+    ],
+    "Finance": [
+      10,
+      0.6
+    ],
+    "CFO": [
+      26,
+      0.5
+    ],
+    "CRO": [
+      12,
+      0.6
+    ],
+    "Legal": [
+      20,
+      0.6
+    ]
+  },
+  "cfo_slot_from": "2026-07-01",
+  "cfo_slot_hours": [
+    11,
+    0.4
+  ],
+  "reject_p": {
+    "Deal Desk": 0.06,
+    "Finance": 0.05,
+    "CFO": 0.08,
+    "CRO": 0.05,
+    "Legal": 0.15
+  },
+  "second_round_reject_p": 0.15,
+  "resubmit_business_hours": [
+    8,
+    24
+  ],
+  "win_p": 0.75,
+  "close_after_days": [
+    3,
+    25
+  ],
+  "first_check": {
+    "standard": {
+      "PASS": 0.65,
+      "REVIEW": 0.24,
+      "BLOCK": 0.11
+    },
+    "non_standard": {
+      "PASS": 0.42,
+      "REVIEW": 0.33,
+      "BLOCK": 0.25
+    }
+  },
+  "check_after_hours": [
+    2,
+    20
+  ],
+  "review_clear_business_days": [
+    1,
+    4
+  ],
+  "block_fix_business_days": [
+    3,
+    10
+  ],
+  "book_after_business_days": [
+    0,
+    3
+  ],
+  "correction_p": 0.05,
+  "correction_after_days": [
+    5,
+    80
+  ]
+}

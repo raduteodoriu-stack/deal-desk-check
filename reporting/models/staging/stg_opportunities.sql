@@ -1,0 +1,22 @@
+select
+    opportunity_id,
+    nullif(deal_id, '')                          as deal_id,
+    account_id,
+    name                                         as opportunity_name,
+    stage,
+    nullif(close_date, '')::date                 as close_date,
+    nullif(booking_status, '')                   as booking_status,
+    nullif(booking_date, '')::date               as booking_date,
+    nullif(queue_entered_at, '')::timestamptz    as queue_entered_at,
+    nullif(booked_by, '')                        as booked_by,
+    nullif(booked_arr, '')::numeric(14, 2)       as booked_arr,
+    nullif(acv, '')::numeric(14, 2)              as acv,
+    nullif(tcv, '')::numeric(14, 2)              as tcv,
+    nullif(concession_value, '')::numeric(14, 2) as concession_value,
+    nullif(term_months, '')::numeric::int        as term_months,
+    nullif(arr_y1, '')::numeric(14, 2)           as arr_y1,
+    nullif(arr_y2, '')::numeric(14, 2)           as arr_y2,
+    nullif(arr_y3, '')::numeric(14, 2)           as arr_y3,
+    nullif(arr_y4, '')::numeric(14, 2)           as arr_y4,
+    source
+from {{ source('raw', 'opportunity') }}

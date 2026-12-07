@@ -19,8 +19,8 @@ DD-005 needs only DD-002 and the DD-003 answer keys, so it can run alongside DD-
 | DD-013 | Portfolio (slim) | MVP | all MVP | 0.5 | "Commercial runbooks, process maps, system documentation" |
 | DD-012 | Claude skills packaging + evals | Post-MVP (first add-on) | 004, 008 | 1 | "Claude skills and plugins" |
 | DD-009 | Orchestration in n8n (after DD-010 and DD-011) | Post-MVP (last) | 005, 008, 010 | 1.5 | "n8n, Workato, or Zapier"; "integrations… test before rollout" |
-| DD-010 | Booking queue & Finance export | Post-MVP (next) | 005, 008 | 1.5 | "Reconcile bookings with Finance"; "build Salesforce reports and dashboards" |
-| DD-011 | Deal desk analytics (dbt + Superset) | Post-MVP | 004, 010 | 1.5 | "Snowflake, dbt, Superset"; "analyse… turn findings into recommendations" |
+| DD-010 | Booking queue & Finance export | Post-MVP (done) | 005, 008 | 1.5 | "Reconcile bookings with Finance"; "build Salesforce reports and dashboards" |
+| DD-011 | Deal desk analytics (dbt + Superset) | Post-MVP (next) | 004, 010 | 1.5 | "Snowflake, dbt, Superset"; "analyse… turn findings into recommendations" |
 | DD-015 | Approval recall | Post-MVP (improvement) | 005 | 0.5 | "Keep approvals moving" |
 
 **MVP total: about 11.5 days.** Post-MVP: about 6 days. Post-MVP order (owner, 2026-12-07): DD-010 → DD-011 → DD-009 (n8n last, as the "make it run itself" step); DD-012 and DD-015 when there is time.
@@ -1088,10 +1088,64 @@ Deferred: not part of the MVP (see DD-001). Card text kept for later.
 **Proves:** "Reconcile bookings with Finance"; "check every closed-won deal against the signed contract before it's booked"; "build Salesforce reports and dashboards"; "Salesforce admin changes: fields, page layouts, validation rules, flows".
 
 ### DD-011 — Analytics
-- [ ] dbt models: stg_quotes, stg_approvals, stg_contract_checks → fct_quotes, fct_approvals, fct_bookings; dim_account, dim_product, dim_date
-- [ ] K-01 to K-08 as dbt models with tests; K-09 to K-11 from the test report
-- [ ] Superset dashboard: one page that passes the 5-second test (turnaround, discount trend, outcome mix, queue age)
-- [ ] One-page findings memo: 3 recommendations with the KPI each one moves
+**Purpose:** measure the deal desk with the K-01 to K-08 KPIs in a warehouse that reconciles to Salesforce, show them on one dashboard page, and turn what they show into three recommendations.
+
+**Story:** the queue and the export (DD-010) run the month, but nobody can yet say whether quotes get through approval faster than last quarter, which approver is the bottleneck, or how often a deal fails its first contract check. Salesforce reports answer "what is waiting now"; they can't do business-hour medians, P90s or trends cleanly. DD-011 copies the deal desk objects into Postgres, models them with dbt (staging → facts → one model per KPI), tests every model, adds the fourth leg of the booking reconciliation, and puts one Superset page on top. Because the org holds only the 15 test deals (all December), a generated 12-month history runs through the same pipeline, clearly labelled.
+
+**Changes to the card (owner approved with DEC-63 to DEC-66):** Purpose and Story added. The reconciliation leg moved here from DD-010: the dbt mart's Σ Booked ARR and Σ TCV = Salesforce aggregate = export = engine, as a fourth column in `reports/booking_recon_<period>.md`, and a dbt test that fails the build when raw and mart differ. Booking Events (DD-010) are a source, so K-07 and K-08 are measurable.
+
+**Decisions** (owner approved DEC-63 A, DEC-64 A, DEC-65 B, DEC-66 A)
+
+**DEC-63. How data gets from Salesforce into Postgres**
+| Option | Trade-offs |
+|---|---|
+| **A. `tools/analytics/extract_sf.py` (SOQL through the sf CLI) → `load_raw.py` → schema `raw`, all text; dbt builds the rest (chosen)** | The usual ELT shape (raw → staging → marts), re-runnable each month, offline tests on replayed queries |
+| B. Hand-exported CSVs as dbt seeds | Simplest, but seeds are for lookup tables and it is a manual step |
+| C. dbt reads the repo JSON, no Salesforce | No org needed, but can't prove Salesforce = reporting |
+
+**DEC-64. Data volume**
+| Option | Trade-offs |
+|---|---|
+| **A. About 200 generated quotes, January to November 2026, through the real DD-004 engine, Postgres only, `source = synthetic_history`; the reconciliation reads Salesforce rows only (chosen)** | Trends and the memo have something to show; routing, ARR and TCV are true rule results; the timing is drawn from stated assumptions with two planted patterns |
+| B. The 15 test deals only | Honest and quick, but no trend |
+| C. Load the history into Salesforce too | One source, but 5 MB Developer Edition storage and every Flow re-runs |
+
+**DEC-65. Dashboard tool**
+| Option | Trade-offs |
+|---|---|
+| A. Metabase | 10-minute setup, but not named in the job description and changes DEC-07 |
+| **B. Superset in Docker, as DEC-07 (chosen)** | Named in the job description ("Snowflake, dbt, Superset"); heavier setup, scripted in `reporting/docker/docker-compose.yml` |
+| C. Static page from dbt | Nothing to install, weakest proof |
+
+**DEC-66. K-08 Days to book**
+| Option | Trade-offs |
+|---|---|
+| **A. From `Queue_Entered_At__c` (the Closed Won stamp) to the booking date; rules v1.7 definition change (chosen)** | Measures the real time in the queue (Close Date is the AE's field and can be edited); the synthetic close dates lie after the bookings, so the old definition went negative |
+| B. Move the synthetic close dates into 2026 | Keeps the definition, but touches DD-003 data |
+| C. Keep it; "n/a" for the Salesforce deals | No change, but K-08 never shows for the org |
+
+**Walkthrough (one month end)**
+1. `extract_sf.py --target-org dd-dev` writes one CSV per object; `load_raw.py` loads them and the history into `raw`.
+2. `dbt build` creates staging views, facts (`fct_quotes`, `fct_approvals`, `fct_bookings`), dims, the K-01 to K-08 models, `kpi_summary`, `booking_queue_now` and `booking_recon`, and runs the tests (keys, accepted values, relationships, business hours pinned to hand-worked cases, K-08 never negative, raw = mart to the cent).
+3. `booking_export.py --period 2026-12 --pg` adds the dbt mart as the fourth column: 5 deals, €310,232.00 Booked ARR and €851,144.00 TCV in Salesforce, file, engine and mart.
+4. Superset shows the page; the memo reads it.
+
+**Acceptance criteria**
+*Pipeline (DEC-63, DEC-64)*
+- [ ] `tools/analytics/extract_sf.py` + `load_raw.py`: eight raw tables (account, product, opportunity, quote, quote_line, quote_approval, contract_check, booking_event) with a `source` column; offline tests on a replayed query
+- [ ] `tools/analytics/gen_history.py`: about 200 quotes, Jan–Nov 2026, from the 30 DD-003 cases through the DD-004 engine; fixed seed, assumptions in the file and `data/analytics/history/assumptions.json`; committed CSVs equal a fresh run (test)
+- [ ] dbt models: stg_* (8) → fct_quotes, fct_approvals, fct_bookings; dim_account, dim_product, dim_date (business days from the rules holidays, seed `es_holidays`)
+*KPIs (DEC-66)*
+- [ ] K-01 to K-08 as dbt models with tests, by month and source, plus `kpi_summary`; K-09 to K-11 stay in `docs/test_report.md`
+- [ ] Rules v1.7: `definitions.queue_entered_at` and `definitions.days_to_book`; DD-002 K-08 row and change log updated; Custom Metadata regenerated
+*Reconciliation*
+- [ ] `kpis.booking_recon` (Salesforce rows only) and the dbt test raw = mart; `booking_export.py --pg` writes the fourth column; December 2026 reconciles four ways
+*Dashboard and memo (DEC-65)*
+- [ ] Postgres + Superset in Docker (`reporting/docker/docker-compose.yml`, secrets only in `.env`); one page that passes the 5-second test (turnaround, approver steps against target, outcome mix, queue age, discount), exported to `reporting/superset/` with a screenshot
+- [ ] One-page findings memo `docs/analytics_memo.md`: 3 recommendations with the KPI each one moves, and what is synthetic
+
+**Est. days:** 1.5.
+**Proves:** "Snowflake, dbt, Superset" (Postgres standing in for Snowflake); "analyse deal desk performance and turn findings into recommendations"; "reconcile bookings with Finance".
 
 ### DD-015 — Approval recall (improvement after the MVP)
 **Purpose:** let the AE take a quote back while it is In Review, so approvers never decide on terms the AE has already withdrawn.

@@ -1,0 +1,423 @@
+event_id,opportunity_id,from_status,to_status,reason_code,check_outcome,booked_arr,event_at,source
+H-BE-002-1,H-OPP-002,Not Ready,Checking,,,25000.00,2026-02-07T08:17:00.000Z,synthetic_history
+H-BE-002-2,H-OPP-002,Checking,Ready to Book,,PASS,25000.00,2026-02-07T21:44:04.000Z,synthetic_history
+H-BE-002-3,H-OPP-002,Ready to Book,Booked,,PASS,25000.00,2026-02-12T08:32:17.000Z,synthetic_history
+H-BE-003-1,H-OPP-003,Not Ready,Checking,,,206000.00,2026-02-04T13:50:00.000Z,synthetic_history
+H-BE-003-2,H-OPP-003,Checking,Ready to Book,,PASS,206000.00,2026-02-04T17:13:52.000Z,synthetic_history
+H-BE-003-3,H-OPP-003,Ready to Book,Booked,,PASS,206000.00,2026-02-10T15:33:14.000Z,synthetic_history
+H-BE-003-4,H-OPP-003,Booked,Review,booking_correction,PASS,206000.00,2026-04-19T15:33:14.000Z,synthetic_history
+H-BE-003-5,H-OPP-003,Review,Booked,,PASS,206000.00,2026-04-22T16:00:00.000Z,synthetic_history
+H-BE-004-1,H-OPP-004,Not Ready,Checking,,,166900.00,2026-02-09T11:45:00.000Z,synthetic_history
+H-BE-004-2,H-OPP-004,Checking,Ready to Book,,PASS,166900.00,2026-02-09T23:29:33.000Z,synthetic_history
+H-BE-004-3,H-OPP-004,Ready to Book,Booked,,PASS,166900.00,2026-02-10T10:28:54.000Z,synthetic_history
+H-BE-005-1,H-OPP-005,Not Ready,Checking,,,129850.00,2026-01-22T09:43:00.000Z,synthetic_history
+H-BE-005-2,H-OPP-005,Checking,Ready to Book,,PASS,129850.00,2026-01-23T01:17:04.000Z,synthetic_history
+H-BE-005-3,H-OPP-005,Ready to Book,Booked,,PASS,129850.00,2026-01-27T13:16:47.000Z,synthetic_history
+H-BE-006-1,H-OPP-006,Not Ready,Checking,,,47500.00,2026-01-22T14:51:00.000Z,synthetic_history
+H-BE-006-2,H-OPP-006,Checking,Review,,REVIEW,47500.00,2026-01-23T09:18:21.000Z,synthetic_history
+H-BE-006-3,H-OPP-006,Review,Ready to Book,approved_post_signature,REVIEW,47500.00,2026-01-29T09:18:21.000Z,synthetic_history
+H-BE-006-4,H-OPP-006,Ready to Book,Booked,,REVIEW,47500.00,2026-02-02T10:59:06.000Z,synthetic_history
+H-BE-009-1,H-OPP-009,Not Ready,Checking,,,33650.00,2026-02-19T15:09:00.000Z,synthetic_history
+H-BE-009-2,H-OPP-009,Checking,Review,,REVIEW,33650.00,2026-02-20T04:23:45.000Z,synthetic_history
+H-BE-009-3,H-OPP-009,Review,Ready to Book,extraction_error,REVIEW,33650.00,2026-02-20T17:00:00.000Z,synthetic_history
+H-BE-009-4,H-OPP-009,Ready to Book,Booked,,REVIEW,33650.00,2026-02-25T14:58:57.000Z,synthetic_history
+H-BE-009-5,H-OPP-009,Booked,Review,booking_correction,REVIEW,33650.00,2026-04-06T14:58:57.000Z,synthetic_history
+H-BE-009-6,H-OPP-009,Review,Booked,,REVIEW,33650.00,2026-04-09T14:58:57.000Z,synthetic_history
+H-BE-010-1,H-OPP-010,Not Ready,Checking,,,29000.00,2026-02-19T11:52:00.000Z,synthetic_history
+H-BE-010-2,H-OPP-010,Checking,Ready to Book,,PASS,29000.00,2026-02-20T03:42:45.000Z,synthetic_history
+H-BE-010-3,H-OPP-010,Ready to Book,Booked,,PASS,29000.00,2026-02-24T09:53:57.000Z,synthetic_history
+H-BE-011-1,H-OPP-011,Not Ready,Checking,,,63523.20,2026-02-18T13:27:00.000Z,synthetic_history
+H-BE-011-2,H-OPP-011,Checking,Review,,REVIEW,63523.20,2026-02-19T08:42:08.000Z,synthetic_history
+H-BE-011-3,H-OPP-011,Review,Ready to Book,customer_amendment_pending,REVIEW,63523.20,2026-02-23T08:42:08.000Z,synthetic_history
+H-BE-011-4,H-OPP-011,Ready to Book,Booked,,REVIEW,63523.20,2026-02-26T10:45:02.000Z,synthetic_history
+H-BE-013-1,H-OPP-013,Not Ready,Checking,,,34721.60,2026-02-16T12:26:00.000Z,synthetic_history
+H-BE-013-2,H-OPP-013,Checking,Ready to Book,,PASS,34721.60,2026-02-17T08:22:33.000Z,synthetic_history
+H-BE-013-3,H-OPP-013,Ready to Book,Booked,,PASS,34721.60,2026-02-18T11:31:26.000Z,synthetic_history
+H-BE-014-1,H-OPP-014,Not Ready,Checking,,,46550.00,2026-02-12T11:52:00.000Z,synthetic_history
+H-BE-014-2,H-OPP-014,Checking,Ready to Book,,PASS,46550.00,2026-02-13T05:50:18.000Z,synthetic_history
+H-BE-014-3,H-OPP-014,Ready to Book,Booked,,PASS,46550.00,2026-02-13T11:00:51.000Z,synthetic_history
+H-BE-015-1,H-OPP-015,Not Ready,Checking,,,62700.00,2026-02-15T09:44:00.000Z,synthetic_history
+H-BE-015-2,H-OPP-015,Checking,Ready to Book,,PASS,62700.00,2026-02-16T03:19:27.000Z,synthetic_history
+H-BE-015-3,H-OPP-015,Ready to Book,Booked,,PASS,62700.00,2026-02-16T09:42:22.000Z,synthetic_history
+H-BE-016-1,H-OPP-016,Not Ready,Checking,,,49664.00,2026-02-07T15:24:00.000Z,synthetic_history
+H-BE-016-2,H-OPP-016,Checking,Ready to Book,,PASS,49664.00,2026-02-08T07:47:50.000Z,synthetic_history
+H-BE-016-3,H-OPP-016,Ready to Book,Booked,,PASS,49664.00,2026-02-10T12:15:53.000Z,synthetic_history
+H-BE-019-1,H-OPP-019,Not Ready,Checking,,,39650.00,2026-02-20T13:52:00.000Z,synthetic_history
+H-BE-019-2,H-OPP-019,Checking,Ready to Book,,PASS,39650.00,2026-02-20T19:51:07.000Z,synthetic_history
+H-BE-019-3,H-OPP-019,Ready to Book,Booked,,PASS,39650.00,2026-02-25T14:38:57.000Z,synthetic_history
+H-BE-020-1,H-OPP-020,Not Ready,Checking,,,65200.00,2026-02-14T11:15:00.000Z,synthetic_history
+H-BE-020-2,H-OPP-020,Checking,Blocked,,BLOCK,65200.00,2026-02-15T04:54:40.000Z,synthetic_history
+H-BE-020-3,H-OPP-020,Blocked,Sent Back,missing_document,BLOCK,65200.00,2026-02-16T10:39:57.000Z,synthetic_history
+H-BE-020-4,H-OPP-020,Sent Back,Checking,,BLOCK,65200.00,2026-02-25T10:39:57.000Z,synthetic_history
+H-BE-020-5,H-OPP-020,Checking,Ready to Book,,PASS,65200.00,2026-02-25T22:58:46.000Z,synthetic_history
+H-BE-020-6,H-OPP-020,Ready to Book,Booked,,PASS,65200.00,2026-02-27T11:17:19.000Z,synthetic_history
+H-BE-021-1,H-OPP-021,Not Ready,Checking,,,165950.00,2026-03-01T15:51:00.000Z,synthetic_history
+H-BE-021-2,H-OPP-021,Checking,Blocked,,BLOCK,165950.00,2026-03-02T10:28:17.000Z,synthetic_history
+H-BE-021-3,H-OPP-021,Blocked,Sent Back,contract_correction_needed,BLOCK,165950.00,2026-03-02T13:26:30.000Z,synthetic_history
+H-BE-021-4,H-OPP-021,Sent Back,Checking,,BLOCK,165950.00,2026-03-12T13:26:30.000Z,synthetic_history
+H-BE-021-5,H-OPP-021,Checking,Ready to Book,,PASS,165950.00,2026-03-12T23:14:52.000Z,synthetic_history
+H-BE-021-6,H-OPP-021,Ready to Book,Booked,,PASS,165950.00,2026-03-18T12:11:59.000Z,synthetic_history
+H-BE-022-1,H-OPP-022,Not Ready,Checking,,,63790.00,2026-03-08T12:31:00.000Z,synthetic_history
+H-BE-022-2,H-OPP-022,Checking,Blocked,,BLOCK,63790.00,2026-03-08T14:56:06.000Z,synthetic_history
+H-BE-022-3,H-OPP-022,Blocked,Sent Back,contract_correction_needed,BLOCK,63790.00,2026-03-09T12:18:25.000Z,synthetic_history
+H-BE-022-4,H-OPP-022,Sent Back,Checking,,BLOCK,63790.00,2026-03-16T12:18:25.000Z,synthetic_history
+H-BE-022-5,H-OPP-022,Checking,Ready to Book,,PASS,63790.00,2026-03-16T23:59:40.000Z,synthetic_history
+H-BE-022-6,H-OPP-022,Ready to Book,Booked,,PASS,63790.00,2026-03-18T12:14:13.000Z,synthetic_history
+H-BE-024-1,H-OPP-024,Not Ready,Checking,,,100550.00,2026-02-16T11:35:00.000Z,synthetic_history
+H-BE-024-2,H-OPP-024,Checking,Review,,REVIEW,100550.00,2026-02-17T02:16:13.000Z,synthetic_history
+H-BE-024-3,H-OPP-024,Review,Ready to Book,extraction_error,REVIEW,100550.00,2026-02-20T17:00:00.000Z,synthetic_history
+H-BE-024-4,H-OPP-024,Ready to Book,Booked,,REVIEW,100550.00,2026-02-23T08:46:06.000Z,synthetic_history
+H-BE-025-1,H-OPP-025,Not Ready,Checking,,,38000.00,2026-03-01T10:55:00.000Z,synthetic_history
+H-BE-025-2,H-OPP-025,Checking,Ready to Book,,PASS,38000.00,2026-03-02T01:15:32.000Z,synthetic_history
+H-BE-025-3,H-OPP-025,Ready to Book,Booked,,PASS,38000.00,2026-03-03T14:25:21.000Z,synthetic_history
+H-BE-028-1,H-OPP-028,Not Ready,Checking,,,92300.00,2026-02-22T08:20:00.000Z,synthetic_history
+H-BE-028-2,H-OPP-028,Checking,Blocked,,BLOCK,92300.00,2026-02-22T13:35:46.000Z,synthetic_history
+H-BE-028-3,H-OPP-028,Blocked,Sent Back,contract_correction_needed,BLOCK,92300.00,2026-02-23T11:52:35.000Z,synthetic_history
+H-BE-028-4,H-OPP-028,Sent Back,Checking,,BLOCK,92300.00,2026-03-03T11:52:35.000Z,synthetic_history
+H-BE-028-5,H-OPP-028,Checking,Ready to Book,,PASS,92300.00,2026-03-04T00:45:51.000Z,synthetic_history
+H-BE-028-6,H-OPP-028,Ready to Book,Booked,,PASS,92300.00,2026-03-04T12:06:01.000Z,synthetic_history
+H-BE-028-7,H-OPP-028,Booked,Review,booking_correction,PASS,92300.00,2026-03-19T12:06:01.000Z,synthetic_history
+H-BE-028-8,H-OPP-028,Review,Booked,,PASS,92300.00,2026-03-24T12:06:01.000Z,synthetic_history
+H-BE-029-1,H-OPP-029,Not Ready,Checking,,,83600.00,2026-03-16T12:18:00.000Z,synthetic_history
+H-BE-029-2,H-OPP-029,Checking,Ready to Book,,PASS,83600.00,2026-03-16T20:26:15.000Z,synthetic_history
+H-BE-029-3,H-OPP-029,Ready to Book,Booked,,PASS,83600.00,2026-03-19T10:14:10.000Z,synthetic_history
+H-BE-030-1,H-OPP-030,Not Ready,Checking,,,431700.00,2026-03-15T08:51:00.000Z,synthetic_history
+H-BE-030-2,H-OPP-030,Checking,Ready to Book,,PASS,431700.00,2026-03-15T17:15:05.000Z,synthetic_history
+H-BE-030-3,H-OPP-030,Ready to Book,Booked,,PASS,431700.00,2026-03-16T09:51:24.000Z,synthetic_history
+H-BE-031-1,H-OPP-031,Not Ready,Checking,,,21000.00,2026-03-18T09:01:00.000Z,synthetic_history
+H-BE-031-2,H-OPP-031,Checking,Blocked,,BLOCK,21000.00,2026-03-19T04:39:29.000Z,synthetic_history
+H-BE-031-3,H-OPP-031,Blocked,Sent Back,contract_correction_needed,BLOCK,21000.00,2026-03-19T09:55:05.000Z,synthetic_history
+H-BE-031-4,H-OPP-031,Sent Back,Checking,,BLOCK,21000.00,2026-03-27T09:55:05.000Z,synthetic_history
+H-BE-031-5,H-OPP-031,Checking,Ready to Book,,PASS,21000.00,2026-03-27T16:32:15.000Z,synthetic_history
+H-BE-031-6,H-OPP-031,Ready to Book,Booked,,PASS,21000.00,2026-04-02T10:34:32.000Z,synthetic_history
+H-BE-032-1,H-OPP-032,Not Ready,Checking,,,80000.00,2026-03-17T08:51:00.000Z,synthetic_history
+H-BE-032-2,H-OPP-032,Checking,Review,,REVIEW,80000.00,2026-03-18T01:25:17.000Z,synthetic_history
+H-BE-032-3,H-OPP-032,Review,Ready to Book,approved_post_signature,REVIEW,80000.00,2026-03-18T17:00:00.000Z,synthetic_history
+H-BE-032-4,H-OPP-032,Ready to Book,Booked,,REVIEW,80000.00,2026-03-20T11:05:13.000Z,synthetic_history
+H-BE-034-1,H-OPP-034,Not Ready,Checking,,,60000.00,2026-03-26T15:55:00.000Z,synthetic_history
+H-BE-034-2,H-OPP-034,Checking,Ready to Book,,PASS,60000.00,2026-03-27T06:48:55.000Z,synthetic_history
+H-BE-034-3,H-OPP-034,Ready to Book,Booked,,PASS,60000.00,2026-03-31T07:12:53.000Z,synthetic_history
+H-BE-036-1,H-OPP-036,Not Ready,Checking,,,160750.00,2026-03-12T08:26:00.000Z,synthetic_history
+H-BE-036-2,H-OPP-036,Checking,Ready to Book,,PASS,160750.00,2026-03-12T13:13:06.000Z,synthetic_history
+H-BE-036-3,H-OPP-036,Ready to Book,Booked,,PASS,160750.00,2026-03-16T16:45:40.000Z,synthetic_history
+H-BE-037-1,H-OPP-037,Not Ready,Checking,,,117000.00,2026-03-17T10:02:00.000Z,synthetic_history
+H-BE-037-2,H-OPP-037,Checking,Review,,REVIEW,117000.00,2026-03-17T21:05:11.000Z,synthetic_history
+H-BE-037-3,H-OPP-037,Review,Ready to Book,approved_post_signature,REVIEW,117000.00,2026-03-20T17:00:00.000Z,synthetic_history
+H-BE-037-4,H-OPP-037,Ready to Book,Booked,,REVIEW,117000.00,2026-03-24T13:03:53.000Z,synthetic_history
+H-BE-038-1,H-OPP-038,Not Ready,Checking,,,142350.00,2026-03-22T08:19:00.000Z,synthetic_history
+H-BE-038-2,H-OPP-038,Checking,Ready to Book,,PASS,142350.00,2026-03-22T20:03:58.000Z,synthetic_history
+H-BE-038-3,H-OPP-038,Ready to Book,Booked,,PASS,142350.00,2026-03-23T14:02:46.000Z,synthetic_history
+H-BE-039-1,H-OPP-039,Not Ready,Checking,,,67100.00,2026-03-23T09:47:00.000Z,synthetic_history
+H-BE-039-2,H-OPP-039,Checking,Ready to Book,,PASS,67100.00,2026-03-23T20:40:57.000Z,synthetic_history
+H-BE-039-3,H-OPP-039,Ready to Book,Booked,,PASS,67100.00,2026-03-25T14:42:30.000Z,synthetic_history
+H-BE-040-1,H-OPP-040,Not Ready,Checking,,,35840.00,2026-03-22T09:17:00.000Z,synthetic_history
+H-BE-040-2,H-OPP-040,Checking,Ready to Book,,PASS,35840.00,2026-03-22T23:02:57.000Z,synthetic_history
+H-BE-040-3,H-OPP-040,Ready to Book,Booked,,PASS,35840.00,2026-03-25T10:19:37.000Z,synthetic_history
+H-BE-041-1,H-OPP-041,Not Ready,Checking,,,43650.00,2026-04-01T14:28:00.000Z,synthetic_history
+H-BE-041-2,H-OPP-041,Checking,Ready to Book,,PASS,43650.00,2026-04-02T02:15:07.000Z,synthetic_history
+H-BE-041-3,H-OPP-041,Ready to Book,Booked,,PASS,43650.00,2026-04-08T11:30:49.000Z,synthetic_history
+H-BE-042-1,H-OPP-042,Not Ready,Checking,,,23000.00,2026-04-06T09:47:00.000Z,synthetic_history
+H-BE-042-2,H-OPP-042,Checking,Ready to Book,,PASS,23000.00,2026-04-06T13:53:46.000Z,synthetic_history
+H-BE-042-3,H-OPP-042,Ready to Book,Booked,,PASS,23000.00,2026-04-10T09:27:01.000Z,synthetic_history
+H-BE-043-1,H-OPP-043,Not Ready,Checking,,,27000.00,2026-04-04T10:05:00.000Z,synthetic_history
+H-BE-043-2,H-OPP-043,Checking,Blocked,,BLOCK,27000.00,2026-04-04T12:31:02.000Z,synthetic_history
+H-BE-043-3,H-OPP-043,Blocked,Sent Back,contract_correction_needed,BLOCK,27000.00,2026-04-06T11:09:53.000Z,synthetic_history
+H-BE-043-4,H-OPP-043,Sent Back,Checking,,BLOCK,27000.00,2026-04-14T11:09:53.000Z,synthetic_history
+H-BE-043-5,H-OPP-043,Checking,Ready to Book,,PASS,27000.00,2026-04-15T02:27:49.000Z,synthetic_history
+H-BE-043-6,H-OPP-043,Ready to Book,Booked,,PASS,27000.00,2026-04-17T13:22:35.000Z,synthetic_history
+H-BE-045-1,H-OPP-045,Not Ready,Checking,,,80800.00,2026-04-05T09:31:00.000Z,synthetic_history
+H-BE-045-2,H-OPP-045,Checking,Blocked,,BLOCK,80800.00,2026-04-05T23:14:18.000Z,synthetic_history
+H-BE-045-3,H-OPP-045,Blocked,Sent Back,contract_correction_needed,BLOCK,80800.00,2026-04-06T08:30:44.000Z,synthetic_history
+H-BE-045-4,H-OPP-045,Sent Back,Checking,,BLOCK,80800.00,2026-04-10T08:30:44.000Z,synthetic_history
+H-BE-045-5,H-OPP-045,Checking,Ready to Book,,PASS,80800.00,2026-04-10T16:32:01.000Z,synthetic_history
+H-BE-045-6,H-OPP-045,Ready to Book,Booked,,PASS,80800.00,2026-04-15T12:53:47.000Z,synthetic_history
+H-BE-046-1,H-OPP-046,Not Ready,Checking,,,26524.00,2026-04-08T10:55:00.000Z,synthetic_history
+H-BE-046-2,H-OPP-046,Checking,Ready to Book,,PASS,26524.00,2026-04-08T18:59:50.000Z,synthetic_history
+H-BE-046-3,H-OPP-046,Ready to Book,Booked,,PASS,26524.00,2026-04-13T12:22:44.000Z,synthetic_history
+H-BE-049-1,H-OPP-049,Not Ready,Checking,,,69500.00,2026-04-23T08:25:00.000Z,synthetic_history
+H-BE-049-2,H-OPP-049,Checking,Ready to Book,,PASS,69500.00,2026-04-23T17:25:28.000Z,synthetic_history
+H-BE-049-3,H-OPP-049,Ready to Book,Booked,,PASS,69500.00,2026-04-28T09:11:32.000Z,synthetic_history
+H-BE-050-1,H-OPP-050,Not Ready,Checking,,,21000.00,2026-04-09T14:45:00.000Z,synthetic_history
+H-BE-050-2,H-OPP-050,Checking,Blocked,,BLOCK,21000.00,2026-04-09T22:22:33.000Z,synthetic_history
+H-BE-050-3,H-OPP-050,Blocked,Sent Back,contract_correction_needed,BLOCK,21000.00,2026-04-10T09:28:34.000Z,synthetic_history
+H-BE-050-4,H-OPP-050,Sent Back,Checking,,BLOCK,21000.00,2026-04-20T09:28:34.000Z,synthetic_history
+H-BE-050-5,H-OPP-050,Checking,Ready to Book,,PASS,21000.00,2026-04-20T22:16:36.000Z,synthetic_history
+H-BE-050-6,H-OPP-050,Ready to Book,Booked,,PASS,21000.00,2026-04-24T11:45:29.000Z,synthetic_history
+H-BE-051-1,H-OPP-051,Not Ready,Checking,,,83250.00,2026-04-07T13:58:00.000Z,synthetic_history
+H-BE-051-2,H-OPP-051,Checking,Ready to Book,,PASS,83250.00,2026-04-08T07:19:39.000Z,synthetic_history
+H-BE-051-3,H-OPP-051,Ready to Book,Booked,,PASS,83250.00,2026-04-13T14:25:37.000Z,synthetic_history
+H-BE-054-1,H-OPP-054,Not Ready,Checking,,,126500.00,2026-05-02T08:17:00.000Z,synthetic_history
+H-BE-054-2,H-OPP-054,Checking,Review,,REVIEW,126500.00,2026-05-02T13:29:33.000Z,synthetic_history
+H-BE-054-3,H-OPP-054,Review,Ready to Book,extraction_error,REVIEW,126500.00,2026-05-05T16:00:00.000Z,synthetic_history
+H-BE-054-4,H-OPP-054,Ready to Book,Booked,,REVIEW,126500.00,2026-05-06T09:48:49.000Z,synthetic_history
+H-BE-057-1,H-OPP-057,Not Ready,Checking,,,114150.00,2026-04-19T11:38:00.000Z,synthetic_history
+H-BE-057-2,H-OPP-057,Checking,Ready to Book,,PASS,114150.00,2026-04-19T22:31:43.000Z,synthetic_history
+H-BE-057-3,H-OPP-057,Ready to Book,Booked,,PASS,114150.00,2026-04-22T09:31:43.000Z,synthetic_history
+H-BE-059-1,H-OPP-059,Not Ready,Checking,,,25000.00,2026-04-13T07:06:00.000Z,synthetic_history
+H-BE-059-2,H-OPP-059,Checking,Blocked,,BLOCK,25000.00,2026-04-13T21:54:42.000Z,synthetic_history
+H-BE-059-3,H-OPP-059,Blocked,Sent Back,opportunity_data_wrong,BLOCK,25000.00,2026-04-14T09:53:59.000Z,synthetic_history
+H-BE-059-4,H-OPP-059,Sent Back,Checking,,BLOCK,25000.00,2026-04-28T09:53:59.000Z,synthetic_history
+H-BE-059-5,H-OPP-059,Checking,Ready to Book,,PASS,25000.00,2026-04-29T01:47:33.000Z,synthetic_history
+H-BE-059-6,H-OPP-059,Ready to Book,Booked,,PASS,25000.00,2026-04-30T14:12:44.000Z,synthetic_history
+H-BE-060-1,H-OPP-060,Not Ready,Checking,,,80000.00,2026-04-18T13:14:00.000Z,synthetic_history
+H-BE-060-2,H-OPP-060,Checking,Ready to Book,,PASS,80000.00,2026-04-18T20:48:29.000Z,synthetic_history
+H-BE-060-3,H-OPP-060,Ready to Book,Booked,,PASS,80000.00,2026-04-22T11:30:08.000Z,synthetic_history
+H-BE-061-1,H-OPP-061,Not Ready,Checking,,,213950.00,2026-04-18T07:16:00.000Z,synthetic_history
+H-BE-061-2,H-OPP-061,Checking,Ready to Book,,PASS,213950.00,2026-04-18T11:30:02.000Z,synthetic_history
+H-BE-061-3,H-OPP-061,Ready to Book,Booked,,PASS,213950.00,2026-04-23T13:10:10.000Z,synthetic_history
+H-BE-063-1,H-OPP-063,Not Ready,Checking,,,39650.00,2026-04-26T13:12:00.000Z,synthetic_history
+H-BE-063-2,H-OPP-063,Checking,Ready to Book,,PASS,39650.00,2026-04-27T03:47:52.000Z,synthetic_history
+H-BE-063-3,H-OPP-063,Ready to Book,Booked,,PASS,39650.00,2026-04-28T12:16:54.000Z,synthetic_history
+H-BE-064-1,H-OPP-064,Not Ready,Checking,,,132700.00,2026-04-22T08:21:00.000Z,synthetic_history
+H-BE-064-2,H-OPP-064,Checking,Ready to Book,,PASS,132700.00,2026-04-22T20:02:56.000Z,synthetic_history
+H-BE-064-3,H-OPP-064,Ready to Book,Booked,,PASS,132700.00,2026-04-27T11:23:09.000Z,synthetic_history
+H-BE-068-1,H-OPP-068,Not Ready,Checking,,,44650.00,2026-05-13T13:37:00.000Z,synthetic_history
+H-BE-068-2,H-OPP-068,Checking,Ready to Book,,PASS,44650.00,2026-05-13T20:01:10.000Z,synthetic_history
+H-BE-068-3,H-OPP-068,Ready to Book,Booked,,PASS,44650.00,2026-05-19T12:34:36.000Z,synthetic_history
+H-BE-071-1,H-OPP-071,Not Ready,Checking,,,83250.00,2026-05-19T14:58:00.000Z,synthetic_history
+H-BE-071-2,H-OPP-071,Checking,Review,,REVIEW,83250.00,2026-05-19T22:09:39.000Z,synthetic_history
+H-BE-071-3,H-OPP-071,Review,Ready to Book,extraction_error,REVIEW,83250.00,2026-05-21T16:00:00.000Z,synthetic_history
+H-BE-071-4,H-OPP-071,Ready to Book,Booked,,REVIEW,83250.00,2026-05-26T13:38:45.000Z,synthetic_history
+H-BE-073-1,H-OPP-073,Not Ready,Checking,,,42672.00,2026-05-29T13:27:00.000Z,synthetic_history
+H-BE-073-2,H-OPP-073,Checking,Review,,REVIEW,42672.00,2026-05-30T04:43:41.000Z,synthetic_history
+H-BE-073-3,H-OPP-073,Review,Ready to Book,customer_amendment_pending,REVIEW,42672.00,2026-06-01T16:00:00.000Z,synthetic_history
+H-BE-073-4,H-OPP-073,Ready to Book,Booked,,REVIEW,42672.00,2026-06-05T10:44:39.000Z,synthetic_history
+H-BE-074-1,H-OPP-074,Not Ready,Checking,,,103350.00,2026-05-23T09:04:00.000Z,synthetic_history
+H-BE-074-2,H-OPP-074,Checking,Ready to Book,,PASS,103350.00,2026-05-23T17:02:39.000Z,synthetic_history
+H-BE-074-3,H-OPP-074,Ready to Book,Booked,,PASS,103350.00,2026-05-25T12:46:22.000Z,synthetic_history
+H-BE-076-1,H-OPP-076,Not Ready,Checking,,,27000.00,2026-05-27T11:26:00.000Z,synthetic_history
+H-BE-076-2,H-OPP-076,Checking,Review,,REVIEW,27000.00,2026-05-28T05:42:37.000Z,synthetic_history
+H-BE-076-3,H-OPP-076,Review,Ready to Book,approved_post_signature,REVIEW,27000.00,2026-05-28T16:00:00.000Z,synthetic_history
+H-BE-076-4,H-OPP-076,Ready to Book,Booked,,REVIEW,27000.00,2026-06-03T12:51:21.000Z,synthetic_history
+H-BE-078-1,H-OPP-078,Not Ready,Checking,,,130300.00,2026-05-20T09:00:00.000Z,synthetic_history
+H-BE-078-2,H-OPP-078,Checking,Blocked,,BLOCK,130300.00,2026-05-21T04:59:13.000Z,synthetic_history
+H-BE-078-3,H-OPP-078,Blocked,Sent Back,opportunity_data_wrong,BLOCK,130300.00,2026-05-21T15:43:54.000Z,synthetic_history
+H-BE-078-4,H-OPP-078,Sent Back,Checking,,BLOCK,130300.00,2026-06-03T15:43:54.000Z,synthetic_history
+H-BE-078-5,H-OPP-078,Checking,Ready to Book,,PASS,130300.00,2026-06-04T03:52:59.000Z,synthetic_history
+H-BE-078-6,H-OPP-078,Ready to Book,Booked,,PASS,130300.00,2026-06-05T08:46:27.000Z,synthetic_history
+H-BE-079-1,H-OPP-079,Not Ready,Checking,,,94200.00,2026-05-14T13:12:00.000Z,synthetic_history
+H-BE-079-2,H-OPP-079,Checking,Ready to Book,,PASS,94200.00,2026-05-14T21:02:44.000Z,synthetic_history
+H-BE-079-3,H-OPP-079,Ready to Book,Booked,,PASS,94200.00,2026-05-15T10:31:34.000Z,synthetic_history
+H-BE-082-1,H-OPP-082,Not Ready,Checking,,,65800.00,2026-05-27T14:58:00.000Z,synthetic_history
+H-BE-082-2,H-OPP-082,Checking,Review,,REVIEW,65800.00,2026-05-28T06:56:39.000Z,synthetic_history
+H-BE-082-3,H-OPP-082,Review,Ready to Book,approved_post_signature,REVIEW,65800.00,2026-05-29T16:00:00.000Z,synthetic_history
+H-BE-082-4,H-OPP-082,Ready to Book,Booked,,REVIEW,65800.00,2026-06-01T08:33:50.000Z,synthetic_history
+H-BE-085-1,H-OPP-085,Not Ready,Checking,,,83000.00,2026-06-01T15:00:00.000Z,synthetic_history
+H-BE-085-2,H-OPP-085,Checking,Review,,REVIEW,83000.00,2026-06-02T00:28:23.000Z,synthetic_history
+H-BE-085-3,H-OPP-085,Review,Ready to Book,policy_exception_cfo,REVIEW,83000.00,2026-06-03T16:00:00.000Z,synthetic_history
+H-BE-085-4,H-OPP-085,Ready to Book,Booked,,REVIEW,83000.00,2026-06-04T12:41:03.000Z,synthetic_history
+H-BE-086-1,H-OPP-086,Not Ready,Checking,,,74700.00,2026-05-31T12:38:00.000Z,synthetic_history
+H-BE-086-2,H-OPP-086,Checking,Ready to Book,,PASS,74700.00,2026-05-31T16:43:01.000Z,synthetic_history
+H-BE-086-3,H-OPP-086,Ready to Book,Booked,,PASS,74700.00,2026-06-02T14:49:01.000Z,synthetic_history
+H-BE-087-1,H-OPP-087,Not Ready,Checking,,,71850.00,2026-06-13T07:39:00.000Z,synthetic_history
+H-BE-087-2,H-OPP-087,Checking,Ready to Book,,PASS,71850.00,2026-06-13T19:09:33.000Z,synthetic_history
+H-BE-087-3,H-OPP-087,Ready to Book,Booked,,PASS,71850.00,2026-06-15T07:03:20.000Z,synthetic_history
+H-BE-089-1,H-OPP-089,Not Ready,Checking,,,92300.00,2026-06-19T14:55:00.000Z,synthetic_history
+H-BE-089-2,H-OPP-089,Checking,Blocked,,BLOCK,92300.00,2026-06-19T18:00:02.000Z,synthetic_history
+H-BE-089-3,H-OPP-089,Blocked,Sent Back,opportunity_data_wrong,BLOCK,92300.00,2026-06-22T12:26:52.000Z,synthetic_history
+H-BE-089-4,H-OPP-089,Sent Back,Checking,,BLOCK,92300.00,2026-07-02T12:26:52.000Z,synthetic_history
+H-BE-089-5,H-OPP-089,Checking,Ready to Book,,PASS,92300.00,2026-07-02T20:13:20.000Z,synthetic_history
+H-BE-089-6,H-OPP-089,Ready to Book,Booked,,PASS,92300.00,2026-07-08T13:15:50.000Z,synthetic_history
+H-BE-091-1,H-OPP-091,Not Ready,Checking,,,28000.00,2026-06-15T11:40:00.000Z,synthetic_history
+H-BE-091-2,H-OPP-091,Checking,Blocked,,BLOCK,28000.00,2026-06-16T03:49:29.000Z,synthetic_history
+H-BE-091-3,H-OPP-091,Blocked,Sent Back,contract_correction_needed,BLOCK,28000.00,2026-06-16T09:53:15.000Z,synthetic_history
+H-BE-091-4,H-OPP-091,Sent Back,Checking,,BLOCK,28000.00,2026-06-24T09:53:15.000Z,synthetic_history
+H-BE-091-5,H-OPP-091,Checking,Ready to Book,,PASS,28000.00,2026-06-25T03:14:05.000Z,synthetic_history
+H-BE-091-6,H-OPP-091,Ready to Book,Booked,,PASS,28000.00,2026-06-30T09:05:26.000Z,synthetic_history
+H-BE-094-1,H-OPP-094,Not Ready,Checking,,,168950.00,2026-06-18T11:38:00.000Z,synthetic_history
+H-BE-094-2,H-OPP-094,Checking,Ready to Book,,PASS,168950.00,2026-06-19T02:37:59.000Z,synthetic_history
+H-BE-094-3,H-OPP-094,Ready to Book,Booked,,PASS,168950.00,2026-06-22T07:25:54.000Z,synthetic_history
+H-BE-096-1,H-OPP-096,Not Ready,Checking,,,364200.00,2026-06-29T10:30:00.000Z,synthetic_history
+H-BE-096-2,H-OPP-096,Checking,Review,,REVIEW,364200.00,2026-06-30T01:04:32.000Z,synthetic_history
+H-BE-096-3,H-OPP-096,Review,Ready to Book,customer_amendment_pending,REVIEW,364200.00,2026-06-30T16:00:00.000Z,synthetic_history
+H-BE-096-4,H-OPP-096,Ready to Book,Booked,,REVIEW,364200.00,2026-07-02T08:09:23.000Z,synthetic_history
+H-BE-099-1,H-OPP-099,Not Ready,Checking,,,59500.00,2026-07-01T14:46:00.000Z,synthetic_history
+H-BE-099-2,H-OPP-099,Checking,Review,,REVIEW,59500.00,2026-07-02T03:23:54.000Z,synthetic_history
+H-BE-099-3,H-OPP-099,Review,Ready to Book,policy_exception_cfo,REVIEW,59500.00,2026-07-07T16:00:00.000Z,synthetic_history
+H-BE-099-4,H-OPP-099,Ready to Book,Booked,,REVIEW,59500.00,2026-07-09T10:02:56.000Z,synthetic_history
+H-BE-102-1,H-OPP-102,Not Ready,Checking,,,72000.00,2026-07-14T07:52:00.000Z,synthetic_history
+H-BE-102-2,H-OPP-102,Checking,Ready to Book,,PASS,72000.00,2026-07-14T12:37:48.000Z,synthetic_history
+H-BE-102-3,H-OPP-102,Ready to Book,Booked,,PASS,72000.00,2026-07-16T13:43:36.000Z,synthetic_history
+H-BE-103-1,H-OPP-103,Not Ready,Checking,,,43650.00,2026-07-04T14:17:00.000Z,synthetic_history
+H-BE-103-2,H-OPP-103,Checking,Review,,REVIEW,43650.00,2026-07-04T22:08:16.000Z,synthetic_history
+H-BE-103-3,H-OPP-103,Review,Ready to Book,approved_post_signature,REVIEW,43650.00,2026-07-06T16:00:00.000Z,synthetic_history
+H-BE-103-4,H-OPP-103,Ready to Book,Booked,,REVIEW,43650.00,2026-07-08T10:54:26.000Z,synthetic_history
+H-BE-105-1,H-OPP-105,Not Ready,Checking,,,106250.00,2026-07-11T08:15:00.000Z,synthetic_history
+H-BE-105-2,H-OPP-105,Checking,Blocked,,BLOCK,106250.00,2026-07-12T01:16:22.000Z,synthetic_history
+H-BE-105-3,H-OPP-105,Blocked,Sent Back,contract_correction_needed,BLOCK,106250.00,2026-07-13T13:42:07.000Z,synthetic_history
+H-BE-105-4,H-OPP-105,Sent Back,Checking,,BLOCK,106250.00,2026-07-24T13:42:07.000Z,synthetic_history
+H-BE-105-5,H-OPP-105,Checking,Ready to Book,,PASS,106250.00,2026-07-25T01:00:18.000Z,synthetic_history
+H-BE-105-6,H-OPP-105,Ready to Book,Booked,,PASS,106250.00,2026-07-29T08:48:30.000Z,synthetic_history
+H-BE-106-1,H-OPP-106,Not Ready,Checking,,,33000.00,2026-06-27T11:07:00.000Z,synthetic_history
+H-BE-106-2,H-OPP-106,Checking,Ready to Book,,PASS,33000.00,2026-06-28T03:40:28.000Z,synthetic_history
+H-BE-106-3,H-OPP-106,Ready to Book,Booked,,PASS,33000.00,2026-07-01T12:17:00.000Z,synthetic_history
+H-BE-109-1,H-OPP-109,Not Ready,Checking,,,60000.00,2026-07-19T10:16:00.000Z,synthetic_history
+H-BE-109-2,H-OPP-109,Checking,Blocked,,BLOCK,60000.00,2026-07-19T17:23:19.000Z,synthetic_history
+H-BE-109-3,H-OPP-109,Blocked,Sent Back,contract_correction_needed,BLOCK,60000.00,2026-07-20T10:14:18.000Z,synthetic_history
+H-BE-109-4,H-OPP-109,Sent Back,Checking,,BLOCK,60000.00,2026-07-31T10:14:18.000Z,synthetic_history
+H-BE-109-5,H-OPP-109,Checking,Ready to Book,,PASS,60000.00,2026-07-31T15:52:22.000Z,synthetic_history
+H-BE-109-6,H-OPP-109,Ready to Book,Booked,,PASS,60000.00,2026-08-04T09:40:43.000Z,synthetic_history
+H-BE-113-1,H-OPP-113,Not Ready,Checking,,,59000.00,2026-07-18T09:46:00.000Z,synthetic_history
+H-BE-113-2,H-OPP-113,Checking,Review,,REVIEW,59000.00,2026-07-18T13:04:03.000Z,synthetic_history
+H-BE-113-3,H-OPP-113,Review,Ready to Book,approved_post_signature,REVIEW,59000.00,2026-07-22T16:00:00.000Z,synthetic_history
+H-BE-113-4,H-OPP-113,Ready to Book,Booked,,REVIEW,59000.00,2026-07-27T11:31:32.000Z,synthetic_history
+H-BE-116-1,H-OPP-116,Not Ready,Checking,,,97650.00,2026-07-20T10:04:00.000Z,synthetic_history
+H-BE-116-2,H-OPP-116,Checking,Ready to Book,,PASS,97650.00,2026-07-20T12:26:47.000Z,synthetic_history
+H-BE-116-3,H-OPP-116,Ready to Book,Booked,,PASS,97650.00,2026-07-21T14:36:17.000Z,synthetic_history
+H-BE-117-1,H-OPP-117,Not Ready,Checking,,,47976.00,2026-07-24T11:40:00.000Z,synthetic_history
+H-BE-117-2,H-OPP-117,Checking,Ready to Book,,PASS,47976.00,2026-07-25T01:22:10.000Z,synthetic_history
+H-BE-117-3,H-OPP-117,Ready to Book,Booked,,PASS,47976.00,2026-07-27T11:59:42.000Z,synthetic_history
+H-BE-118-1,H-OPP-118,Not Ready,Checking,,,39650.00,2026-07-27T07:09:00.000Z,synthetic_history
+H-BE-118-2,H-OPP-118,Checking,Ready to Book,,PASS,39650.00,2026-07-27T22:02:13.000Z,synthetic_history
+H-BE-118-3,H-OPP-118,Ready to Book,Booked,,PASS,39650.00,2026-07-31T12:29:32.000Z,synthetic_history
+H-BE-120-1,H-OPP-120,Not Ready,Checking,,,71800.00,2026-08-07T09:01:00.000Z,synthetic_history
+H-BE-120-2,H-OPP-120,Checking,Ready to Book,,PASS,71800.00,2026-08-07T17:32:11.000Z,synthetic_history
+H-BE-120-3,H-OPP-120,Ready to Book,Booked,,PASS,71800.00,2026-08-11T14:20:22.000Z,synthetic_history
+H-BE-121-1,H-OPP-121,Not Ready,Checking,,,38000.00,2026-08-11T14:14:00.000Z,synthetic_history
+H-BE-121-2,H-OPP-121,Checking,Ready to Book,,PASS,38000.00,2026-08-12T06:07:52.000Z,synthetic_history
+H-BE-121-3,H-OPP-121,Ready to Book,Booked,,PASS,38000.00,2026-08-17T07:19:22.000Z,synthetic_history
+H-BE-122-1,H-OPP-122,Not Ready,Checking,,,74210.00,2026-07-31T13:28:00.000Z,synthetic_history
+H-BE-122-2,H-OPP-122,Checking,Ready to Book,,PASS,74210.00,2026-08-01T01:36:49.000Z,synthetic_history
+H-BE-122-3,H-OPP-122,Ready to Book,Booked,,PASS,74210.00,2026-08-04T11:32:23.000Z,synthetic_history
+H-BE-124-1,H-OPP-124,Not Ready,Checking,,,30650.00,2026-08-11T09:29:00.000Z,synthetic_history
+H-BE-124-2,H-OPP-124,Checking,Ready to Book,,PASS,30650.00,2026-08-11T14:48:25.000Z,synthetic_history
+H-BE-124-3,H-OPP-124,Ready to Book,Booked,,PASS,30650.00,2026-08-12T09:34:53.000Z,synthetic_history
+H-BE-126-1,H-OPP-126,Not Ready,Checking,,,78000.00,2026-08-22T14:57:00.000Z,synthetic_history
+H-BE-126-2,H-OPP-126,Checking,Review,,REVIEW,78000.00,2026-08-22T19:26:51.000Z,synthetic_history
+H-BE-126-3,H-OPP-126,Review,Ready to Book,policy_exception_cfo,REVIEW,78000.00,2026-08-24T16:00:00.000Z,synthetic_history
+H-BE-126-4,H-OPP-126,Ready to Book,Booked,,REVIEW,78000.00,2026-08-26T09:17:17.000Z,synthetic_history
+H-BE-128-1,H-OPP-128,Not Ready,Checking,,,36100.00,2026-08-13T09:38:00.000Z,synthetic_history
+H-BE-128-2,H-OPP-128,Checking,Ready to Book,,PASS,36100.00,2026-08-14T03:17:23.000Z,synthetic_history
+H-BE-128-3,H-OPP-128,Ready to Book,Booked,,PASS,36100.00,2026-08-18T08:47:21.000Z,synthetic_history
+H-BE-129-1,H-OPP-129,Not Ready,Checking,,,69500.00,2026-08-13T14:39:00.000Z,synthetic_history
+H-BE-129-2,H-OPP-129,Checking,Ready to Book,,PASS,69500.00,2026-08-14T01:26:19.000Z,synthetic_history
+H-BE-129-3,H-OPP-129,Ready to Book,Booked,,PASS,69500.00,2026-08-14T08:12:53.000Z,synthetic_history
+H-BE-130-1,H-OPP-130,Not Ready,Checking,,,74000.00,2026-08-20T08:56:00.000Z,synthetic_history
+H-BE-130-2,H-OPP-130,Checking,Ready to Book,,PASS,74000.00,2026-08-20T14:33:11.000Z,synthetic_history
+H-BE-130-3,H-OPP-130,Ready to Book,Booked,,PASS,74000.00,2026-08-25T10:01:28.000Z,synthetic_history
+H-BE-131-1,H-OPP-131,Not Ready,Checking,,,192550.00,2026-08-25T15:00:00.000Z,synthetic_history
+H-BE-131-2,H-OPP-131,Checking,Ready to Book,,PASS,192550.00,2026-08-25T21:29:32.000Z,synthetic_history
+H-BE-131-3,H-OPP-131,Ready to Book,Booked,,PASS,192550.00,2026-08-31T11:34:12.000Z,synthetic_history
+H-BE-132-1,H-OPP-132,Not Ready,Checking,,,34721.60,2026-08-31T07:38:00.000Z,synthetic_history
+H-BE-132-2,H-OPP-132,Checking,Ready to Book,,PASS,34721.60,2026-08-31T10:03:54.000Z,synthetic_history
+H-BE-132-3,H-OPP-132,Ready to Book,Booked,,PASS,34721.60,2026-09-02T10:34:07.000Z,synthetic_history
+H-BE-133-1,H-OPP-133,Not Ready,Checking,,,46550.00,2026-08-31T09:05:00.000Z,synthetic_history
+H-BE-133-2,H-OPP-133,Checking,Review,,REVIEW,46550.00,2026-09-01T00:19:14.000Z,synthetic_history
+H-BE-133-3,H-OPP-133,Review,Ready to Book,extraction_error,REVIEW,46550.00,2026-09-03T16:00:00.000Z,synthetic_history
+H-BE-133-4,H-OPP-133,Ready to Book,Booked,,REVIEW,46550.00,2026-09-04T14:29:20.000Z,synthetic_history
+H-BE-134-1,H-OPP-134,Not Ready,Checking,,,39650.00,2026-09-05T11:55:00.000Z,synthetic_history
+H-BE-134-2,H-OPP-134,Checking,Ready to Book,,PASS,39650.00,2026-09-05T19:44:30.000Z,synthetic_history
+H-BE-134-3,H-OPP-134,Ready to Book,Booked,,PASS,39650.00,2026-09-09T11:02:57.000Z,synthetic_history
+H-BE-135-1,H-OPP-135,Not Ready,Checking,,,33000.00,2026-08-28T12:34:00.000Z,synthetic_history
+H-BE-135-2,H-OPP-135,Checking,Ready to Book,,PASS,33000.00,2026-08-28T16:15:40.000Z,synthetic_history
+H-BE-135-3,H-OPP-135,Ready to Book,Booked,,PASS,33000.00,2026-09-02T08:42:32.000Z,synthetic_history
+H-BE-136-1,H-OPP-136,Not Ready,Checking,,,54097.60,2026-08-27T07:54:00.000Z,synthetic_history
+H-BE-136-2,H-OPP-136,Checking,Ready to Book,,PASS,54097.60,2026-08-27T16:36:37.000Z,synthetic_history
+H-BE-136-3,H-OPP-136,Ready to Book,Booked,,PASS,54097.60,2026-08-31T10:26:45.000Z,synthetic_history
+H-BE-136-4,H-OPP-136,Booked,Review,booking_correction,PASS,54097.60,2026-11-08T10:26:45.000Z,synthetic_history
+H-BE-136-5,H-OPP-136,Review,Booked,,PASS,54097.60,2026-11-09T17:00:00.000Z,synthetic_history
+H-BE-137-1,H-OPP-137,Not Ready,Checking,,,102400.00,2026-08-27T08:29:00.000Z,synthetic_history
+H-BE-137-2,H-OPP-137,Checking,Ready to Book,,PASS,102400.00,2026-08-28T00:03:27.000Z,synthetic_history
+H-BE-137-3,H-OPP-137,Ready to Book,Booked,,PASS,102400.00,2026-08-28T11:37:49.000Z,synthetic_history
+H-BE-138-1,H-OPP-138,Not Ready,Checking,,,28000.00,2026-08-27T12:24:00.000Z,synthetic_history
+H-BE-138-2,H-OPP-138,Checking,Review,,REVIEW,28000.00,2026-08-28T06:47:56.000Z,synthetic_history
+H-BE-138-3,H-OPP-138,Review,Ready to Book,extraction_error,REVIEW,28000.00,2026-08-31T16:00:00.000Z,synthetic_history
+H-BE-138-4,H-OPP-138,Ready to Book,Booked,,REVIEW,28000.00,2026-09-03T14:06:03.000Z,synthetic_history
+H-BE-139-1,H-OPP-139,Not Ready,Checking,,,80000.00,2026-09-11T10:16:00.000Z,synthetic_history
+H-BE-139-2,H-OPP-139,Checking,Review,,REVIEW,80000.00,2026-09-11T19:01:29.000Z,synthetic_history
+H-BE-139-3,H-OPP-139,Review,Ready to Book,approved_post_signature,REVIEW,80000.00,2026-09-14T16:00:00.000Z,synthetic_history
+H-BE-139-4,H-OPP-139,Ready to Book,Booked,,REVIEW,80000.00,2026-09-15T11:13:32.000Z,synthetic_history
+H-BE-140-1,H-OPP-140,Not Ready,Checking,,,76800.00,2026-09-09T10:59:00.000Z,synthetic_history
+H-BE-140-2,H-OPP-140,Checking,Ready to Book,,PASS,76800.00,2026-09-09T17:35:27.000Z,synthetic_history
+H-BE-140-3,H-OPP-140,Ready to Book,Booked,,PASS,76800.00,2026-09-14T08:30:22.000Z,synthetic_history
+H-BE-142-1,H-OPP-142,Not Ready,Checking,,,182250.00,2026-09-13T14:25:00.000Z,synthetic_history
+H-BE-142-2,H-OPP-142,Checking,Ready to Book,,PASS,182250.00,2026-09-13T22:34:49.000Z,synthetic_history
+H-BE-142-3,H-OPP-142,Ready to Book,Booked,,PASS,182250.00,2026-09-16T10:37:57.000Z,synthetic_history
+H-BE-147-1,H-OPP-147,Not Ready,Checking,,,34840.00,2026-10-02T11:10:00.000Z,synthetic_history
+H-BE-147-2,H-OPP-147,Checking,Ready to Book,,PASS,34840.00,2026-10-03T06:56:53.000Z,synthetic_history
+H-BE-147-3,H-OPP-147,Ready to Book,Booked,,PASS,34840.00,2026-10-06T11:15:28.000Z,synthetic_history
+H-BE-149-1,H-OPP-149,Not Ready,Checking,,,73750.00,2026-09-20T09:56:00.000Z,synthetic_history
+H-BE-149-2,H-OPP-149,Checking,Ready to Book,,PASS,73750.00,2026-09-20T18:22:08.000Z,synthetic_history
+H-BE-149-3,H-OPP-149,Ready to Book,Booked,,PASS,73750.00,2026-09-22T07:03:51.000Z,synthetic_history
+H-BE-150-1,H-OPP-150,Not Ready,Checking,,,130000.00,2026-09-17T07:48:00.000Z,synthetic_history
+H-BE-150-2,H-OPP-150,Checking,Ready to Book,,PASS,130000.00,2026-09-17T22:27:54.000Z,synthetic_history
+H-BE-150-3,H-OPP-150,Ready to Book,Booked,,PASS,130000.00,2026-09-21T10:56:25.000Z,synthetic_history
+H-BE-151-1,H-OPP-151,Not Ready,Checking,,,46840.00,2026-10-04T14:58:00.000Z,synthetic_history
+H-BE-151-2,H-OPP-151,Checking,Review,,REVIEW,46840.00,2026-10-04T20:32:37.000Z,synthetic_history
+H-BE-151-3,H-OPP-151,Review,Ready to Book,approved_post_signature,REVIEW,46840.00,2026-10-06T16:00:00.000Z,synthetic_history
+H-BE-151-4,H-OPP-151,Ready to Book,Booked,,REVIEW,46840.00,2026-10-07T09:56:11.000Z,synthetic_history
+H-BE-152-1,H-OPP-152,Not Ready,Checking,,,109400.00,2026-09-17T14:23:00.000Z,synthetic_history
+H-BE-152-2,H-OPP-152,Checking,Ready to Book,,PASS,109400.00,2026-09-17T23:57:17.000Z,synthetic_history
+H-BE-152-3,H-OPP-152,Ready to Book,Booked,,PASS,109400.00,2026-09-22T07:48:59.000Z,synthetic_history
+H-BE-154-1,H-OPP-154,Not Ready,Checking,,,19000.00,2026-10-01T10:05:00.000Z,synthetic_history
+H-BE-154-2,H-OPP-154,Checking,Ready to Book,,PASS,19000.00,2026-10-01T21:11:12.000Z,synthetic_history
+H-BE-154-3,H-OPP-154,Ready to Book,Booked,,PASS,19000.00,2026-10-07T12:22:01.000Z,synthetic_history
+H-BE-155-1,H-OPP-155,Not Ready,Checking,,,83592.00,2026-10-02T12:58:00.000Z,synthetic_history
+H-BE-155-2,H-OPP-155,Checking,Ready to Book,,PASS,83592.00,2026-10-02T16:00:05.000Z,synthetic_history
+H-BE-155-3,H-OPP-155,Ready to Book,Booked,,PASS,83592.00,2026-10-08T12:14:58.000Z,synthetic_history
+H-BE-157-1,H-OPP-157,Not Ready,Checking,,,116700.00,2026-10-22T13:42:00.000Z,synthetic_history
+H-BE-157-2,H-OPP-157,Checking,Review,,REVIEW,116700.00,2026-10-22T20:15:40.000Z,synthetic_history
+H-BE-157-3,H-OPP-157,Review,Ready to Book,extraction_error,REVIEW,116700.00,2026-10-28T17:00:00.000Z,synthetic_history
+H-BE-157-4,H-OPP-157,Ready to Book,Booked,,REVIEW,116700.00,2026-10-29T11:27:54.000Z,synthetic_history
+H-BE-158-1,H-OPP-158,Not Ready,Checking,,,37000.00,2026-10-01T10:31:00.000Z,synthetic_history
+H-BE-158-2,H-OPP-158,Checking,Ready to Book,,PASS,37000.00,2026-10-01T22:07:21.000Z,synthetic_history
+H-BE-158-3,H-OPP-158,Ready to Book,Booked,,PASS,37000.00,2026-10-02T13:12:35.000Z,synthetic_history
+H-BE-160-1,H-OPP-160,Not Ready,Checking,,,99900.00,2026-10-16T08:51:00.000Z,synthetic_history
+H-BE-160-2,H-OPP-160,Checking,Review,,REVIEW,99900.00,2026-10-16T13:54:48.000Z,synthetic_history
+H-BE-160-3,H-OPP-160,Review,Ready to Book,customer_amendment_pending,REVIEW,99900.00,2026-10-22T13:54:48.000Z,synthetic_history
+H-BE-160-4,H-OPP-160,Ready to Book,Booked,,REVIEW,99900.00,2026-10-23T11:23:27.000Z,synthetic_history
+H-BE-161-1,H-OPP-161,Not Ready,Checking,,,203150.00,2026-10-07T13:04:00.000Z,synthetic_history
+H-BE-161-2,H-OPP-161,Checking,Ready to Book,,PASS,203150.00,2026-10-07T20:21:39.000Z,synthetic_history
+H-BE-161-3,H-OPP-161,Ready to Book,Booked,,PASS,203150.00,2026-10-08T10:14:22.000Z,synthetic_history
+H-BE-164-1,H-OPP-164,Not Ready,Checking,,,126150.00,2026-10-14T14:33:00.000Z,synthetic_history
+H-BE-164-2,H-OPP-164,Checking,Ready to Book,,PASS,126150.00,2026-10-14T19:01:54.000Z,synthetic_history
+H-BE-164-3,H-OPP-164,Ready to Book,Booked,,PASS,126150.00,2026-10-15T10:09:20.000Z,synthetic_history
+H-BE-165-1,H-OPP-165,Not Ready,Checking,,,384000.00,2026-10-28T10:45:00.000Z,synthetic_history
+H-BE-165-2,H-OPP-165,Checking,Ready to Book,,PASS,384000.00,2026-10-28T16:45:28.000Z,synthetic_history
+H-BE-165-3,H-OPP-165,Ready to Book,Booked,,PASS,384000.00,2026-10-29T13:27:46.000Z,synthetic_history
+H-BE-166-1,H-OPP-166,Not Ready,Checking,,,28000.00,2026-10-11T10:02:00.000Z,synthetic_history
+H-BE-166-2,H-OPP-166,Checking,Blocked,,BLOCK,28000.00,2026-10-11T18:36:53.000Z,synthetic_history
+H-BE-166-3,H-OPP-166,Blocked,Sent Back,missing_document,BLOCK,28000.00,2026-10-13T13:33:01.000Z,synthetic_history
+H-BE-166-4,H-OPP-166,Sent Back,Checking,,BLOCK,28000.00,2026-10-21T13:33:01.000Z,synthetic_history
+H-BE-166-5,H-OPP-166,Checking,Ready to Book,,PASS,28000.00,2026-10-22T02:30:57.000Z,synthetic_history
+H-BE-166-6,H-OPP-166,Ready to Book,Booked,,PASS,28000.00,2026-10-22T09:31:15.000Z,synthetic_history
+H-BE-169-1,H-OPP-169,Not Ready,Checking,,,64645.00,2026-10-29T09:16:00.000Z,synthetic_history
+H-BE-169-2,H-OPP-169,Checking,Blocked,,BLOCK,64645.00,2026-10-30T01:27:21.000Z,synthetic_history
+H-BE-169-3,H-OPP-169,Blocked,Sent Back,other,BLOCK,64645.00,2026-10-30T11:15:32.000Z,synthetic_history
+H-BE-169-4,H-OPP-169,Sent Back,Checking,,BLOCK,64645.00,2026-11-13T11:15:32.000Z,synthetic_history
+H-BE-169-5,H-OPP-169,Checking,Ready to Book,,PASS,64645.00,2026-11-13T14:07:19.000Z,synthetic_history
+H-BE-169-6,H-OPP-169,Ready to Book,Booked,,PASS,64645.00,2026-11-16T09:32:19.000Z,synthetic_history
+H-BE-173-1,H-OPP-173,Not Ready,Checking,,,120800.00,2026-11-14T13:34:00.000Z,synthetic_history
+H-BE-173-2,H-OPP-173,Checking,Review,,REVIEW,120800.00,2026-11-15T08:10:02.000Z,synthetic_history
+H-BE-173-3,H-OPP-173,Review,Ready to Book,approved_post_signature,REVIEW,120800.00,2026-11-16T17:00:00.000Z,synthetic_history
+H-BE-173-4,H-OPP-173,Ready to Book,Booked,,REVIEW,120800.00,2026-11-18T14:42:50.000Z,synthetic_history
+H-BE-175-1,H-OPP-175,Not Ready,Checking,,,60048.00,2026-11-15T12:13:00.000Z,synthetic_history
+H-BE-175-2,H-OPP-175,Checking,Ready to Book,,PASS,60048.00,2026-11-16T02:37:43.000Z,synthetic_history
+H-BE-175-3,H-OPP-175,Ready to Book,Booked,,PASS,60048.00,2026-11-19T12:05:31.000Z,synthetic_history
+H-BE-178-1,H-OPP-178,Not Ready,Checking,,,141250.00,2026-11-04T11:22:00.000Z,synthetic_history
+H-BE-178-2,H-OPP-178,Checking,Ready to Book,,PASS,141250.00,2026-11-05T01:55:13.000Z,synthetic_history
+H-BE-178-3,H-OPP-178,Ready to Book,Booked,,PASS,141250.00,2026-11-06T13:03:32.000Z,synthetic_history
+H-BE-179-1,H-OPP-179,Not Ready,Checking,,,61790.00,2026-11-09T11:31:00.000Z,synthetic_history
+H-BE-179-2,H-OPP-179,Checking,Blocked,,BLOCK,61790.00,2026-11-09T21:43:14.000Z,synthetic_history
+H-BE-179-3,H-OPP-179,Blocked,Sent Back,contract_correction_needed,BLOCK,61790.00,2026-11-10T09:56:25.000Z,synthetic_history
+H-BE-179-4,H-OPP-179,Sent Back,Checking,,BLOCK,61790.00,2026-11-16T09:56:25.000Z,synthetic_history
+H-BE-179-5,H-OPP-179,Checking,Ready to Book,,PASS,61790.00,2026-11-17T00:10:12.000Z,synthetic_history
+H-BE-179-6,H-OPP-179,Ready to Book,Booked,,PASS,61790.00,2026-11-18T08:16:50.000Z,synthetic_history
+H-BE-180-1,H-OPP-180,Not Ready,Checking,,,96100.00,2026-11-10T09:19:00.000Z,synthetic_history
+H-BE-180-2,H-OPP-180,Checking,Ready to Book,,PASS,96100.00,2026-11-10T14:54:12.000Z,synthetic_history
+H-BE-180-3,H-OPP-180,Ready to Book,Booked,,PASS,96100.00,2026-11-12T15:52:11.000Z,synthetic_history
+H-BE-184-1,H-OPP-184,Not Ready,Checking,,,79450.00,2026-11-26T14:49:00.000Z,synthetic_history
+H-BE-184-2,H-OPP-184,Checking,Review,,REVIEW,79450.00,2026-11-27T02:26:19.000Z,synthetic_history
+H-BE-185-1,H-OPP-185,Not Ready,Checking,,,34000.00,2026-11-22T10:56:00.000Z,synthetic_history
+H-BE-185-2,H-OPP-185,Checking,Review,,REVIEW,34000.00,2026-11-23T05:55:07.000Z,synthetic_history
+H-BE-185-3,H-OPP-185,Review,Ready to Book,extraction_error,REVIEW,34000.00,2026-11-25T17:00:00.000Z,synthetic_history
+H-BE-185-4,H-OPP-185,Ready to Book,Booked,,REVIEW,34000.00,2026-11-30T15:05:03.000Z,synthetic_history
+H-BE-187-1,H-OPP-187,Not Ready,Checking,,,25000.00,2026-11-24T09:12:00.000Z,synthetic_history
+H-BE-187-2,H-OPP-187,Checking,Ready to Book,,PASS,25000.00,2026-11-24T23:11:39.000Z,synthetic_history
+H-BE-187-3,H-OPP-187,Ready to Book,Booked,,PASS,25000.00,2026-11-25T09:07:32.000Z,synthetic_history
+H-BE-190-1,H-OPP-190,Not Ready,Checking,,,66500.00,2026-11-23T13:59:00.000Z,synthetic_history
+H-BE-190-2,H-OPP-190,Checking,Ready to Book,,PASS,66500.00,2026-11-23T18:42:13.000Z,synthetic_history
+H-BE-190-3,H-OPP-190,Ready to Book,Booked,,PASS,66500.00,2026-11-25T14:52:08.000Z,synthetic_history
+H-BE-195-1,H-OPP-195,Not Ready,Checking,,,95750.00,2026-11-23T12:29:00.000Z,synthetic_history
+H-BE-195-2,H-OPP-195,Checking,Review,,REVIEW,95750.00,2026-11-23T23:51:50.000Z,synthetic_history
+H-BE-195-3,H-OPP-195,Review,Ready to Book,extraction_error,REVIEW,95750.00,2026-11-27T17:00:00.000Z,synthetic_history

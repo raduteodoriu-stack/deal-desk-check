@@ -8,13 +8,13 @@ Booked ARR = ARR of contract year 1 at full yearly rate (DD-002). TCV = recurrin
 
 ## Totals
 
-| Figure | Salesforce (aggregate query) | Export file | DD-004 engine (from the quotes) | Match |
-|---|---|---|---|---|
-| Booked deals | 5 | 5 | 5 | ✓ |
-| Σ Booked ARR | €310,232.00 | €310,232.00 | €310,232.00 | ✓ |
-| Σ TCV | €851,144.00 | €851,144.00 | €851,144.00 | ✓ |
+| Figure | Salesforce (aggregate query) | Export file | DD-004 engine (from the quotes) | dbt mart (Postgres) | Match |
+|---|---|---|---|---|---|
+| Booked deals | 5 | 5 | 5 | 5 | ✓ |
+| Σ Booked ARR | €310,232.00 | €310,232.00 | €310,232.00 | €310,232.00 | ✓ |
+| Σ TCV | €851,144.00 | €851,144.00 | €851,144.00 | €851,144.00 | ✓ |
 
-The dbt mart becomes the fourth column in DD-011.
+dbt mart = `kpis.booking_recon` (DD-011), built from the same org data by `extract_sf.py` → `load_raw.py` → `dbt build`; Salesforce rows only, the generated history never enters it.
 
 ## Per deal
 

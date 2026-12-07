@@ -1,0 +1,12 @@
+product_id,sku,name,line_type,family,source
+H-P-PLT-PRO,PLT-PRO,Cloud Pro platform,recurring,platform,synthetic_history
+H-P-PLT-PRO-USER,PLT-PRO-USER,Additional Pro user,recurring,platform,synthetic_history
+H-P-PLT-ENT-CLD,PLT-ENT-CLD,"Enterprise platform, cloud",recurring,platform,synthetic_history
+H-P-PLT-ENT-SH,PLT-ENT-SH,"Enterprise platform, self-hosted",recurring,platform,synthetic_history
+H-P-PLT-ENT-USER,PLT-ENT-USER,Additional Enterprise user,recurring,platform,synthetic_history
+H-P-CMP-CRED,CMP-CRED,Committed compute credits,recurring,credits,synthetic_history
+H-P-CMP-OVG,CMP-OVG,Overage credits,usage,credits,synthetic_history
+H-P-SUP-PREM,SUP-PREM,Premium support (Pro only),recurring,support,synthetic_history
+H-P-SVC-ONB,SVC-ONB,Onboarding package,one_off,services,synthetic_history
+H-P-SVC-TRN,SVC-TRN,Training day,one_off,services,synthetic_history
+H-P-SVC-PS,SVC-PS,Professional services,one_off,services,synthetic_history

@@ -1,0 +1,57 @@
+# DD-011 (DEC-65 B): Postgres for the warehouse + Superset for the dashboard, on your Mac.
+# Secrets come from the repo's .env (git-ignored; see .env.example). From the repo root:
+#   docker compose --env-file .env -f reporting/docker/docker-compose.yml up -d --build
+#   docker compose --env-file .env -f reporting/docker/docker-compose.yml run --rm superset-init   # first time only
+# Superset: http://localhost:8088 (user admin, password SUPERSET_ADMIN_PASSWORD).
+# In Superset, connect the database with host "postgres" (the service name), port 5432.
+name: dealdesk-analytics
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${DD_PG_DB:-dealdesk}
+      POSTGRES_USER: ${DD_PG_USER:-dealdesk}
+      POSTGRES_PASSWORD: ${DD_PG_PASSWORD:?set DD_PG_PASSWORD in .env}
+    ports:
+      - "${DD_PG_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DD_PG_USER:-dealdesk} -d ${DD_PG_DB:-dealdesk}"]
+      interval: 5s
+      retries: 10
+
+  superset:
+    build:   # official image + Postgres driver (the official image ships without drivers)
+      context: .
+      dockerfile: superset.Dockerfile
+      args:
+        SUPERSET_VERSION: ${SUPERSET_VERSION:-6.1.0}
+    image: dealdesk-superset:${SUPERSET_VERSION:-6.1.0}
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?set SUPERSET_SECRET_KEY in .env}
+    ports:
+      - "8088:8088"
+    volumes:
+      - superset_home:/app/superset_home   # Superset's own metadata (SQLite), kept between restarts
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  superset-init:
+    image: dealdesk-superset:${SUPERSET_VERSION:-6.1.0}   # built by the superset service above
+    profiles: ["init"]
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?set SUPERSET_SECRET_KEY in .env}
+      SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD:?set SUPERSET_ADMIN_PASSWORD in .env}
+    volumes:
+      - superset_home:/app/superset_home
+    command: >
+      sh -c "superset db upgrade &&
+      superset fab create-admin --username admin --firstname Deal --lastname Desk --email admin@example.invalid --password \"$$SUPERSET_ADMIN_PASSWORD\" &&
+      superset init"
+
+volumes:
+  pgdata:
+  superset_home:

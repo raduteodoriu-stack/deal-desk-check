@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: raw
+    description: >
+      Loaded by tools/analytics/load_raw.py, all text. source = salesforce (extract_sf.py) or
+      synthetic_history (gen_history.py, DEC-64 A).
+    schema: raw
+    tables:
+      - name: account
+      - name: product
+      - name: opportunity
+      - name: quote
+      - name: quote_line
+      - name: quote_approval
+      - name: contract_check
+      - name: booking_event

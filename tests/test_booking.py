@@ -239,7 +239,7 @@ def test_three_booked_deals_reconcile(tmp_path):
     deals = ["DL-01", "DL-02", "DL-03"]
     code, report = run(tmp_path, sf_rows(deals), sf_agg(deals))
     assert code == 0 and "**Result: RECONCILED**" in report
-    assert "| Σ Booked ARR | €223,852.00 | €223,852.00 | €223,852.00 | ✓ |" in report
+    assert "| Σ Booked ARR | €223,852.00 | €223,852.00 | €223,852.00 | not run | ✓ |" in report
     with (tmp_path / "out" / "booking_export_2026-12.csv").open() as fh:
         rows = list(csv.DictReader(fh))
     assert list(rows[0]) == bx.EXPORT_COLUMNS

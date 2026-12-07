@@ -1,0 +1,14 @@
+# No secrets here: the password comes from DD_PG_PASSWORD (.env, git-ignored).
+# Run from the repo root: dbt build --project-dir reporting --profiles-dir reporting
+dealdesk:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DD_PG_HOST', 'localhost') }}"
+      port: "{{ env_var('DD_PG_PORT', '5432') | int }}"
+      user: "{{ env_var('DD_PG_USER', 'dealdesk') }}"
+      password: "{{ env_var('DD_PG_PASSWORD') }}"
+      dbname: "{{ env_var('DD_PG_DB', 'dealdesk') }}"
+      schema: analytics
+      threads: 4

@@ -1,0 +1,9 @@
+version: 2
+seeds:
+  - name: es_holidays
+    description: Spanish national holidays from rules business_hours.holiday_dates (tools/analytics/rules_to_seeds.py).
+    config:
+      column_types: {holiday_date: date, name: text, rules_version: text}
+    columns:
+      - name: holiday_date
+        data_tests: [unique, not_null]

@@ -1,0 +1,199 @@
+opportunity_id,deal_id,account_id,name,stage,close_date,booking_status,booking_date,queue_entered_at,booked_by,booked_arr,acv,tcv,concession_value,term_months,arr_y1,arr_y2,arr_y3,arr_y4,source
+H-OPP-001,DL-H001,H-ACC-001,"Laboratorio Ficticio Tajo, S.L. 2026-01",Closed Lost,2026-01-25,Not Ready,,,,130950.00,130950.00,261900.00,0.00,24,130950.00,130950.00,,,synthetic_history
+H-OPP-002,DL-H002,H-ACC-002,Bioanalyse Fictive Moselle SARL 2026-01,Closed Won,2026-02-07,Booked,2026-02-12,2026-02-07T08:17:00.000Z,Finance (history),25000.00,25000.00,25000.00,0.00,12,25000.00,,,,synthetic_history
+H-OPP-003,DL-H003,H-ACC-003,"Plataforma Ficticia de Proteómica Ebro, S.A. 2026-01",Closed Won,2026-02-04,Booked,2026-02-10,2026-02-04T13:50:00.000Z,Finance (history),206000.00,271866.67,815600.00,0.00,36,206000.00,282000.00,327600.00,,synthetic_history
+H-OPP-004,DL-H004,H-ACC-004,"Centro Ficticio de Bioinformática Duero, S.L. 2026-01",Closed Won,2026-02-09,Booked,2026-02-10,2026-02-09T11:45:00.000Z,Finance (history),166900.00,221400.00,672200.00,0.00,36,166900.00,225800.00,271500.00,,synthetic_history
+H-OPP-005,DL-H005,H-ACC-005,"Centro Ficticio de Bioinformática Duero, S.L. 2026-01",Closed Won,2026-01-22,Booked,2026-01-27,2026-01-22T09:43:00.000Z,Finance (history),129850.00,166666.67,508000.00,0.00,36,129850.00,169750.00,200400.00,,synthetic_history
+H-OPP-006,DL-H006,H-ACC-006,Institut Fictif de Génomique Marne SAS 2026-01,Closed Won,2026-01-22,Booked,2026-02-02,2026-01-22T14:51:00.000Z,Finance (history),47500.00,47500.00,47500.00,0.00,12,47500.00,,,,synthetic_history
+H-OPP-007,DL-H007,H-ACC-007,"Análisis Genómico Ficticio Júcar, S.L. 2026-01",Closed Lost,2026-01-19,Not Ready,,,,37000.00,37000.00,42760.00,0.00,12,37000.00,,,,synthetic_history
+H-OPP-008,DL-H008,H-ACC-008,Institut Fictif de Recherche Rhône SAS 2026-01,Closed Lost,2026-01-30,Not Ready,,,,82000.00,82000.00,246000.00,0.00,36,82000.00,82000.00,82000.00,,synthetic_history
+H-OPP-009,DL-H009,H-ACC-009,"Centro Ficticio de Biología Computacional Arga, S.L. 2026-01",Closed Won,2026-02-19,Booked,2026-02-25,2026-02-19T15:09:00.000Z,Finance (history),33650.00,33650.00,33650.00,0.00,12,33650.00,,,,synthetic_history
+H-OPP-010,DL-H010,H-ACC-010,"Análisis Genómico Ficticio Júcar, S.L. 2026-01",Closed Won,2026-02-19,Booked,2026-02-24,2026-02-19T11:52:00.000Z,Finance (history),29000.00,29000.00,34760.00,0.00,12,29000.00,,,,synthetic_history
+H-OPP-011,DL-H011,H-ACC-011,Universidad Ficticia del Segura 2026-01,Closed Won,2026-02-18,Booked,2026-02-26,2026-02-18T13:27:00.000Z,Finance (history),63523.20,63523.20,130646.40,0.00,24,63523.20,63523.20,,,synthetic_history
+H-OPP-012,DL-H012,H-ACC-012,Fundación Ficticia de Investigación Tormes 2026-01,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-013,DL-H013,H-ACC-013,Universidad Ficticia del Segura 2026-01,Closed Won,2026-02-16,Booked,2026-02-18,2026-02-16T12:26:00.000Z,Finance (history),34721.60,34721.60,73043.20,0.00,24,34721.60,34721.60,,,synthetic_history
+H-OPP-014,DL-H014,H-ACC-014,Institut Fictif de Génomique Marne SAS 2026-01,Closed Won,2026-02-12,Booked,2026-02-13,2026-02-12T11:52:00.000Z,Finance (history),46550.00,46550.00,46550.00,0.00,12,46550.00,,,,synthetic_history
+H-OPP-015,DL-H015,H-ACC-015,Institut Fictif de Génomique Marne SAS 2026-01,Closed Won,2026-02-15,Booked,2026-02-16,2026-02-15T09:44:00.000Z,Finance (history),62700.00,62700.00,62700.00,0.00,12,62700.00,,,,synthetic_history
+H-OPP-016,DL-H016,H-ACC-016,Laboratoire Fictif de Génomique Loire SAS 2026-01,Closed Won,2026-02-07,Booked,2026-02-10,2026-02-07T15:24:00.000Z,Finance (history),49664.00,49664.00,49664.00,0.00,12,49664.00,,,,synthetic_history
+H-OPP-017,DL-H017,H-ACC-017,"Biociencias Ficticias Bidasoa, S.L. 2026-01",Proposal,,Not Ready,,,,,,,,3,,,,,synthetic_history
+H-OPP-018,DL-H018,H-ACC-018,"Instituto Ficticio de Neurociencia Sil, S.A. 2026-01",Proposal,,Not Ready,,,,,,,,36,,,,,synthetic_history
+H-OPP-019,DL-H019,H-ACC-019,"Centro Ficticio de Biología Computacional Arga, S.L. 2026-02",Closed Won,2026-02-20,Booked,2026-02-25,2026-02-20T13:52:00.000Z,Finance (history),39650.00,39650.00,39650.00,0.00,12,39650.00,,,,synthetic_history
+H-OPP-020,DL-H020,H-ACC-020,Biotech Fictive Garonne SARL 2026-02,Closed Won,2026-02-14,Booked,2026-02-27,2026-02-14T11:15:00.000Z,Finance (history),65200.00,65200.00,65200.00,0.00,12,65200.00,,,,synthetic_history
+H-OPP-021,DL-H021,H-ACC-021,"Centro Ficticio de Bioinformática Duero, S.L. 2026-02",Closed Won,2026-03-01,Booked,2026-03-18,2026-03-01T15:51:00.000Z,Finance (history),165950.00,218933.33,664800.00,0.00,36,165950.00,222950.00,267900.00,,synthetic_history
+H-OPP-022,DL-H022,H-ACC-022,"Laboratorio Ficticio Miño, S.L.U. 2026-02",Closed Won,2026-03-08,Booked,2026-03-18,2026-03-08T12:31:00.000Z,Finance (history),63790.00,63790.00,191370.00,0.00,36,63790.00,63790.00,63790.00,,synthetic_history
+H-OPP-023,DL-H023,H-ACC-023,Recherche Fictive en Biologie Dordogne SAS 2026-02,Closed Lost,2026-02-23,Not Ready,,,,60000.00,60000.00,240000.00,0.00,48,60000.00,60000.00,60000.00,60000.00,synthetic_history
+H-OPP-024,DL-H024,H-ACC-024,"Laboratorio Ficticio Tajo, S.L. 2026-02",Closed Won,2026-02-16,Booked,2026-02-23,2026-02-16T11:35:00.000Z,Finance (history),100550.00,100550.00,201100.00,0.00,24,100550.00,100550.00,,,synthetic_history
+H-OPP-025,DL-H025,H-ACC-025,"Análisis Genómico Ficticio Júcar, S.L. 2026-02",Closed Won,2026-03-01,Booked,2026-03-03,2026-03-01T10:55:00.000Z,Finance (history),38000.00,38000.00,43760.00,0.00,12,38000.00,,,,synthetic_history
+H-OPP-026,DL-H026,H-ACC-026,"Centro Ficticio de Bioinformática Duero, S.L. 2026-02",Closed Lost,2026-02-20,Not Ready,,,,111800.00,139766.67,427300.00,0.00,36,111800.00,142200.00,165300.00,,synthetic_history
+H-OPP-027,DL-H027,H-ACC-027,"Biocomputación Ficticia Guadalquivir, S.L. 2026-02",Closed Lost,2026-02-23,Not Ready,,,,83800.00,75000.00,75000.00,8800.00,12,83800.00,,,,synthetic_history
+H-OPP-028,DL-H028,H-ACC-028,"Bioinformática Fictícia Guadiana, Lda. 2026-02",Closed Won,2026-02-22,Booked,2026-03-04,2026-02-22T08:20:00.000Z,Finance (history),92300.00,92300.00,92300.00,0.00,12,92300.00,,,,synthetic_history
+H-OPP-029,DL-H029,H-ACC-029,Institut Fictif de Génomique Marne SAS 2026-02,Closed Won,2026-03-16,Booked,2026-03-19,2026-03-16T12:18:00.000Z,Finance (history),83600.00,83600.00,83600.00,0.00,12,83600.00,,,,synthetic_history
+H-OPP-030,DL-H030,H-ACC-030,"Computação Científica Fictícia Vouga, S.A. 2026-02",Closed Won,2026-03-15,Booked,2026-03-16,2026-03-15T08:51:00.000Z,Finance (history),431700.00,431700.00,863400.00,43200.00,24,431700.00,431700.00,,,synthetic_history
+H-OPP-031,DL-H031,H-ACC-031,Bioanalyse Fictive Moselle SARL 2026-02,Closed Won,2026-03-18,Booked,2026-04-02,2026-03-18T09:01:00.000Z,Finance (history),21000.00,21000.00,21000.00,0.00,12,21000.00,,,,synthetic_history
+H-OPP-032,DL-H032,H-ACC-032,"Plataforma Ficticia de Genómica Turia, S.L. 2026-02",Closed Won,2026-03-17,Booked,2026-03-20,2026-03-17T08:51:00.000Z,Finance (history),80000.00,80000.00,120000.00,0.00,18,80000.00,80000.00,,,synthetic_history
+H-OPP-033,DL-H033,H-ACC-033,"Grupo Fictício de Ciências da Vida Cávado, S.A. 2026-02",Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-034,DL-H034,H-ACC-034,Recherche Fictive en Biologie Dordogne SAS 2026-02,Closed Won,2026-03-26,Booked,2026-03-31,2026-03-26T15:55:00.000Z,Finance (history),60000.00,60000.00,240000.00,0.00,48,60000.00,60000.00,60000.00,60000.00,synthetic_history
+H-OPP-035,DL-H035,H-ACC-035,"Centro Fictício de Bioimagem Lima, S.A. 2026-02",Closed Lost,2026-03-24,Not Ready,,,,90400.00,90400.00,180800.00,0.00,24,90400.00,90400.00,,,synthetic_history
+H-OPP-036,DL-H036,H-ACC-036,Calcul Scientifique Fictif Seine SAS 2026-02,Closed Won,2026-03-12,Booked,2026-03-16,2026-03-12T08:26:00.000Z,Finance (history),160750.00,160750.00,482250.00,0.00,36,160750.00,160750.00,160750.00,,synthetic_history
+H-OPP-037,DL-H037,H-ACC-037,"Bioinformática Fictícia Guadiana, Lda. 2026-03",Closed Won,2026-03-17,Booked,2026-03-24,2026-03-17T10:02:00.000Z,Finance (history),117000.00,117000.00,117000.00,0.00,12,117000.00,,,,synthetic_history
+H-OPP-038,DL-H038,H-ACC-038,"Laboratorio Ficticio Tajo, S.L. 2026-03",Closed Won,2026-03-22,Booked,2026-03-23,2026-03-22T08:19:00.000Z,Finance (history),142350.00,142350.00,284700.00,0.00,24,142350.00,142350.00,,,synthetic_history
+H-OPP-039,DL-H039,H-ACC-039,Biotech Fictive Garonne SARL 2026-03,Closed Won,2026-03-23,Booked,2026-03-25,2026-03-23T09:47:00.000Z,Finance (history),67100.00,67100.00,67100.00,0.00,12,67100.00,,,,synthetic_history
+H-OPP-040,DL-H040,H-ACC-040,"Instituto Fictício de Biologia Mondego, Lda. 2026-03",Closed Won,2026-03-22,Booked,2026-03-25,2026-03-22T09:17:00.000Z,Finance (history),35840.00,35840.00,35840.00,0.00,12,35840.00,,,,synthetic_history
+H-OPP-041,DL-H041,H-ACC-041,"Centro Ficticio de Biología Computacional Arga, S.L. 2026-03",Closed Won,2026-04-01,Booked,2026-04-08,2026-04-01T14:28:00.000Z,Finance (history),43650.00,43650.00,43650.00,0.00,12,43650.00,,,,synthetic_history
+H-OPP-042,DL-H042,H-ACC-042,Bioanalyse Fictive Moselle SARL 2026-03,Closed Won,2026-04-06,Booked,2026-04-10,2026-04-06T09:47:00.000Z,Finance (history),23000.00,23000.00,23000.00,0.00,12,23000.00,,,,synthetic_history
+H-OPP-043,DL-H043,H-ACC-043,Bioanalyse Fictive Moselle SARL 2026-03,Closed Won,2026-04-04,Booked,2026-04-17,2026-04-04T10:05:00.000Z,Finance (history),27000.00,27000.00,27000.00,0.00,12,27000.00,,,,synthetic_history
+H-OPP-044,DL-H044,H-ACC-044,"Centro Ficticio de Biología Computacional Arga, S.L. 2026-03",Closed Lost,2026-03-30,Not Ready,,,,37650.00,37650.00,37650.00,0.00,12,37650.00,,,,synthetic_history
+H-OPP-045,DL-H045,H-ACC-045,"Biocomputación Ficticia Guadalquivir, S.L. 2026-03",Closed Won,2026-04-05,Booked,2026-04-15,2026-04-05T09:31:00.000Z,Finance (history),80800.00,72000.00,72000.00,8800.00,12,80800.00,,,,synthetic_history
+H-OPP-046,DL-H046,H-ACC-046,Laboratoire Fictif de Génomique Loire SAS 2026-03,Closed Won,2026-04-08,Booked,2026-04-13,2026-04-08T10:55:00.000Z,Finance (history),26524.00,26524.00,26524.00,0.00,12,26524.00,,,,synthetic_history
+H-OPP-047,DL-H047,H-ACC-047,Laboratoire Fictif d'Imagerie Vienne SAS 2026-03,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-048,DL-H048,H-ACC-048,"Laboratorio Ficticio de Biofísica Nervión, S.A. 2026-03",Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-049,DL-H049,H-ACC-049,"Laboratorio Ficticio Miño, S.L.U. 2026-03",Closed Won,2026-04-23,Booked,2026-04-28,2026-04-23T08:25:00.000Z,Finance (history),69500.00,69500.00,208500.00,0.00,36,69500.00,69500.00,69500.00,,synthetic_history
+H-OPP-050,DL-H050,H-ACC-050,"Genética Ficticia Navia, S.L. 2026-03",Closed Won,2026-04-09,Booked,2026-04-24,2026-04-09T14:45:00.000Z,Finance (history),21000.00,21000.00,21000.00,0.00,12,21000.00,,,,synthetic_history
+H-OPP-051,DL-H051,H-ACC-051,Biotech Fictive Garonne SARL 2026-03,Closed Won,2026-04-07,Booked,2026-04-13,2026-04-07T13:58:00.000Z,Finance (history),83250.00,83250.00,83250.00,0.00,12,83250.00,,,,synthetic_history
+H-OPP-052,DL-H052,H-ACC-052,Calcul Scientifique Fictif Seine SAS 2026-03,Closed Lost,2026-04-17,Not Ready,,,,244350.00,244350.00,733050.00,0.00,36,244350.00,244350.00,244350.00,,synthetic_history
+H-OPP-053,DL-H053,H-ACC-053,Universidad Ficticia del Segura 2026-03,Closed Lost,2026-04-17,Not Ready,,,,52097.60,52097.60,107795.20,0.00,24,52097.60,52097.60,,,synthetic_history
+H-OPP-054,DL-H054,H-ACC-054,"Bioinformática Fictícia Guadiana, Lda. 2026-03",Closed Won,2026-05-02,Booked,2026-05-06,2026-05-02T08:17:00.000Z,Finance (history),126500.00,126500.00,126500.00,0.00,12,126500.00,,,,synthetic_history
+H-OPP-055,DL-H055,H-ACC-055,"Instituto Ficticio de Neurociencia Sil, S.A. 2026-04",Proposal,,Not Ready,,,,,,,,36,,,,,synthetic_history
+H-OPP-056,DL-H056,H-ACC-056,"Laboratorio Ficticio de Biofísica Nervión, S.A. 2026-04",Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-057,DL-H057,H-ACC-057,"Centro Fictício de Bioimagem Lima, S.A. 2026-04",Closed Won,2026-04-19,Booked,2026-04-22,2026-04-19T11:38:00.000Z,Finance (history),114150.00,114150.00,228300.00,0.00,24,114150.00,114150.00,,,synthetic_history
+H-OPP-058,DL-H058,H-ACC-058,Laboratoire Fictif d'Imagerie Vienne SAS 2026-04,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-059,DL-H059,H-ACC-059,Bioanalyse Fictive Moselle SARL 2026-04,Closed Won,2026-04-13,Booked,2026-04-30,2026-04-13T07:06:00.000Z,Finance (history),25000.00,25000.00,25000.00,0.00,12,25000.00,,,,synthetic_history
+H-OPP-060,DL-H060,H-ACC-060,"Plataforma Ficticia de Genómica Turia, S.L. 2026-04",Closed Won,2026-04-18,Booked,2026-04-22,2026-04-18T13:14:00.000Z,Finance (history),80000.00,80000.00,120000.00,0.00,18,80000.00,80000.00,,,synthetic_history
+H-OPP-061,DL-H061,H-ACC-061,Calcul Scientifique Fictif Seine SAS 2026-04,Closed Won,2026-04-18,Booked,2026-04-23,2026-04-18T07:16:00.000Z,Finance (history),213950.00,213950.00,641850.00,0.00,36,213950.00,213950.00,213950.00,,synthetic_history
+H-OPP-062,DL-H062,H-ACC-062,"Centro Ficticio de Biología Computacional Arga, S.L. 2026-04",Closed Lost,2026-04-16,Not Ready,,,,34650.00,34650.00,34650.00,0.00,12,34650.00,,,,synthetic_history
+H-OPP-063,DL-H063,H-ACC-063,"Centro Ficticio de Biología Computacional Arga, S.L. 2026-04",Closed Won,2026-04-26,Booked,2026-04-28,2026-04-26T13:12:00.000Z,Finance (history),39650.00,39650.00,39650.00,0.00,12,39650.00,,,,synthetic_history
+H-OPP-064,DL-H064,H-ACC-064,"Centro Ficticio de Bioinformática Duero, S.L. 2026-04",Closed Won,2026-04-22,Booked,2026-04-27,2026-04-22T08:21:00.000Z,Finance (history),132700.00,170683.33,520050.00,0.00,36,132700.00,173550.00,205800.00,,synthetic_history
+H-OPP-065,DL-H065,H-ACC-065,"Instituto Ficticio de Neurociencia Sil, S.A. 2026-04",Proposal,,Not Ready,,,,,,,,36,,,,,synthetic_history
+H-OPP-066,DL-H066,H-ACC-066,"Laboratorio Ficticio de Biofísica Nervión, S.A. 2026-04",Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-067,DL-H067,H-ACC-067,"Instituto Ficticio de Neurociencia Sil, S.A. 2026-04",Proposal,,Not Ready,,,,,,,,36,,,,,synthetic_history
+H-OPP-068,DL-H068,H-ACC-068,"Centro Ficticio de Biología Computacional Arga, S.L. 2026-04",Closed Won,2026-05-13,Booked,2026-05-19,2026-05-13T13:37:00.000Z,Finance (history),44650.00,44650.00,44650.00,0.00,12,44650.00,,,,synthetic_history
+H-OPP-069,DL-H069,H-ACC-069,"Biociencias Ficticias Bidasoa, S.L. 2026-04",Proposal,,Not Ready,,,,,,,,3,,,,,synthetic_history
+H-OPP-070,DL-H070,H-ACC-070,"Bioinformática Fictícia Guadiana, Lda. 2026-04",Closed Lost,2026-05-24,Not Ready,,,,130300.00,130300.00,130300.00,0.00,12,130300.00,,,,synthetic_history
+H-OPP-071,DL-H071,H-ACC-071,Biotech Fictive Garonne SARL 2026-04,Closed Won,2026-05-19,Booked,2026-05-26,2026-05-19T14:58:00.000Z,Finance (history),83250.00,83250.00,83250.00,0.00,12,83250.00,,,,synthetic_history
+H-OPP-072,DL-H072,H-ACC-072,Laboratoire Fictif d'Imagerie Vienne SAS 2026-04,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-073,DL-H073,H-ACC-073,Universidad Ficticia del Segura 2026-05,Closed Won,2026-05-29,Booked,2026-06-05,2026-05-29T13:27:00.000Z,Finance (history),42672.00,42672.00,88944.00,0.00,24,42672.00,42672.00,,,synthetic_history
+H-OPP-074,DL-H074,H-ACC-074,"Investigação Fictícia Tejo, S.A. 2026-05",Closed Won,2026-05-23,Booked,2026-05-25,2026-05-23T09:04:00.000Z,Finance (history),103350.00,103350.00,206700.00,0.00,24,103350.00,103350.00,,,synthetic_history
+H-OPP-075,DL-H075,H-ACC-075,"Investigação Fictícia Tejo, S.A. 2026-05",Closed Lost,2026-05-28,Not Ready,,,,167950.00,167950.00,335900.00,0.00,24,167950.00,167950.00,,,synthetic_history
+H-OPP-076,DL-H076,H-ACC-076,"Genética Ficticia Navia, S.L. 2026-05",Closed Won,2026-05-27,Booked,2026-06-03,2026-05-27T11:26:00.000Z,Finance (history),27000.00,27000.00,27000.00,0.00,12,27000.00,,,,synthetic_history
+H-OPP-077,DL-H077,H-ACC-077,Fundación Ficticia de Investigación Tormes 2026-05,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-078,DL-H078,H-ACC-078,"Centro Fictício de Bioimagem Lima, S.A. 2026-05",Closed Won,2026-05-20,Booked,2026-06-05,2026-05-20T09:00:00.000Z,Finance (history),130300.00,130300.00,260600.00,0.00,24,130300.00,130300.00,,,synthetic_history
+H-OPP-079,DL-H079,H-ACC-079,"Centro Fictício de Bioimagem Lima, S.A. 2026-05",Closed Won,2026-05-14,Booked,2026-05-15,2026-05-14T13:12:00.000Z,Finance (history),94200.00,94200.00,188400.00,0.00,24,94200.00,94200.00,,,synthetic_history
+H-OPP-080,DL-H080,H-ACC-080,"Instituto Ficticio de Neurociencia Sil, S.A. 2026-05",Proposal,,Not Ready,,,,,,,,36,,,,,synthetic_history
+H-OPP-081,DL-H081,H-ACC-081,"Laboratorio Ficticio de Biofísica Nervión, S.A. 2026-05",Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-082,DL-H082,H-ACC-082,"Biocomputación Ficticia Guadalquivir, S.L. 2026-05",Closed Won,2026-05-27,Booked,2026-06-01,2026-05-27T14:58:00.000Z,Finance (history),65800.00,57000.00,57000.00,8800.00,12,65800.00,,,,synthetic_history
+H-OPP-083,DL-H083,H-ACC-083,"Análisis Genómico Ficticio Júcar, S.L. 2026-05",Closed Lost,2026-06-09,Not Ready,,,,37000.00,37000.00,42760.00,0.00,12,37000.00,,,,synthetic_history
+H-OPP-084,DL-H084,H-ACC-084,"Laboratorio Ficticio Tajo, S.L. 2026-05",Closed Lost,2026-06-01,Not Ready,,,,118600.00,118600.00,237200.00,0.00,24,118600.00,118600.00,,,synthetic_history
+H-OPP-085,DL-H085,H-ACC-085,Institut Fictif de Recherche Rhône SAS 2026-05,Closed Won,2026-06-01,Booked,2026-06-04,2026-06-01T15:00:00.000Z,Finance (history),83000.00,83000.00,249000.00,0.00,36,83000.00,83000.00,83000.00,,synthetic_history
+H-OPP-086,DL-H086,H-ACC-086,Biotech Fictive Garonne SARL 2026-05,Closed Won,2026-05-31,Booked,2026-06-02,2026-05-31T12:38:00.000Z,Finance (history),74700.00,74700.00,74700.00,0.00,12,74700.00,,,,synthetic_history
+H-OPP-087,DL-H087,H-ACC-087,Biotech Fictive Garonne SARL 2026-05,Closed Won,2026-06-13,Booked,2026-06-15,2026-06-13T07:39:00.000Z,Finance (history),71850.00,71850.00,71850.00,0.00,12,71850.00,,,,synthetic_history
+H-OPP-088,DL-H088,H-ACC-088,Laboratoire Fictif d'Imagerie Vienne SAS 2026-05,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-089,DL-H089,H-ACC-089,"Centro Fictício de Bioimagem Lima, S.A. 2026-05",Closed Won,2026-06-19,Booked,2026-07-08,2026-06-19T14:55:00.000Z,Finance (history),92300.00,92300.00,184600.00,0.00,24,92300.00,92300.00,,,synthetic_history
+H-OPP-090,DL-H090,H-ACC-090,"Instituto Ficticio de Neurociencia Sil, S.A. 2026-05",Proposal,,Not Ready,,,,,,,,36,,,,,synthetic_history
+H-OPP-091,DL-H091,H-ACC-091,Bioanalyse Fictive Moselle SARL 2026-06,Closed Won,2026-06-15,Booked,2026-06-30,2026-06-15T11:40:00.000Z,Finance (history),28000.00,28000.00,28000.00,0.00,12,28000.00,,,,synthetic_history
+H-OPP-092,DL-H092,H-ACC-092,"Laboratorio Ficticio de Biofísica Nervión, S.A. 2026-06",Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-093,DL-H093,H-ACC-093,"Grupo Fictício de Ciências da Vida Cávado, S.A. 2026-06",Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-094,DL-H094,H-ACC-094,"Plataforma Ficticia de Proteómica Ebro, S.A. 2026-06",Closed Won,2026-06-18,Booked,2026-06-22,2026-06-18T11:38:00.000Z,Finance (history),168950.00,218603.33,655810.00,0.00,36,168950.00,225950.00,260910.00,,synthetic_history
+H-OPP-095,DL-H095,H-ACC-095,"Laboratorio Ficticio de Biofísica Nervión, S.A. 2026-06",Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-096,DL-H096,H-ACC-096,"Computação Científica Fictícia Vouga, S.A. 2026-06",Closed Won,2026-06-29,Booked,2026-07-02,2026-06-29T10:30:00.000Z,Finance (history),364200.00,364200.00,728400.00,43200.00,24,364200.00,364200.00,,,synthetic_history
+H-OPP-097,DL-H097,H-ACC-097,"Computação Científica Fictícia Vouga, S.A. 2026-06",Closed Lost,2026-07-01,Not Ready,,,,488400.00,488400.00,976800.00,43200.00,24,488400.00,488400.00,,,synthetic_history
+H-OPP-098,DL-H098,H-ACC-098,"Biociencias Ficticias Bidasoa, S.L. 2026-06",Proposal,,Not Ready,,,,,,,,3,,,,,synthetic_history
+H-OPP-099,DL-H099,H-ACC-099,Biotech Fictive Garonne SARL 2026-06,Closed Won,2026-07-01,Booked,2026-07-09,2026-07-01T14:46:00.000Z,Finance (history),59500.00,59500.00,59500.00,0.00,12,59500.00,,,,synthetic_history
+H-OPP-100,DL-H100,H-ACC-100,"Laboratorio Ficticio Tajo, S.L. 2026-06",Closed Lost,2026-07-06,Not Ready,,,,111950.00,111950.00,223900.00,0.00,24,111950.00,111950.00,,,synthetic_history
+H-OPP-101,DL-H101,H-ACC-101,"Genética Ficticia Navia, S.L. 2026-06",Proposal,,Not Ready,,,,22000.00,22000.00,22000.00,0.00,12,22000.00,,,,synthetic_history
+H-OPP-102,DL-H102,H-ACC-102,Institut Fictif de Recherche Rhône SAS 2026-06,Closed Won,2026-07-14,Booked,2026-07-16,2026-07-14T07:52:00.000Z,Finance (history),72000.00,72000.00,216000.00,0.00,36,72000.00,72000.00,72000.00,,synthetic_history
+H-OPP-103,DL-H103,H-ACC-103,"Centro Ficticio de Biología Computacional Arga, S.L. 2026-06",Closed Won,2026-07-04,Booked,2026-07-08,2026-07-04T14:17:00.000Z,Finance (history),43650.00,43650.00,43650.00,0.00,12,43650.00,,,,synthetic_history
+H-OPP-104,DL-H104,H-ACC-104,"Instituto Ficticio de Neurociencia Sil, S.A. 2026-06",Proposal,,Not Ready,,,,,,,,36,,,,,synthetic_history
+H-OPP-105,DL-H105,H-ACC-105,"Laboratorio Ficticio Tajo, S.L. 2026-06",Closed Won,2026-07-11,Booked,2026-07-29,2026-07-11T08:15:00.000Z,Finance (history),106250.00,106250.00,212500.00,0.00,24,106250.00,106250.00,,,synthetic_history
+H-OPP-106,DL-H106,H-ACC-106,"Análisis Genómico Ficticio Júcar, S.L. 2026-06",Closed Won,2026-06-27,Booked,2026-07-01,2026-06-27T11:07:00.000Z,Finance (history),33000.00,33000.00,38760.00,0.00,12,33000.00,,,,synthetic_history
+H-OPP-107,DL-H107,H-ACC-107,"Grupo Fictício de Ciências da Vida Cávado, S.A. 2026-06",Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-108,DL-H108,H-ACC-108,"Análisis Genómico Ficticio Júcar, S.L. 2026-06",Closed Lost,2026-07-11,Not Ready,,,,34000.00,34000.00,39760.00,0.00,12,34000.00,,,,synthetic_history
+H-OPP-109,DL-H109,H-ACC-109,Institut Fictif de Recherche Rhône SAS 2026-07,Closed Won,2026-07-19,Booked,2026-08-04,2026-07-19T10:16:00.000Z,Finance (history),60000.00,60000.00,180000.00,0.00,36,60000.00,60000.00,60000.00,,synthetic_history
+H-OPP-110,DL-H110,H-ACC-110,"Instituto Ficticio de Neurociencia Sil, S.A. 2026-07",Proposal,,Not Ready,,,,,,,,36,,,,,synthetic_history
+H-OPP-111,DL-H111,H-ACC-111,"Biociencias Ficticias Bidasoa, S.L. 2026-07",Proposal,,Not Ready,,,,,,,,3,,,,,synthetic_history
+H-OPP-112,DL-H112,H-ACC-112,"Genética Ficticia Navia, S.L. 2026-07",Closed Lost,2026-07-12,Not Ready,,,,24000.00,24000.00,24000.00,0.00,12,24000.00,,,,synthetic_history
+H-OPP-113,DL-H113,H-ACC-113,Institut Fictif de Recherche Rhône SAS 2026-07,Closed Won,2026-07-18,Booked,2026-07-27,2026-07-18T09:46:00.000Z,Finance (history),59000.00,59000.00,177000.00,0.00,36,59000.00,59000.00,59000.00,,synthetic_history
+H-OPP-114,DL-H114,H-ACC-114,Bioanalyse Fictive Moselle SARL 2026-07,Closed Lost,2026-07-17,Not Ready,,,,27000.00,27000.00,27000.00,0.00,12,27000.00,,,,synthetic_history
+H-OPP-115,DL-H115,H-ACC-115,"Plataforma Ficticia de Genómica Turia, S.L. 2026-07",Closed Lost,2026-07-25,Not Ready,,,,73000.00,72666.67,109000.00,0.00,18,73000.00,72000.00,,,synthetic_history
+H-OPP-116,DL-H116,H-ACC-116,"Investigação Fictícia Tejo, S.A. 2026-07",Closed Won,2026-07-20,Booked,2026-07-21,2026-07-20T10:04:00.000Z,Finance (history),97650.00,97650.00,195300.00,0.00,24,97650.00,97650.00,,,synthetic_history
+H-OPP-117,DL-H117,H-ACC-117,"Centro Fictício de Genómica Douro, S.A. 2026-07",Closed Won,2026-07-24,Booked,2026-07-27,2026-07-24T11:40:00.000Z,Finance (history),47976.00,47976.00,95952.00,0.00,24,47976.00,47976.00,,,synthetic_history
+H-OPP-118,DL-H118,H-ACC-118,"Centro Ficticio de Biología Computacional Arga, S.L. 2026-07",Closed Won,2026-07-27,Booked,2026-07-31,2026-07-27T07:09:00.000Z,Finance (history),39650.00,39650.00,39650.00,0.00,12,39650.00,,,,synthetic_history
+H-OPP-119,DL-H119,H-ACC-119,"Centro Ficticio de Biología Computacional Arga, S.L. 2026-07",Closed Lost,2026-07-31,Not Ready,,,,28650.00,28650.00,28650.00,0.00,12,28650.00,,,,synthetic_history
+H-OPP-120,DL-H120,H-ACC-120,"Biocomputación Ficticia Guadalquivir, S.L. 2026-07",Closed Won,2026-08-07,Booked,2026-08-11,2026-08-07T09:01:00.000Z,Finance (history),71800.00,63000.00,63000.00,8800.00,12,71800.00,,,,synthetic_history
+H-OPP-121,DL-H121,H-ACC-121,Institut Fictif de Génomique Marne SAS 2026-07,Closed Won,2026-08-11,Booked,2026-08-17,2026-08-11T14:14:00.000Z,Finance (history),38000.00,38000.00,38000.00,0.00,12,38000.00,,,,synthetic_history
+H-OPP-122,DL-H122,H-ACC-122,"Laboratorio Ficticio Miño, S.L.U. 2026-07",Closed Won,2026-07-31,Booked,2026-08-04,2026-07-31T13:28:00.000Z,Finance (history),74210.00,74210.00,222630.00,0.00,36,74210.00,74210.00,74210.00,,synthetic_history
+H-OPP-123,DL-H123,H-ACC-123,"Laboratorio Ficticio de Biofísica Nervión, S.A. 2026-07",Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-124,DL-H124,H-ACC-124,"Centro Ficticio de Biología Computacional Arga, S.L. 2026-07",Closed Won,2026-08-11,Booked,2026-08-12,2026-08-11T09:29:00.000Z,Finance (history),30650.00,30650.00,30650.00,0.00,12,30650.00,,,,synthetic_history
+H-OPP-125,DL-H125,H-ACC-125,Laboratoire Fictif de Bioinformatique Allier SAS 2026-07,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-126,DL-H126,H-ACC-126,Institut Fictif de Recherche Rhône SAS 2026-07,Closed Won,2026-08-22,Booked,2026-08-26,2026-08-22T14:57:00.000Z,Finance (history),78000.00,78000.00,234000.00,0.00,36,78000.00,78000.00,78000.00,,synthetic_history
+H-OPP-127,DL-H127,H-ACC-127,Laboratoire Fictif de Bioinformatique Allier SAS 2026-08,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-128,DL-H128,H-ACC-128,Institut Fictif de Génomique Marne SAS 2026-08,Closed Won,2026-08-13,Booked,2026-08-18,2026-08-13T09:38:00.000Z,Finance (history),36100.00,36100.00,36100.00,0.00,12,36100.00,,,,synthetic_history
+H-OPP-129,DL-H129,H-ACC-129,"Laboratorio Ficticio Miño, S.L.U. 2026-08",Closed Won,2026-08-13,Booked,2026-08-14,2026-08-13T14:39:00.000Z,Finance (history),69500.00,69500.00,208500.00,0.00,36,69500.00,69500.00,69500.00,,synthetic_history
+H-OPP-130,DL-H130,H-ACC-130,Institut Fictif de Recherche Rhône SAS 2026-08,Closed Won,2026-08-20,Booked,2026-08-25,2026-08-20T08:56:00.000Z,Finance (history),74000.00,74000.00,222000.00,0.00,36,74000.00,74000.00,74000.00,,synthetic_history
+H-OPP-131,DL-H131,H-ACC-131,"Centro Ficticio de Bioinformática Duero, S.L. 2026-08",Closed Won,2026-08-25,Booked,2026-08-31,2026-08-25T15:00:00.000Z,Finance (history),192550.00,258816.67,784450.00,0.00,36,192550.00,263800.00,320100.00,,synthetic_history
+H-OPP-132,DL-H132,H-ACC-132,Universidad Ficticia del Segura 2026-08,Closed Won,2026-08-31,Booked,2026-09-02,2026-08-31T07:38:00.000Z,Finance (history),34721.60,34721.60,73043.20,0.00,24,34721.60,34721.60,,,synthetic_history
+H-OPP-133,DL-H133,H-ACC-133,Institut Fictif de Génomique Marne SAS 2026-08,Closed Won,2026-08-31,Booked,2026-09-04,2026-08-31T09:05:00.000Z,Finance (history),46550.00,46550.00,46550.00,0.00,12,46550.00,,,,synthetic_history
+H-OPP-134,DL-H134,H-ACC-134,"Centro Ficticio de Biología Computacional Arga, S.L. 2026-08",Closed Won,2026-09-05,Booked,2026-09-09,2026-09-05T11:55:00.000Z,Finance (history),39650.00,39650.00,39650.00,0.00,12,39650.00,,,,synthetic_history
+H-OPP-135,DL-H135,H-ACC-135,"Análisis Genómico Ficticio Júcar, S.L. 2026-08",Closed Won,2026-08-28,Booked,2026-09-02,2026-08-28T12:34:00.000Z,Finance (history),33000.00,33000.00,38760.00,0.00,12,33000.00,,,,synthetic_history
+H-OPP-136,DL-H136,H-ACC-136,Universidad Ficticia del Segura 2026-08,Closed Won,2026-08-27,Booked,2026-08-31,2026-08-27T07:54:00.000Z,Finance (history),54097.60,54097.60,111795.20,0.00,24,54097.60,54097.60,,,synthetic_history
+H-OPP-137,DL-H137,H-ACC-137,"Investigação Fictícia Tejo, S.A. 2026-08",Closed Won,2026-08-27,Booked,2026-08-28,2026-08-27T08:29:00.000Z,Finance (history),102400.00,102400.00,204800.00,0.00,24,102400.00,102400.00,,,synthetic_history
+H-OPP-138,DL-H138,H-ACC-138,"Genética Ficticia Navia, S.L. 2026-08",Closed Won,2026-08-27,Booked,2026-09-03,2026-08-27T12:24:00.000Z,Finance (history),28000.00,28000.00,28000.00,0.00,12,28000.00,,,,synthetic_history
+H-OPP-139,DL-H139,H-ACC-139,"Plataforma Ficticia de Genómica Turia, S.L. 2026-08",Closed Won,2026-09-11,Booked,2026-09-15,2026-09-11T10:16:00.000Z,Finance (history),80000.00,80000.00,120000.00,0.00,18,80000.00,80000.00,,,synthetic_history
+H-OPP-140,DL-H140,H-ACC-140,"Biocomputación Ficticia Guadalquivir, S.L. 2026-08",Closed Won,2026-09-09,Booked,2026-09-14,2026-09-09T10:59:00.000Z,Finance (history),76800.00,68000.00,68000.00,8800.00,12,76800.00,,,,synthetic_history
+H-OPP-141,DL-H141,H-ACC-141,Laboratoire Fictif d'Imagerie Vienne SAS 2026-08,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-142,DL-H142,H-ACC-142,"Plataforma Ficticia de Proteómica Ebro, S.A. 2026-08",Closed Won,2026-09-13,Booked,2026-09-16,2026-09-13T14:25:00.000Z,Finance (history),182250.00,238268.33,714805.00,0.00,36,182250.00,246850.00,285705.00,,synthetic_history
+H-OPP-143,DL-H143,H-ACC-143,"Grupo Fictício de Ciências da Vida Cávado, S.A. 2026-08",Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-144,DL-H144,H-ACC-144,Institut Fictif de Recherche Rhône SAS 2026-08,Closed Lost,2026-09-19,Not Ready,,,,86000.00,86000.00,258000.00,0.00,36,86000.00,86000.00,86000.00,,synthetic_history
+H-OPP-145,DL-H145,H-ACC-145,Fundación Ficticia de Investigación Tormes 2026-09,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-146,DL-H146,H-ACC-146,Laboratoire Fictif de Génomique Loire SAS 2026-09,Closed Lost,2026-09-18,Not Ready,,,,44836.00,44836.00,44836.00,0.00,12,44836.00,,,,synthetic_history
+H-OPP-147,DL-H147,H-ACC-147,"Instituto Fictício de Biologia Mondego, Lda. 2026-09",Closed Won,2026-10-02,Booked,2026-10-06,2026-10-02T11:10:00.000Z,Finance (history),34840.00,34840.00,34840.00,0.00,12,34840.00,,,,synthetic_history
+H-OPP-148,DL-H148,H-ACC-148,"Computação Científica Fictícia Vouga, S.A. 2026-09",Closed Lost,2026-09-17,Not Ready,,,,483900.00,483900.00,967800.00,43200.00,24,483900.00,483900.00,,,synthetic_history
+H-OPP-149,DL-H149,H-ACC-149,Biotech Fictive Garonne SARL 2026-09,Closed Won,2026-09-20,Booked,2026-09-22,2026-09-20T09:56:00.000Z,Finance (history),73750.00,73750.00,73750.00,0.00,12,73750.00,,,,synthetic_history
+H-OPP-150,DL-H150,H-ACC-150,"Laboratorio Ficticio Tajo, S.L. 2026-09",Closed Won,2026-09-17,Booked,2026-09-21,2026-09-17T07:48:00.000Z,Finance (history),130000.00,130000.00,260000.00,0.00,24,130000.00,130000.00,,,synthetic_history
+H-OPP-151,DL-H151,H-ACC-151,"Instituto Fictício de Biologia Mondego, Lda. 2026-09",Closed Won,2026-10-04,Booked,2026-10-07,2026-10-04T14:58:00.000Z,Finance (history),46840.00,46840.00,46840.00,0.00,12,46840.00,,,,synthetic_history
+H-OPP-152,DL-H152,H-ACC-152,"Centro Fictício de Bioimagem Lima, S.A. 2026-09",Closed Won,2026-09-17,Booked,2026-09-22,2026-09-17T14:23:00.000Z,Finance (history),109400.00,109400.00,218800.00,0.00,24,109400.00,109400.00,,,synthetic_history
+H-OPP-153,DL-H153,H-ACC-153,Fundación Ficticia de Investigación Tormes 2026-09,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-154,DL-H154,H-ACC-154,Bioanalyse Fictive Moselle SARL 2026-09,Closed Won,2026-10-01,Booked,2026-10-07,2026-10-01T10:05:00.000Z,Finance (history),19000.00,19000.00,19000.00,0.00,12,19000.00,,,,synthetic_history
+H-OPP-155,DL-H155,H-ACC-155,"Centro Fictício de Genómica Douro, S.A. 2026-09",Closed Won,2026-10-02,Booked,2026-10-08,2026-10-02T12:58:00.000Z,Finance (history),83592.00,83592.00,167184.00,0.00,24,83592.00,83592.00,,,synthetic_history
+H-OPP-156,DL-H156,H-ACC-156,"Biociencias Ficticias Bidasoa, S.L. 2026-09",Proposal,,Not Ready,,,,,,,,3,,,,,synthetic_history
+H-OPP-157,DL-H157,H-ACC-157,"Laboratorio Ficticio Tajo, S.L. 2026-09",Closed Won,2026-10-22,Booked,2026-10-29,2026-10-22T13:42:00.000Z,Finance (history),116700.00,116700.00,233400.00,0.00,24,116700.00,116700.00,,,synthetic_history
+H-OPP-158,DL-H158,H-ACC-158,"Análisis Genómico Ficticio Júcar, S.L. 2026-09",Closed Won,2026-10-01,Booked,2026-10-02,2026-10-01T10:31:00.000Z,Finance (history),37000.00,37000.00,42760.00,0.00,12,37000.00,,,,synthetic_history
+H-OPP-159,DL-H159,H-ACC-159,"Instituto Ficticio de Neurociencia Sil, S.A. 2026-09",Proposal,,Not Ready,,,,,,,,36,,,,,synthetic_history
+H-OPP-160,DL-H160,H-ACC-160,"Centro Fictício de Bioimagem Lima, S.A. 2026-09",Closed Won,2026-10-16,Booked,2026-10-23,2026-10-16T08:51:00.000Z,Finance (history),99900.00,99900.00,199800.00,0.00,24,99900.00,99900.00,,,synthetic_history
+H-OPP-161,DL-H161,H-ACC-161,"Plataforma Ficticia de Proteómica Ebro, S.A. 2026-09",Closed Won,2026-10-07,Booked,2026-10-08,2026-10-07T13:04:00.000Z,Finance (history),203150.00,267940.00,803820.00,0.00,36,203150.00,278200.00,322470.00,,synthetic_history
+H-OPP-162,DL-H162,H-ACC-162,"Biociencias Ficticias Bidasoa, S.L. 2026-09",Proposal,,Not Ready,,,,,,,,3,,,,,synthetic_history
+H-OPP-163,DL-H163,H-ACC-163,Fundación Ficticia de Investigación Tormes 2026-10,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-164,DL-H164,H-ACC-164,"Investigação Fictícia Tejo, S.A. 2026-10",Closed Won,2026-10-14,Booked,2026-10-15,2026-10-14T14:33:00.000Z,Finance (history),126150.00,126150.00,252300.00,0.00,24,126150.00,126150.00,,,synthetic_history
+H-OPP-165,DL-H165,H-ACC-165,"Computação Científica Fictícia Vouga, S.A. 2026-10",Closed Won,2026-10-28,Booked,2026-10-29,2026-10-28T10:45:00.000Z,Finance (history),384000.00,384000.00,768000.00,43200.00,24,384000.00,384000.00,,,synthetic_history
+H-OPP-166,DL-H166,H-ACC-166,"Genética Ficticia Navia, S.L. 2026-10",Closed Won,2026-10-11,Booked,2026-10-22,2026-10-11T10:02:00.000Z,Finance (history),28000.00,28000.00,28000.00,0.00,12,28000.00,,,,synthetic_history
+H-OPP-167,DL-H167,H-ACC-167,"Instituto Ficticio de Neurociencia Sil, S.A. 2026-10",Proposal,,Not Ready,,,,,,,,36,,,,,synthetic_history
+H-OPP-168,DL-H168,H-ACC-168,Universidad Ficticia del Segura 2026-10,Closed Lost,2026-10-24,Not Ready,,,,59048.00,59048.00,121696.00,0.00,24,59048.00,59048.00,,,synthetic_history
+H-OPP-169,DL-H169,H-ACC-169,"Laboratorio Ficticio Miño, S.L.U. 2026-10",Closed Won,2026-10-29,Booked,2026-11-16,2026-10-29T09:16:00.000Z,Finance (history),64645.00,64645.00,193935.00,0.00,36,64645.00,64645.00,64645.00,,synthetic_history
+H-OPP-170,DL-H170,H-ACC-170,"Plataforma Ficticia de Genómica Turia, S.L. 2026-10",Proposal,,Not Ready,,,,86000.00,86000.00,129000.00,0.00,18,86000.00,86000.00,,,synthetic_history
+H-OPP-171,DL-H171,H-ACC-171,Laboratoire Fictif de Bioinformatique Allier SAS 2026-10,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-172,DL-H172,H-ACC-172,Fundación Ficticia de Investigación Tormes 2026-10,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-173,DL-H173,H-ACC-173,"Bioinformática Fictícia Guadiana, Lda. 2026-10",Closed Won,2026-11-14,Booked,2026-11-18,2026-11-14T13:34:00.000Z,Finance (history),120800.00,120800.00,120800.00,0.00,12,120800.00,,,,synthetic_history
+H-OPP-174,DL-H174,H-ACC-174,"Grupo Fictício de Ciências da Vida Cávado, S.A. 2026-10",Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-175,DL-H175,H-ACC-175,Universidad Ficticia del Segura 2026-10,Closed Won,2026-11-15,Booked,2026-11-19,2026-11-15T12:13:00.000Z,Finance (history),60048.00,60048.00,123696.00,0.00,24,60048.00,60048.00,,,synthetic_history
+H-OPP-176,DL-H176,H-ACC-176,Laboratoire Fictif d'Imagerie Vienne SAS 2026-10,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-177,DL-H177,H-ACC-177,Fundación Ficticia de Investigación Tormes 2026-10,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-178,DL-H178,H-ACC-178,"Centro Ficticio de Bioinformática Duero, S.L. 2026-10",Closed Won,2026-11-04,Booked,2026-11-06,2026-11-04T11:22:00.000Z,Finance (history),141250.00,182750.00,556250.00,0.00,36,141250.00,185900.00,221100.00,,synthetic_history
+H-OPP-179,DL-H179,H-ACC-179,"Laboratorio Ficticio Miño, S.L.U. 2026-10",Closed Won,2026-11-09,Booked,2026-11-18,2026-11-09T11:31:00.000Z,Finance (history),61790.00,61790.00,185370.00,0.00,36,61790.00,61790.00,61790.00,,synthetic_history
+H-OPP-180,DL-H180,H-ACC-180,"Centro Fictício de Bioimagem Lima, S.A. 2026-10",Closed Won,2026-11-10,Booked,2026-11-12,2026-11-10T09:19:00.000Z,Finance (history),96100.00,96100.00,192200.00,0.00,24,96100.00,96100.00,,,synthetic_history
+H-OPP-181,DL-H181,H-ACC-181,"Centro Fictício de Bioimagem Lima, S.A. 2026-11",Closed Lost,2026-11-27,Not Ready,,,,96100.00,96100.00,192200.00,0.00,24,96100.00,96100.00,,,synthetic_history
+H-OPP-182,DL-H182,H-ACC-182,"Computação Científica Fictícia Vouga, S.A. 2026-11",Closed Lost,2026-11-17,Not Ready,,,,487500.00,487500.00,975000.00,43200.00,24,487500.00,487500.00,,,synthetic_history
+H-OPP-183,DL-H183,H-ACC-183,"Instituto Ficticio de Neurociencia Sil, S.A. 2026-11",Proposal,,Not Ready,,,,,,,,36,,,,,synthetic_history
+H-OPP-184,DL-H184,H-ACC-184,Biotech Fictive Garonne SARL 2026-11,Closed Won,2026-11-26,Review,,2026-11-26T14:49:00.000Z,,79450.00,79450.00,79450.00,0.00,12,79450.00,,,,synthetic_history
+H-OPP-185,DL-H185,H-ACC-185,"Análisis Genómico Ficticio Júcar, S.L. 2026-11",Closed Won,2026-11-22,Booked,2026-11-30,2026-11-22T10:56:00.000Z,Finance (history),34000.00,34000.00,39760.00,0.00,12,34000.00,,,,synthetic_history
+H-OPP-186,DL-H186,H-ACC-186,Laboratoire Fictif d'Imagerie Vienne SAS 2026-11,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history
+H-OPP-187,DL-H187,H-ACC-187,Bioanalyse Fictive Moselle SARL 2026-11,Closed Won,2026-11-24,Booked,2026-11-25,2026-11-24T09:12:00.000Z,Finance (history),25000.00,25000.00,25000.00,0.00,12,25000.00,,,,synthetic_history
+H-OPP-188,DL-H188,H-ACC-188,"Plataforma Ficticia de Proteómica Ebro, S.A. 2026-11",Proposal,,Not Ready,,,,204100.00,269428.33,808285.00,0.00,36,204100.00,279150.00,325035.00,,synthetic_history
+H-OPP-189,DL-H189,H-ACC-189,"Genética Ficticia Navia, S.L. 2026-11",Proposal,,Not Ready,,,,27000.00,27000.00,27000.00,0.00,12,27000.00,,,,synthetic_history
+H-OPP-190,DL-H190,H-ACC-190,Institut Fictif de Génomique Marne SAS 2026-11,Closed Won,2026-11-23,Booked,2026-11-25,2026-11-23T13:59:00.000Z,Finance (history),66500.00,66500.00,66500.00,0.00,12,66500.00,,,,synthetic_history
+H-OPP-191,DL-H191,H-ACC-191,"Centro Ficticio de Bioinformática Duero, S.L. 2026-11",Proposal,,Not Ready,,,,165950.00,219233.33,665700.00,0.00,36,165950.00,222950.00,268800.00,,synthetic_history
+H-OPP-192,DL-H192,H-ACC-192,Biotech Fictive Garonne SARL 2026-11,Closed Lost,2026-11-25,Not Ready,,,,86100.00,86100.00,86100.00,0.00,12,86100.00,,,,synthetic_history
+H-OPP-193,DL-H193,H-ACC-193,"Centro Ficticio de Bioinformática Duero, S.L. 2026-11",Closed Lost,2026-11-26,Not Ready,,,,146950.00,192016.67,584050.00,0.00,36,146950.00,195400.00,233700.00,,synthetic_history
+H-OPP-194,DL-H194,H-ACC-194,"Centro Ficticio de Biología Computacional Arga, S.L. 2026-11",Proposal,,Not Ready,,,,30650.00,30650.00,30650.00,0.00,12,30650.00,,,,synthetic_history
+H-OPP-195,DL-H195,H-ACC-195,"Investigação Fictícia Tejo, S.A. 2026-11",Closed Won,2026-11-23,Ready to Book,,2026-11-23T12:29:00.000Z,,95750.00,95750.00,191500.00,0.00,24,95750.00,95750.00,,,synthetic_history
+H-OPP-196,DL-H196,H-ACC-196,"Plataforma Ficticia de Proteómica Ebro, S.A. 2026-11",Proposal,,Not Ready,,,,130950.00,164453.33,493360.00,0.00,36,130950.00,169900.00,192510.00,,synthetic_history
+H-OPP-197,DL-H197,H-ACC-197,Recherche Fictive en Biologie Dordogne SAS 2026-11,Proposal,,Not Ready,,,,60000.00,60000.00,240000.00,0.00,48,60000.00,60000.00,60000.00,60000.00,synthetic_history
+H-OPP-198,DL-H198,H-ACC-198,Fundación Ficticia de Investigación Tormes 2026-11,Proposal,,Not Ready,,,,,,,,12,,,,,synthetic_history

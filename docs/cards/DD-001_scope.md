@@ -16,7 +16,7 @@ The deal desk fixes these with one written policy, an approval path the system w
 | # | Deliverable | Where | What it contains |
 |---|---|---|---|
 | 1 | Scope statement | This card: In scope / Out of scope | The MVP boundary and the deferred list, so every later card can be checked against it |
-| 2 | Decision log | This card: Decisions | DEC-01 to DEC-62 with the option chosen and why. New decisions get the next DEC number here |
+| 2 | Decision log | This card: Decisions | DEC-01 to DEC-66 with the option chosen and why. New decisions get the next DEC number here |
 | 3 | Stakeholder map and RACI | This card: Stakeholders, RACI | Who needs what, and who is Responsible / Accountable / Consulted / Informed at each step |
 | 4 | To-be process map | This card: Process map | The quote-to-booking flow the MVP implements, with the system steps and the human steps |
 | 5 | Glossary | This card: Glossary | Each term links to its definition in DD-002, so there is one definition per term |
@@ -116,7 +116,7 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 | DEC-04 | Booking ARR for step-up deals | Book Year-1 ARR + scheduled step-ups / book average ARR | **Book Year-1 ARR**, with step-ups kept in a contracted ARR schedule (see DD-002 §6) |
 | DEC-05 | Committed credits in ARR | Count / don't count | **Count committed credits**; overage and pay-as-you-go never count |
 | DEC-06 | Orchestration | n8n / Salesforce Flow only / Python only | **Salesforce Flow + Approval Process** for quote approvals and the booking gate. n8n deferred (DD-009) |
-| DEC-07 | Analytics | PostgreSQL + dbt + Superset / Power BI / Snowflake trial | **Deferred** (DD-011). When built: PostgreSQL + dbt + Superset |
+| DEC-07 | Analytics | PostgreSQL + dbt + Superset / Power BI / Snowflake trial | **Deferred** (DD-011). When built: PostgreSQL + dbt + Superset (confirmed by DEC-65 B) |
 | DEC-08 | Repo | `deal-desk-check` (public, MIT) | The owner creates it and runs git/gh locally |
 | DEC-09 | Currency | EUR only / EUR + USD | **EUR only** in v1; a USD contract against an EUR quote is a C-check failure |
 | DEC-10 | Where the Salesforce gate sits | Block Stage = Closed Won / block Booking_Status__c = Booked | **Block Booked.** Closed Won is set at signature (C-22 needs close date = last signature date); the check runs on the signed contract, then gates booking |
@@ -172,6 +172,10 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 | DEC-60 | DD-010 how the blocking reason reads | A. Rule codes only / B. Comparator writes a one-line Summary per check, Flow 5 copies it to the Opportunity / C. A Flow builds the text from the findings | **B:** deterministic and tested, no Flow loops; e.g. "C-11 payment terms days: expected 30, found 60" |
 | DEC-61 | DD-010 actions and the log | A. Two screen-Flow actions (Book deal, Send back to AE) + a Booking Event row per status change / B. Same actions, field history only / C. No actions | **A:** a confirmation before booking, a reason code on every send-back, an audit trail Finance can report on and the data for K-07 and K-08. Knock-on: rules v1.6 adds `send_back_reason_codes` (data only) |
 | DEC-62 | DD-010 Finance export and reconciliation | A. ARR_Y1 to ARR_Y4 on the Opportunity + `tools/sf/booking_export.py` (Finance CSV + three-way reconciliation report) / B. Report export compared by eye / C. Script only, schedule outside Salesforce | **A:** a repeatable month-end file that proves Salesforce = export = DD-004 engine; the dbt leg comes with DD-011. Card change approved with it: DD-010 no longer waits for DD-009, and DD-009 moves to last |
+| DEC-63 | DD-011 how data reaches Postgres | A. `extract_sf.py` (SOQL via sf CLI) → `load_raw.py` → schema `raw` (text) → dbt / B. Hand-exported CSVs as dbt seeds / C. dbt reads the repo JSON | **A:** the standard ELT shape, re-runnable each month, tested offline on replayed queries; only A can prove Salesforce = reporting |
+| DEC-64 | DD-011 data volume | A. ~200 generated quotes Jan–Nov 2026 through the DD-004 engine, Postgres only, `source = synthetic_history` / B. The 15 test deals only / C. History loaded into Salesforce too | **A:** trends need history; routing and money are real engine results, timings are stated assumptions with two planted patterns; the reconciliation reads Salesforce rows only |
+| DEC-65 | DD-011 dashboard tool | A. Metabase / B. Superset in Docker (DEC-07) / C. Static page from dbt | **B:** the job description names "Snowflake, dbt, Superset"; keeps DEC-07. Power BI Desktop doesn't run on macOS |
+| DEC-66 | DD-011 K-08 Days to book | A. From `Queue_Entered_At__c` (Closed Won stamp) to booking date, rules v1.7 / B. Move synthetic close dates into 2026 / C. Keep, "n/a" for org deals | **A:** measures the real queue time (Close Date is AE-editable; synthetic close dates are after the bookings). Definition change only, logged in rules v1.7 |
 
 ## Glossary
 One definition per term, kept in DD-002. This list only points to it.
@@ -223,7 +227,7 @@ Measured on the synthetic test set. These are not claims about real impact.
 
 ## Acceptance criteria
 - [x] Scope, out of scope and stakeholders agreed
-- [x] DEC-01 to DEC-58 decided and recorded here (MVP); DEC-59 to DEC-62 added for DD-010
+- [x] DEC-01 to DEC-58 decided and recorded here (MVP); DEC-59 to DEC-62 added for DD-010; DEC-63 to DEC-66 for DD-011
 - [x] RACI reviewed and agreed by the owner (Finance books and owns the booking; Deal Desk clears)
 - [x] To-be process map reviewed by the owner; it matches the DD-005 Flows (parallel approvals, no placeholder check, separate Review and Blocked, Finance books) and the DD-008 outcomes
 - [x] Glossary terms link to DD-002, with no second definition anywhere else

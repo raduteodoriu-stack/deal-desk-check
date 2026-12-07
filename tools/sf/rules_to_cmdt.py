@@ -11,7 +11,7 @@ Rules_Version__c, so the deployed org shows which rules version it runs.
 
     python tools/sf/rules_to_cmdt.py                       # writes salesforce/force-app/.../customMetadata/
     python tools/sf/rules_to_cmdt.py --check               # exit 1 if the committed files are stale
-    python tools/sf/rules_to_cmdt.py --rules rules/deal_desk_rules_v1.6.json --out <dir>
+    python tools/sf/rules_to_cmdt.py --rules rules/deal_desk_rules_v1.7.json --out <dir>
 
 Thresholds are read through dealdesk.rules (the DD-004 loader), so Salesforce and the offline
 engine parse the same JSON the same way.
@@ -33,7 +33,7 @@ if str(ROOT) not in sys.path:
 
 from dealdesk.rules import Rules, load_rules  # noqa: E402
 
-DEFAULT_RULES = ROOT / "rules" / "deal_desk_rules_v1.6.json"
+DEFAULT_RULES = ROOT / "rules" / "deal_desk_rules_v1.7.json"
 DEFAULT_OUT = ROOT / "salesforce" / "force-app" / "main" / "default" / "customMetadata"
 TYPE_NAME = "Deal_Desk_Rule"
 FIELDS = ("Rule_Id__c", "Rules_Version__c", "Description__c", "Lower__c", "Lower_Inclusive__c", "Upper__c",

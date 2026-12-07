@@ -1,0 +1,199 @@
+quote_id,opportunity_id,account_id,quote_key,quote_number,status,quote_date,created_at,deal_type,segment,term_months,payment_terms_days,required_approvers,approval_reasons,blocking_rule,source
+H-Q-001,H-OPP-001,H-ACC-001,QK-H001,Q-H-0001,Approved,2026-01-07,2026-01-07T08:35:00.000Z,new,Enterprise,24,30,Deal Desk;Finance;CRO,Deal Desk: A-04; Finance: N-02; CRO: A-02,,synthetic_history
+H-Q-002,H-OPP-002,H-ACC-002,QK-H002,Q-H-0002,Approved,2026-01-08,2026-01-08T12:27:00.000Z,new,SMB / Mid-Market,12,30,Deal Desk;Legal,"Deal Desk: A-04; Legal: N-09, N-11",,synthetic_history
+H-Q-003,H-OPP-003,H-ACC-003,QK-H003,Q-H-0003,Approved,2026-01-09,2026-01-09T08:38:00.000Z,new,Enterprise,36,30,Deal Desk;CFO;CRO,Deal Desk: A-04; CFO: A-03; CRO: A-02,,synthetic_history
+H-Q-004,H-OPP-004,H-ACC-004,QK-H004,Q-H-0004,Approved,2026-01-12,2026-01-12T11:15:00.000Z,new,Enterprise,36,30,Deal Desk;CFO;CRO,Deal Desk: A-04; CFO: A-03; CRO: A-02,,synthetic_history
+H-Q-005,H-OPP-005,H-ACC-005,QK-H005,Q-H-0005,Approved,2026-01-13,2026-01-13T13:57:00.000Z,new,Enterprise,36,30,Deal Desk;CFO;CRO,Deal Desk: A-04; CFO: A-03; CRO: A-02,,synthetic_history
+H-Q-006,H-OPP-006,H-ACC-006,QK-H006,Q-H-0006,Approved,2026-01-13,2026-01-13T11:27:00.000Z,renewal,Enterprise,12,30,,,,synthetic_history
+H-Q-007,H-OPP-007,H-ACC-007,QK-H007,Q-H-0007,Approved,2026-01-14,2026-01-14T15:14:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-008,H-OPP-008,H-ACC-008,QK-H008,Q-H-0008,Approved,2026-01-19,2026-01-19T08:57:00.000Z,new,Enterprise,36,30,,,,synthetic_history
+H-Q-009,H-OPP-009,H-ACC-009,QK-H009,Q-H-0009,Approved,2026-01-26,2026-01-26T13:20:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-010,H-OPP-010,H-ACC-010,QK-H010,Q-H-0010,Approved,2026-01-26,2026-01-26T14:45:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-011,H-OPP-011,H-ACC-011,QK-H011,Q-H-0011,Approved,2026-01-26,2026-01-26T08:59:00.000Z,new,SMB / Mid-Market,24,30,,,,synthetic_history
+H-Q-012,H-OPP-012,H-ACC-012,QK-H012,Q-H-0012,Draft,2026-01-26,2026-01-26T14:05:00.000Z,new,SMB / Mid-Market,12,30,,,Q-08,synthetic_history
+H-Q-013,H-OPP-013,H-ACC-013,QK-H013,Q-H-0013,Approved,2026-01-27,2026-01-27T10:19:00.000Z,new,SMB / Mid-Market,24,30,,,,synthetic_history
+H-Q-014,H-OPP-014,H-ACC-014,QK-H014,Q-H-0014,Approved,2026-01-28,2026-01-28T11:30:00.000Z,renewal,Enterprise,12,30,,,,synthetic_history
+H-Q-015,H-OPP-015,H-ACC-015,QK-H015,Q-H-0015,Approved,2026-01-28,2026-01-28T14:59:00.000Z,renewal,Enterprise,12,30,,,,synthetic_history
+H-Q-016,H-OPP-016,H-ACC-016,QK-H016,Q-H-0016,Approved,2026-01-29,2026-01-29T12:34:00.000Z,new,SMB / Mid-Market,12,45,Deal Desk;Finance,"Deal Desk: N-05, A-04; Finance: N-01, N-05",,synthetic_history
+H-Q-017,H-OPP-017,H-ACC-017,QK-H017,Q-H-0017,Draft,2026-01-29,2026-01-29T09:16:00.000Z,expansion,,3,30,,,Q-10,synthetic_history
+H-Q-018,H-OPP-018,H-ACC-018,QK-H018,Q-H-0018,Draft,2026-01-30,2026-01-30T12:25:00.000Z,new,Enterprise,36,30,,,N-08,synthetic_history
+H-Q-019,H-OPP-019,H-ACC-019,QK-H019,Q-H-0019,Approved,2026-02-02,2026-02-02T11:45:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-020,H-OPP-020,H-ACC-020,QK-H020,Q-H-0020,Approved,2026-02-02,2026-02-02T15:11:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-021,H-OPP-021,H-ACC-021,QK-H021,Q-H-0021,Approved,2026-02-03,2026-02-03T08:14:00.000Z,new,Enterprise,36,30,Deal Desk;CFO;CRO,Deal Desk: A-04; CFO: A-03; CRO: A-02,,synthetic_history
+H-Q-022,H-OPP-022,H-ACC-022,QK-H022,Q-H-0022,Approved,2026-02-03,2026-02-03T15:53:00.000Z,new,SMB / Mid-Market,36,30,Deal Desk;CFO;Legal,Deal Desk: A-04; CFO: N-07; Legal: N-07,,synthetic_history
+H-Q-023,H-OPP-023,H-ACC-023,QK-H023,Q-H-0023,Approved,2026-02-04,2026-02-04T09:09:00.000Z,new,Enterprise,48,30,Deal Desk;CFO,"Deal Desk: N-03, A-04; CFO: N-03",,synthetic_history
+H-Q-024,H-OPP-024,H-ACC-024,QK-H024,Q-H-0024,Approved,2026-02-09,2026-02-09T09:39:00.000Z,new,Enterprise,24,30,Deal Desk;Finance,Deal Desk: A-04; Finance: N-02,,synthetic_history
+H-Q-025,H-OPP-025,H-ACC-025,QK-H025,Q-H-0025,Approved,2026-02-10,2026-02-10T11:04:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-026,H-OPP-026,H-ACC-026,QK-H026,Q-H-0026,Approved,2026-02-11,2026-02-11T12:42:00.000Z,new,Enterprise,36,30,Deal Desk;CRO,Deal Desk: A-04; CRO: A-02,,synthetic_history
+H-Q-027,H-OPP-027,H-ACC-027,QK-H027,Q-H-0027,Approved,2026-02-16,2026-02-16T08:48:00.000Z,new,Enterprise,12,30,,,,synthetic_history
+H-Q-028,H-OPP-028,H-ACC-028,QK-H028,Q-H-0028,Approved,2026-02-18,2026-02-18T08:49:00.000Z,new,Enterprise,12,30,Deal Desk;Legal,Deal Desk: A-04; Legal: N-11,,synthetic_history
+H-Q-029,H-OPP-029,H-ACC-029,QK-H029,Q-H-0029,Approved,2026-02-20,2026-02-20T13:22:00.000Z,renewal,Enterprise,12,30,,,,synthetic_history
+H-Q-030,H-OPP-030,H-ACC-030,QK-H030,Q-H-0030,Approved,2026-02-20,2026-02-20T14:57:00.000Z,new,Enterprise,24,30,Deal Desk;Finance;CFO;CRO,"Deal Desk: N-13, A-04; Finance: N-13; CFO: A-03; CRO: A-02",,synthetic_history
+H-Q-031,H-OPP-031,H-ACC-031,QK-H031,Q-H-0031,Approved,2026-02-20,2026-02-20T09:50:00.000Z,new,SMB / Mid-Market,12,30,Deal Desk;Legal,"Deal Desk: A-04; Legal: N-09, N-11",,synthetic_history
+H-Q-032,H-OPP-032,H-ACC-032,QK-H032,Q-H-0032,Approved,2026-02-24,2026-02-24T08:50:00.000Z,new,Enterprise,18,30,Deal Desk;CFO,"Deal Desk: N-03, A-04; CFO: N-02",,synthetic_history
+H-Q-033,H-OPP-033,H-ACC-033,QK-H033,Q-H-0033,Draft,2026-02-27,2026-02-27T13:12:00.000Z,expansion,Enterprise,12,30,,,Q-07,synthetic_history
+H-Q-034,H-OPP-034,H-ACC-034,QK-H034,Q-H-0034,Approved,2026-02-27,2026-02-27T12:13:00.000Z,new,Enterprise,48,30,Deal Desk;CFO,"Deal Desk: N-03, A-04; CFO: N-03",,synthetic_history
+H-Q-035,H-OPP-035,H-ACC-035,QK-H035,Q-H-0035,Approved,2026-02-27,2026-02-27T09:20:00.000Z,new,Enterprise,24,30,Deal Desk;Finance,"Deal Desk: N-05, A-04; Finance: N-05",,synthetic_history
+H-Q-036,H-OPP-036,H-ACC-036,QK-H036,Q-H-0036,Approved,2026-02-27,2026-02-27T15:43:00.000Z,new,Enterprise,36,30,Deal Desk;Finance;CRO,Deal Desk: A-04; Finance: N-08; CRO: A-02,,synthetic_history
+H-Q-037,H-OPP-037,H-ACC-037,QK-H037,Q-H-0037,Approved,2026-03-02,2026-03-02T13:27:00.000Z,new,Enterprise,12,30,Deal Desk;Legal,Deal Desk: A-04; Legal: N-11,,synthetic_history
+H-Q-038,H-OPP-038,H-ACC-038,QK-H038,Q-H-0038,Approved,2026-03-04,2026-03-04T12:17:00.000Z,new,Enterprise,24,30,Deal Desk;Finance;CRO,Deal Desk: A-04; Finance: N-02; CRO: A-02,,synthetic_history
+H-Q-039,H-OPP-039,H-ACC-039,QK-H039,Q-H-0039,Approved,2026-03-04,2026-03-04T13:23:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-040,H-OPP-040,H-ACC-040,QK-H040,Q-H-0040,Approved,2026-03-10,2026-03-10T15:00:00.000Z,new,SMB / Mid-Market,12,30,Deal Desk,"Deal Desk: N-12, A-04",,synthetic_history
+H-Q-041,H-OPP-041,H-ACC-041,QK-H041,Q-H-0041,Approved,2026-03-11,2026-03-11T11:38:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-042,H-OPP-042,H-ACC-042,QK-H042,Q-H-0042,Approved,2026-03-12,2026-03-12T15:01:00.000Z,new,SMB / Mid-Market,12,30,Deal Desk;Legal,"Deal Desk: A-04; Legal: N-09, N-11",,synthetic_history
+H-Q-043,H-OPP-043,H-ACC-043,QK-H043,Q-H-0043,Approved,2026-03-12,2026-03-12T11:44:00.000Z,new,SMB / Mid-Market,12,30,Deal Desk;Legal,"Deal Desk: A-04; Legal: N-09, N-11",,synthetic_history
+H-Q-044,H-OPP-044,H-ACC-044,QK-H044,Q-H-0044,Approved,2026-03-13,2026-03-13T09:30:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-045,H-OPP-045,H-ACC-045,QK-H045,Q-H-0045,Approved,2026-03-16,2026-03-16T09:53:00.000Z,new,Enterprise,12,30,,,,synthetic_history
+H-Q-046,H-OPP-046,H-ACC-046,QK-H046,Q-H-0046,Approved,2026-03-19,2026-03-19T13:34:00.000Z,new,SMB / Mid-Market,12,45,Deal Desk;Finance,"Deal Desk: N-05, A-04; Finance: N-01, N-05",,synthetic_history
+H-Q-047,H-OPP-047,H-ACC-047,QK-H047,Q-H-0047,Draft,2026-03-20,2026-03-20T08:37:00.000Z,new,SMB / Mid-Market,12,30,,,N-07,synthetic_history
+H-Q-048,H-OPP-048,H-ACC-048,QK-H048,Q-H-0048,Draft,2026-03-23,2026-03-23T08:23:00.000Z,new,Enterprise,12,30,,,N-10,synthetic_history
+H-Q-049,H-OPP-049,H-ACC-049,QK-H049,Q-H-0049,Approved,2026-03-24,2026-03-24T13:41:00.000Z,new,SMB / Mid-Market,36,30,Deal Desk;CFO;Legal,Deal Desk: A-04; CFO: N-07; Legal: N-07,,synthetic_history
+H-Q-050,H-OPP-050,H-ACC-050,QK-H050,Q-H-0050,Approved,2026-03-25,2026-03-25T08:58:00.000Z,new,SMB / Mid-Market,12,75,Deal Desk;CFO,Deal Desk: A-04; CFO: N-01,,synthetic_history
+H-Q-051,H-OPP-051,H-ACC-051,QK-H051,Q-H-0051,Approved,2026-03-26,2026-03-26T11:26:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-052,H-OPP-052,H-ACC-052,QK-H052,Q-H-0052,Approved,2026-03-30,2026-03-30T13:35:00.000Z,new,Enterprise,36,30,Deal Desk;Finance;CFO;CRO,Deal Desk: A-04; Finance: N-08; CFO: A-03; CRO: A-02,,synthetic_history
+H-Q-053,H-OPP-053,H-ACC-053,QK-H053,Q-H-0053,Approved,2026-03-30,2026-03-30T09:01:00.000Z,new,SMB / Mid-Market,24,30,,,,synthetic_history
+H-Q-054,H-OPP-054,H-ACC-054,QK-H054,Q-H-0054,Approved,2026-03-31,2026-03-31T13:05:00.000Z,new,Enterprise,12,30,Deal Desk;Legal,Deal Desk: A-04; Legal: N-11,,synthetic_history
+H-Q-055,H-OPP-055,H-ACC-055,QK-H055,Q-H-0055,Draft,2026-04-01,2026-04-01T11:05:00.000Z,new,Enterprise,36,30,,,N-08,synthetic_history
+H-Q-056,H-OPP-056,H-ACC-056,QK-H056,Q-H-0056,Draft,2026-04-01,2026-04-01T13:23:00.000Z,new,Enterprise,12,30,,,N-10,synthetic_history
+H-Q-057,H-OPP-057,H-ACC-057,QK-H057,Q-H-0057,Approved,2026-04-01,2026-04-01T11:19:00.000Z,new,Enterprise,24,30,Deal Desk;Finance,"Deal Desk: N-05, A-04; Finance: N-05",,synthetic_history
+H-Q-058,H-OPP-058,H-ACC-058,QK-H058,Q-H-0058,Draft,2026-04-02,2026-04-02T10:59:00.000Z,new,SMB / Mid-Market,12,30,,,N-07,synthetic_history
+H-Q-059,H-OPP-059,H-ACC-059,QK-H059,Q-H-0059,Approved,2026-04-06,2026-04-06T10:04:00.000Z,new,SMB / Mid-Market,12,30,Deal Desk;Legal,"Deal Desk: A-04; Legal: N-09, N-11",,synthetic_history
+H-Q-060,H-OPP-060,H-ACC-060,QK-H060,Q-H-0060,Approved,2026-04-06,2026-04-06T11:36:00.000Z,new,Enterprise,18,30,Deal Desk;CFO,"Deal Desk: N-03, A-04; CFO: N-02",,synthetic_history
+H-Q-061,H-OPP-061,H-ACC-061,QK-H061,Q-H-0061,Approved,2026-04-07,2026-04-07T10:15:00.000Z,new,Enterprise,36,30,Deal Desk;Finance;CFO;CRO,Deal Desk: A-04; Finance: N-08; CFO: A-03; CRO: A-02,,synthetic_history
+H-Q-062,H-OPP-062,H-ACC-062,QK-H062,Q-H-0062,Approved,2026-04-07,2026-04-07T11:21:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-063,H-OPP-063,H-ACC-063,QK-H063,Q-H-0063,Approved,2026-04-10,2026-04-10T11:07:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-064,H-OPP-064,H-ACC-064,QK-H064,Q-H-0064,Approved,2026-04-10,2026-04-10T08:36:00.000Z,new,Enterprise,36,30,Deal Desk;CFO;CRO,Deal Desk: A-04; CFO: A-03; CRO: A-02,,synthetic_history
+H-Q-065,H-OPP-065,H-ACC-065,QK-H065,Q-H-0065,Draft,2026-04-13,2026-04-13T11:53:00.000Z,new,Enterprise,36,30,,,N-08,synthetic_history
+H-Q-066,H-OPP-066,H-ACC-066,QK-H066,Q-H-0066,Draft,2026-04-15,2026-04-15T14:57:00.000Z,new,Enterprise,12,30,,,N-10,synthetic_history
+H-Q-067,H-OPP-067,H-ACC-067,QK-H067,Q-H-0067,Draft,2026-04-15,2026-04-15T13:01:00.000Z,new,Enterprise,36,30,,,N-08,synthetic_history
+H-Q-068,H-OPP-068,H-ACC-068,QK-H068,Q-H-0068,Approved,2026-04-20,2026-04-20T11:50:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-069,H-OPP-069,H-ACC-069,QK-H069,Q-H-0069,Draft,2026-04-20,2026-04-20T09:16:00.000Z,expansion,,3,30,,,Q-10,synthetic_history
+H-Q-070,H-OPP-070,H-ACC-070,QK-H070,Q-H-0070,Approved,2026-04-23,2026-04-23T10:51:00.000Z,new,Enterprise,12,30,Deal Desk;Legal,Deal Desk: A-04; Legal: N-11,,synthetic_history
+H-Q-071,H-OPP-071,H-ACC-071,QK-H071,Q-H-0071,Approved,2026-04-24,2026-04-24T14:39:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-072,H-OPP-072,H-ACC-072,QK-H072,Q-H-0072,Draft,2026-04-28,2026-04-28T10:52:00.000Z,new,SMB / Mid-Market,12,30,,,N-07,synthetic_history
+H-Q-073,H-OPP-073,H-ACC-073,QK-H073,Q-H-0073,Approved,2026-05-04,2026-05-04T13:40:00.000Z,new,SMB / Mid-Market,24,30,,,,synthetic_history
+H-Q-074,H-OPP-074,H-ACC-074,QK-H074,Q-H-0074,Approved,2026-05-04,2026-05-04T10:27:00.000Z,new,Enterprise,24,30,,,,synthetic_history
+H-Q-075,H-OPP-075,H-ACC-075,QK-H075,Q-H-0075,Approved,2026-05-06,2026-05-06T12:07:00.000Z,new,Enterprise,24,30,Deal Desk;CRO,Deal Desk: A-04; CRO: A-02,,synthetic_history
+H-Q-076,H-OPP-076,H-ACC-076,QK-H076,Q-H-0076,Approved,2026-05-06,2026-05-06T10:57:00.000Z,new,SMB / Mid-Market,12,75,Deal Desk;CFO,Deal Desk: A-04; CFO: N-01,,synthetic_history
+H-Q-077,H-OPP-077,H-ACC-077,QK-H077,Q-H-0077,Draft,2026-05-07,2026-05-07T14:31:00.000Z,new,SMB / Mid-Market,12,30,,,Q-08,synthetic_history
+H-Q-078,H-OPP-078,H-ACC-078,QK-H078,Q-H-0078,Approved,2026-05-07,2026-05-07T09:05:00.000Z,new,Enterprise,24,30,Deal Desk;Finance;CRO,"Deal Desk: N-05, A-04; Finance: N-05; CRO: A-02",,synthetic_history
+H-Q-079,H-OPP-079,H-ACC-079,QK-H079,Q-H-0079,Approved,2026-05-08,2026-05-08T07:36:00.000Z,new,Enterprise,24,30,Deal Desk;Finance,"Deal Desk: N-05, A-04; Finance: N-05",,synthetic_history
+H-Q-080,H-OPP-080,H-ACC-080,QK-H080,Q-H-0080,Draft,2026-05-12,2026-05-12T10:02:00.000Z,new,Enterprise,36,30,,,N-08,synthetic_history
+H-Q-081,H-OPP-081,H-ACC-081,QK-H081,Q-H-0081,Draft,2026-05-13,2026-05-13T07:23:00.000Z,new,Enterprise,12,30,,,N-10,synthetic_history
+H-Q-082,H-OPP-082,H-ACC-082,QK-H082,Q-H-0082,Approved,2026-05-14,2026-05-14T14:40:00.000Z,new,Enterprise,12,30,,,,synthetic_history
+H-Q-083,H-OPP-083,H-ACC-083,QK-H083,Q-H-0083,Approved,2026-05-15,2026-05-15T07:08:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-084,H-OPP-084,H-ACC-084,QK-H084,Q-H-0084,Approved,2026-05-18,2026-05-18T09:00:00.000Z,new,Enterprise,24,30,Deal Desk;Finance,Deal Desk: A-04; Finance: N-02,,synthetic_history
+H-Q-085,H-OPP-085,H-ACC-085,QK-H085,Q-H-0085,Approved,2026-05-18,2026-05-18T13:05:00.000Z,new,Enterprise,36,30,,,,synthetic_history
+H-Q-086,H-OPP-086,H-ACC-086,QK-H086,Q-H-0086,Approved,2026-05-20,2026-05-20T11:16:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-087,H-OPP-087,H-ACC-087,QK-H087,Q-H-0087,Approved,2026-05-20,2026-05-20T09:21:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-088,H-OPP-088,H-ACC-088,QK-H088,Q-H-0088,Draft,2026-05-21,2026-05-21T13:51:00.000Z,new,SMB / Mid-Market,12,30,,,N-07,synthetic_history
+H-Q-089,H-OPP-089,H-ACC-089,QK-H089,Q-H-0089,Approved,2026-05-21,2026-05-21T09:25:00.000Z,new,Enterprise,24,30,Deal Desk;Finance,"Deal Desk: N-05, A-04; Finance: N-05",,synthetic_history
+H-Q-090,H-OPP-090,H-ACC-090,QK-H090,Q-H-0090,Draft,2026-05-28,2026-05-28T12:24:00.000Z,new,Enterprise,36,30,,,N-08,synthetic_history
+H-Q-091,H-OPP-091,H-ACC-091,QK-H091,Q-H-0091,Approved,2026-06-02,2026-06-02T13:21:00.000Z,new,SMB / Mid-Market,12,30,Deal Desk;Legal,"Deal Desk: A-04; Legal: N-09, N-11",,synthetic_history
+H-Q-092,H-OPP-092,H-ACC-092,QK-H092,Q-H-0092,Draft,2026-06-04,2026-06-04T10:49:00.000Z,new,Enterprise,12,30,,,N-10,synthetic_history
+H-Q-093,H-OPP-093,H-ACC-093,QK-H093,Q-H-0093,Draft,2026-06-05,2026-06-05T09:46:00.000Z,expansion,Enterprise,12,30,,,Q-07,synthetic_history
+H-Q-094,H-OPP-094,H-ACC-094,QK-H094,Q-H-0094,Approved,2026-06-08,2026-06-08T12:11:00.000Z,new,Enterprise,36,30,Deal Desk;CFO;CRO,Deal Desk: A-04; CFO: A-03; CRO: A-02,,synthetic_history
+H-Q-095,H-OPP-095,H-ACC-095,QK-H095,Q-H-0095,Draft,2026-06-09,2026-06-09T12:18:00.000Z,new,Enterprise,12,30,,,N-10,synthetic_history
+H-Q-096,H-OPP-096,H-ACC-096,QK-H096,Q-H-0096,Approved,2026-06-09,2026-06-09T09:15:00.000Z,new,Enterprise,24,30,Deal Desk;Finance;CFO;CRO,"Deal Desk: N-13, A-04; Finance: N-13; CFO: A-03; CRO: A-02",,synthetic_history
+H-Q-097,H-OPP-097,H-ACC-097,QK-H097,Q-H-0097,Approved,2026-06-09,2026-06-09T07:01:00.000Z,new,Enterprise,24,30,Deal Desk;Finance;CFO;CRO,"Deal Desk: N-13, A-04; Finance: N-13; CFO: A-03; CRO: A-02",,synthetic_history
+H-Q-098,H-OPP-098,H-ACC-098,QK-H098,Q-H-0098,Draft,2026-06-17,2026-06-17T07:20:00.000Z,expansion,,3,30,,,Q-10,synthetic_history
+H-Q-099,H-OPP-099,H-ACC-099,QK-H099,Q-H-0099,Approved,2026-06-17,2026-06-17T12:32:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-100,H-OPP-100,H-ACC-100,QK-H100,Q-H-0100,Approved,2026-06-18,2026-06-18T09:06:00.000Z,new,Enterprise,24,30,Deal Desk;Finance,Deal Desk: A-04; Finance: N-02,,synthetic_history
+H-Q-101,H-OPP-101,H-ACC-101,QK-H101,Q-H-0101,Rejected,2026-06-18,2026-06-18T12:20:00.000Z,new,SMB / Mid-Market,12,75,Deal Desk;CFO,Deal Desk: A-04; CFO: N-01,,synthetic_history
+H-Q-102,H-OPP-102,H-ACC-102,QK-H102,Q-H-0102,Approved,2026-06-19,2026-06-19T11:50:00.000Z,new,Enterprise,36,30,,,,synthetic_history
+H-Q-103,H-OPP-103,H-ACC-103,QK-H103,Q-H-0103,Approved,2026-06-19,2026-06-19T07:10:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-104,H-OPP-104,H-ACC-104,QK-H104,Q-H-0104,Draft,2026-06-22,2026-06-22T07:16:00.000Z,new,Enterprise,36,30,,,N-08,synthetic_history
+H-Q-105,H-OPP-105,H-ACC-105,QK-H105,Q-H-0105,Approved,2026-06-23,2026-06-23T10:37:00.000Z,new,Enterprise,24,30,Deal Desk;Finance,Deal Desk: A-04; Finance: N-02,,synthetic_history
+H-Q-106,H-OPP-106,H-ACC-106,QK-H106,Q-H-0106,Approved,2026-06-24,2026-06-24T08:11:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-107,H-OPP-107,H-ACC-107,QK-H107,Q-H-0107,Draft,2026-06-29,2026-06-29T12:52:00.000Z,expansion,Enterprise,12,30,,,Q-07,synthetic_history
+H-Q-108,H-OPP-108,H-ACC-108,QK-H108,Q-H-0108,Approved,2026-06-30,2026-06-30T13:36:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-109,H-OPP-109,H-ACC-109,QK-H109,Q-H-0109,Approved,2026-07-01,2026-07-01T10:38:00.000Z,new,Enterprise,36,30,,,,synthetic_history
+H-Q-110,H-OPP-110,H-ACC-110,QK-H110,Q-H-0110,Draft,2026-07-01,2026-07-01T09:55:00.000Z,new,Enterprise,36,30,,,N-08,synthetic_history
+H-Q-111,H-OPP-111,H-ACC-111,QK-H111,Q-H-0111,Draft,2026-07-01,2026-07-01T08:17:00.000Z,expansion,,3,30,,,Q-10,synthetic_history
+H-Q-112,H-OPP-112,H-ACC-112,QK-H112,Q-H-0112,Approved,2026-07-02,2026-07-02T12:59:00.000Z,new,SMB / Mid-Market,12,75,Deal Desk;CFO,Deal Desk: A-04; CFO: N-01,,synthetic_history
+H-Q-113,H-OPP-113,H-ACC-113,QK-H113,Q-H-0113,Approved,2026-07-06,2026-07-06T11:13:00.000Z,new,Enterprise,36,30,,,,synthetic_history
+H-Q-114,H-OPP-114,H-ACC-114,QK-H114,Q-H-0114,Approved,2026-07-07,2026-07-07T12:28:00.000Z,new,SMB / Mid-Market,12,30,Deal Desk;Legal,"Deal Desk: A-04; Legal: N-09, N-11",,synthetic_history
+H-Q-115,H-OPP-115,H-ACC-115,QK-H115,Q-H-0115,Approved,2026-07-08,2026-07-08T11:37:00.000Z,new,Enterprise,18,30,Deal Desk;CFO,"Deal Desk: N-03, A-04; CFO: N-02, N-04",,synthetic_history
+H-Q-116,H-OPP-116,H-ACC-116,QK-H116,Q-H-0116,Approved,2026-07-09,2026-07-09T08:09:00.000Z,new,Enterprise,24,30,,,,synthetic_history
+H-Q-117,H-OPP-117,H-ACC-117,QK-H117,Q-H-0117,Approved,2026-07-09,2026-07-09T07:00:00.000Z,new,SMB / Mid-Market,24,30,,,,synthetic_history
+H-Q-118,H-OPP-118,H-ACC-118,QK-H118,Q-H-0118,Approved,2026-07-13,2026-07-13T13:47:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-119,H-OPP-119,H-ACC-119,QK-H119,Q-H-0119,Approved,2026-07-13,2026-07-13T09:50:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-120,H-OPP-120,H-ACC-120,QK-H120,Q-H-0120,Approved,2026-07-14,2026-07-14T09:26:00.000Z,new,Enterprise,12,30,,,,synthetic_history
+H-Q-121,H-OPP-121,H-ACC-121,QK-H121,Q-H-0121,Approved,2026-07-17,2026-07-17T07:35:00.000Z,renewal,Enterprise,12,30,,,,synthetic_history
+H-Q-122,H-OPP-122,H-ACC-122,QK-H122,Q-H-0122,Approved,2026-07-21,2026-07-21T07:27:00.000Z,new,SMB / Mid-Market,36,30,Deal Desk;CFO;Legal,Deal Desk: A-04; CFO: N-07; Legal: N-07,,synthetic_history
+H-Q-123,H-OPP-123,H-ACC-123,QK-H123,Q-H-0123,Draft,2026-07-27,2026-07-27T13:19:00.000Z,new,Enterprise,12,30,,,N-10,synthetic_history
+H-Q-124,H-OPP-124,H-ACC-124,QK-H124,Q-H-0124,Approved,2026-07-27,2026-07-27T08:22:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-125,H-OPP-125,H-ACC-125,QK-H125,Q-H-0125,Draft,2026-07-28,2026-07-28T08:08:00.000Z,new,,12,30,,,Q-10,synthetic_history
+H-Q-126,H-OPP-126,H-ACC-126,QK-H126,Q-H-0126,Approved,2026-07-29,2026-07-29T10:34:00.000Z,new,Enterprise,36,30,,,,synthetic_history
+H-Q-127,H-OPP-127,H-ACC-127,QK-H127,Q-H-0127,Draft,2026-08-03,2026-08-03T09:48:00.000Z,new,,12,30,,,Q-10,synthetic_history
+H-Q-128,H-OPP-128,H-ACC-128,QK-H128,Q-H-0128,Approved,2026-08-05,2026-08-05T11:37:00.000Z,renewal,Enterprise,12,30,,,,synthetic_history
+H-Q-129,H-OPP-129,H-ACC-129,QK-H129,Q-H-0129,Approved,2026-08-05,2026-08-05T11:55:00.000Z,new,SMB / Mid-Market,36,30,Deal Desk;CFO;Legal,Deal Desk: A-04; CFO: N-07; Legal: N-07,,synthetic_history
+H-Q-130,H-OPP-130,H-ACC-130,QK-H130,Q-H-0130,Approved,2026-08-05,2026-08-05T08:13:00.000Z,new,Enterprise,36,30,,,,synthetic_history
+H-Q-131,H-OPP-131,H-ACC-131,QK-H131,Q-H-0131,Approved,2026-08-07,2026-08-07T09:38:00.000Z,new,Enterprise,36,30,Deal Desk;CFO;CRO,Deal Desk: A-04; CFO: A-03; CRO: A-02,,synthetic_history
+H-Q-132,H-OPP-132,H-ACC-132,QK-H132,Q-H-0132,Approved,2026-08-11,2026-08-11T07:13:00.000Z,new,SMB / Mid-Market,24,30,,,,synthetic_history
+H-Q-133,H-OPP-133,H-ACC-133,QK-H133,Q-H-0133,Approved,2026-08-12,2026-08-12T10:06:00.000Z,renewal,Enterprise,12,30,,,,synthetic_history
+H-Q-134,H-OPP-134,H-ACC-134,QK-H134,Q-H-0134,Approved,2026-08-14,2026-08-14T09:08:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-135,H-OPP-135,H-ACC-135,QK-H135,Q-H-0135,Approved,2026-08-17,2026-08-17T10:50:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-136,H-OPP-136,H-ACC-136,QK-H136,Q-H-0136,Approved,2026-08-18,2026-08-18T11:39:00.000Z,new,SMB / Mid-Market,24,30,,,,synthetic_history
+H-Q-137,H-OPP-137,H-ACC-137,QK-H137,Q-H-0137,Approved,2026-08-18,2026-08-18T11:35:00.000Z,new,Enterprise,24,30,,,,synthetic_history
+H-Q-138,H-OPP-138,H-ACC-138,QK-H138,Q-H-0138,Approved,2026-08-19,2026-08-19T08:52:00.000Z,new,SMB / Mid-Market,12,75,Deal Desk;CFO,Deal Desk: A-04; CFO: N-01,,synthetic_history
+H-Q-139,H-OPP-139,H-ACC-139,QK-H139,Q-H-0139,Approved,2026-08-21,2026-08-21T11:50:00.000Z,new,Enterprise,18,30,Deal Desk;CFO,"Deal Desk: N-03, A-04; CFO: N-02",,synthetic_history
+H-Q-140,H-OPP-140,H-ACC-140,QK-H140,Q-H-0140,Approved,2026-08-27,2026-08-27T12:04:00.000Z,new,Enterprise,12,30,,,,synthetic_history
+H-Q-141,H-OPP-141,H-ACC-141,QK-H141,Q-H-0141,Draft,2026-08-28,2026-08-28T14:24:00.000Z,new,SMB / Mid-Market,12,30,,,N-07,synthetic_history
+H-Q-142,H-OPP-142,H-ACC-142,QK-H142,Q-H-0142,Approved,2026-08-28,2026-08-28T14:39:00.000Z,new,Enterprise,36,30,Deal Desk;CFO;CRO,Deal Desk: A-04; CFO: A-03; CRO: A-02,,synthetic_history
+H-Q-143,H-OPP-143,H-ACC-143,QK-H143,Q-H-0143,Draft,2026-08-28,2026-08-28T11:10:00.000Z,expansion,Enterprise,12,30,,,Q-07,synthetic_history
+H-Q-144,H-OPP-144,H-ACC-144,QK-H144,Q-H-0144,Approved,2026-08-31,2026-08-31T09:02:00.000Z,new,Enterprise,36,30,Deal Desk;CRO,Deal Desk: A-04; CRO: A-02,,synthetic_history
+H-Q-145,H-OPP-145,H-ACC-145,QK-H145,Q-H-0145,Draft,2026-09-07,2026-09-07T14:43:00.000Z,new,SMB / Mid-Market,12,30,,,Q-08,synthetic_history
+H-Q-146,H-OPP-146,H-ACC-146,QK-H146,Q-H-0146,Approved,2026-09-07,2026-09-07T08:17:00.000Z,new,SMB / Mid-Market,12,45,Deal Desk;Finance,"Deal Desk: N-05, A-04; Finance: N-01, N-05",,synthetic_history
+H-Q-147,H-OPP-147,H-ACC-147,QK-H147,Q-H-0147,Approved,2026-09-08,2026-09-08T12:14:00.000Z,new,SMB / Mid-Market,12,30,Deal Desk,"Deal Desk: N-12, A-04",,synthetic_history
+H-Q-148,H-OPP-148,H-ACC-148,QK-H148,Q-H-0148,Approved,2026-09-08,2026-09-08T11:46:00.000Z,new,Enterprise,24,30,Deal Desk;Finance;CFO;CRO,"Deal Desk: N-13, A-04; Finance: N-13; CFO: A-03; CRO: A-02",,synthetic_history
+H-Q-149,H-OPP-149,H-ACC-149,QK-H149,Q-H-0149,Approved,2026-09-09,2026-09-09T10:58:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-150,H-OPP-150,H-ACC-150,QK-H150,Q-H-0150,Approved,2026-09-09,2026-09-09T10:04:00.000Z,new,Enterprise,24,30,Deal Desk;Finance;CRO,Deal Desk: A-04; Finance: N-02; CRO: A-02,,synthetic_history
+H-Q-151,H-OPP-151,H-ACC-151,QK-H151,Q-H-0151,Approved,2026-09-10,2026-09-10T09:26:00.000Z,new,SMB / Mid-Market,12,30,Deal Desk,"Deal Desk: N-12, A-04",,synthetic_history
+H-Q-152,H-OPP-152,H-ACC-152,QK-H152,Q-H-0152,Approved,2026-09-10,2026-09-10T09:17:00.000Z,new,Enterprise,24,30,Deal Desk;Finance,"Deal Desk: N-05, A-04; Finance: N-05",,synthetic_history
+H-Q-153,H-OPP-153,H-ACC-153,QK-H153,Q-H-0153,Draft,2026-09-14,2026-09-14T11:39:00.000Z,new,SMB / Mid-Market,12,30,,,Q-08,synthetic_history
+H-Q-154,H-OPP-154,H-ACC-154,QK-H154,Q-H-0154,Approved,2026-09-17,2026-09-17T14:39:00.000Z,new,SMB / Mid-Market,12,30,Deal Desk;Legal,"Deal Desk: A-04; Legal: N-09, N-11",,synthetic_history
+H-Q-155,H-OPP-155,H-ACC-155,QK-H155,Q-H-0155,Approved,2026-09-22,2026-09-22T13:44:00.000Z,new,SMB / Mid-Market,24,30,,,,synthetic_history
+H-Q-156,H-OPP-156,H-ACC-156,QK-H156,Q-H-0156,Draft,2026-09-24,2026-09-24T11:59:00.000Z,expansion,,3,30,,,Q-10,synthetic_history
+H-Q-157,H-OPP-157,H-ACC-157,QK-H157,Q-H-0157,Approved,2026-09-25,2026-09-25T14:05:00.000Z,new,Enterprise,24,30,Deal Desk;Finance,Deal Desk: A-04; Finance: N-02,,synthetic_history
+H-Q-158,H-OPP-158,H-ACC-158,QK-H158,Q-H-0158,Approved,2026-09-25,2026-09-25T14:06:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-159,H-OPP-159,H-ACC-159,QK-H159,Q-H-0159,Draft,2026-09-28,2026-09-28T07:34:00.000Z,new,Enterprise,36,30,,,N-08,synthetic_history
+H-Q-160,H-OPP-160,H-ACC-160,QK-H160,Q-H-0160,Approved,2026-09-29,2026-09-29T12:39:00.000Z,new,Enterprise,24,30,Deal Desk;Finance,"Deal Desk: N-05, A-04; Finance: N-05",,synthetic_history
+H-Q-161,H-OPP-161,H-ACC-161,QK-H161,Q-H-0161,Approved,2026-09-29,2026-09-29T11:28:00.000Z,new,Enterprise,36,30,Deal Desk;CFO;CRO,Deal Desk: A-04; CFO: A-03; CRO: A-02,,synthetic_history
+H-Q-162,H-OPP-162,H-ACC-162,QK-H162,Q-H-0162,Draft,2026-09-30,2026-09-30T12:29:00.000Z,expansion,,3,30,,,Q-10,synthetic_history
+H-Q-163,H-OPP-163,H-ACC-163,QK-H163,Q-H-0163,Draft,2026-10-02,2026-10-02T07:23:00.000Z,new,SMB / Mid-Market,12,30,,,Q-08,synthetic_history
+H-Q-164,H-OPP-164,H-ACC-164,QK-H164,Q-H-0164,Approved,2026-10-02,2026-10-02T07:40:00.000Z,new,Enterprise,24,30,Deal Desk;CRO,Deal Desk: A-04; CRO: A-02,,synthetic_history
+H-Q-165,H-OPP-165,H-ACC-165,QK-H165,Q-H-0165,Approved,2026-10-05,2026-10-05T08:52:00.000Z,new,Enterprise,24,30,Deal Desk;Finance;CFO;CRO,"Deal Desk: N-13, A-04; Finance: N-13; CFO: A-03; CRO: A-02",,synthetic_history
+H-Q-166,H-OPP-166,H-ACC-166,QK-H166,Q-H-0166,Approved,2026-10-06,2026-10-06T11:26:00.000Z,new,SMB / Mid-Market,12,75,Deal Desk;CFO,Deal Desk: A-04; CFO: N-01,,synthetic_history
+H-Q-167,H-OPP-167,H-ACC-167,QK-H167,Q-H-0167,Draft,2026-10-06,2026-10-06T09:56:00.000Z,new,Enterprise,36,30,,,N-08,synthetic_history
+H-Q-168,H-OPP-168,H-ACC-168,QK-H168,Q-H-0168,Approved,2026-10-13,2026-10-13T08:49:00.000Z,new,SMB / Mid-Market,24,30,,,,synthetic_history
+H-Q-169,H-OPP-169,H-ACC-169,QK-H169,Q-H-0169,Approved,2026-10-14,2026-10-14T10:11:00.000Z,new,SMB / Mid-Market,36,30,Deal Desk;CFO;Legal,Deal Desk: A-04; CFO: N-07; Legal: N-07,,synthetic_history
+H-Q-170,H-OPP-170,H-ACC-170,QK-H170,Q-H-0170,Rejected,2026-10-14,2026-10-14T12:15:00.000Z,new,Enterprise,18,30,Deal Desk;CFO,"Deal Desk: N-03, A-04; CFO: N-02",,synthetic_history
+H-Q-171,H-OPP-171,H-ACC-171,QK-H171,Q-H-0171,Draft,2026-10-15,2026-10-15T12:50:00.000Z,new,,12,30,,,Q-10,synthetic_history
+H-Q-172,H-OPP-172,H-ACC-172,QK-H172,Q-H-0172,Draft,2026-10-20,2026-10-20T13:27:00.000Z,new,SMB / Mid-Market,12,30,,,Q-08,synthetic_history
+H-Q-173,H-OPP-173,H-ACC-173,QK-H173,Q-H-0173,Approved,2026-10-20,2026-10-20T13:50:00.000Z,new,Enterprise,12,30,Deal Desk;Legal,Deal Desk: A-04; Legal: N-11,,synthetic_history
+H-Q-174,H-OPP-174,H-ACC-174,QK-H174,Q-H-0174,Draft,2026-10-21,2026-10-21T10:28:00.000Z,expansion,Enterprise,12,30,,,Q-07,synthetic_history
+H-Q-175,H-OPP-175,H-ACC-175,QK-H175,Q-H-0175,Approved,2026-10-21,2026-10-21T14:56:00.000Z,new,SMB / Mid-Market,24,30,,,,synthetic_history
+H-Q-176,H-OPP-176,H-ACC-176,QK-H176,Q-H-0176,Draft,2026-10-23,2026-10-23T08:25:00.000Z,new,SMB / Mid-Market,12,30,,,N-07,synthetic_history
+H-Q-177,H-OPP-177,H-ACC-177,QK-H177,Q-H-0177,Draft,2026-10-23,2026-10-23T08:43:00.000Z,new,SMB / Mid-Market,12,30,,,Q-08,synthetic_history
+H-Q-178,H-OPP-178,H-ACC-178,QK-H178,Q-H-0178,Approved,2026-10-26,2026-10-26T09:23:00.000Z,new,Enterprise,36,30,Deal Desk;CFO;CRO,Deal Desk: A-04; CFO: A-03; CRO: A-02,,synthetic_history
+H-Q-179,H-OPP-179,H-ACC-179,QK-H179,Q-H-0179,Approved,2026-10-29,2026-10-29T10:11:00.000Z,new,SMB / Mid-Market,36,30,Deal Desk;CFO;Legal,Deal Desk: A-04; CFO: N-07; Legal: N-07,,synthetic_history
+H-Q-180,H-OPP-180,H-ACC-180,QK-H180,Q-H-0180,Approved,2026-10-29,2026-10-29T12:10:00.000Z,new,Enterprise,24,30,Deal Desk;Finance,"Deal Desk: N-05, A-04; Finance: N-05",,synthetic_history
+H-Q-181,H-OPP-181,H-ACC-181,QK-H181,Q-H-0181,Approved,2026-11-03,2026-11-03T15:53:00.000Z,new,Enterprise,24,30,Deal Desk;Finance,"Deal Desk: N-05, A-04; Finance: N-05",,synthetic_history
+H-Q-182,H-OPP-182,H-ACC-182,QK-H182,Q-H-0182,Approved,2026-11-03,2026-11-03T08:56:00.000Z,new,Enterprise,24,30,Deal Desk;Finance;CFO;CRO,"Deal Desk: N-13, A-04; Finance: N-13; CFO: A-03; CRO: A-02",,synthetic_history
+H-Q-183,H-OPP-183,H-ACC-183,QK-H183,Q-H-0183,Draft,2026-11-04,2026-11-04T11:19:00.000Z,new,Enterprise,36,30,,,N-08,synthetic_history
+H-Q-184,H-OPP-184,H-ACC-184,QK-H184,Q-H-0184,Approved,2026-11-04,2026-11-04T12:38:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-185,H-OPP-185,H-ACC-185,QK-H185,Q-H-0185,Approved,2026-11-05,2026-11-05T12:37:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-186,H-OPP-186,H-ACC-186,QK-H186,Q-H-0186,Draft,2026-11-05,2026-11-05T15:54:00.000Z,new,SMB / Mid-Market,12,30,,,N-07,synthetic_history
+H-Q-187,H-OPP-187,H-ACC-187,QK-H187,Q-H-0187,Approved,2026-11-06,2026-11-06T10:34:00.000Z,new,SMB / Mid-Market,12,30,Deal Desk;Legal,"Deal Desk: A-04; Legal: N-09, N-11",,synthetic_history
+H-Q-188,H-OPP-188,H-ACC-188,QK-H188,Q-H-0188,Approved,2026-11-11,2026-11-11T13:50:00.000Z,new,Enterprise,36,30,Deal Desk;CFO;CRO,Deal Desk: A-04; CFO: A-03; CRO: A-02,,synthetic_history
+H-Q-189,H-OPP-189,H-ACC-189,QK-H189,Q-H-0189,Approved,2026-11-12,2026-11-12T15:30:00.000Z,new,SMB / Mid-Market,12,75,Deal Desk;CFO,Deal Desk: A-04; CFO: N-01,,synthetic_history
+H-Q-190,H-OPP-190,H-ACC-190,QK-H190,Q-H-0190,Approved,2026-11-12,2026-11-12T09:09:00.000Z,renewal,Enterprise,12,30,,,,synthetic_history
+H-Q-191,H-OPP-191,H-ACC-191,QK-H191,Q-H-0191,Approved,2026-11-13,2026-11-13T14:47:00.000Z,new,Enterprise,36,30,Deal Desk;CFO;CRO,Deal Desk: A-04; CFO: A-03; CRO: A-02,,synthetic_history
+H-Q-192,H-OPP-192,H-ACC-192,QK-H192,Q-H-0192,Approved,2026-11-13,2026-11-13T08:16:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-193,H-OPP-193,H-ACC-193,QK-H193,Q-H-0193,Approved,2026-11-16,2026-11-16T09:16:00.000Z,new,Enterprise,36,30,Deal Desk;CFO;CRO,Deal Desk: A-04; CFO: A-03; CRO: A-02,,synthetic_history
+H-Q-194,H-OPP-194,H-ACC-194,QK-H194,Q-H-0194,Approved,2026-11-17,2026-11-17T10:59:00.000Z,new,SMB / Mid-Market,12,30,,,,synthetic_history
+H-Q-195,H-OPP-195,H-ACC-195,QK-H195,Q-H-0195,Approved,2026-11-19,2026-11-19T14:34:00.000Z,new,Enterprise,24,30,,,,synthetic_history
+H-Q-196,H-OPP-196,H-ACC-196,QK-H196,Q-H-0196,Approved,2026-11-20,2026-11-20T11:51:00.000Z,new,Enterprise,36,30,Deal Desk;CRO,Deal Desk: A-04; CRO: A-02,,synthetic_history
+H-Q-197,H-OPP-197,H-ACC-197,QK-H197,Q-H-0197,Approved,2026-11-20,2026-11-20T10:10:00.000Z,new,Enterprise,48,30,Deal Desk;CFO,"Deal Desk: N-03, A-04; CFO: N-03",,synthetic_history
+H-Q-198,H-OPP-198,H-ACC-198,QK-H198,Q-H-0198,Draft,2026-11-20,2026-11-20T11:46:00.000Z,new,SMB / Mid-Market,12,30,,,Q-08,synthetic_history
