@@ -100,7 +100,7 @@
             <label>First</label>
         </rules>
     </decisions>
-    <description>After a Contract Check is created or its outcome or clearance changes: marks only the newest check on the Opportunity as Is Latest, then copies its outcome and cleared flag to the Opportunity and sets Booking Status (PASS or cleared = Ready to Book, REVIEW = Review, BLOCK = Blocked). Never touches a deal already Booked (DEC-10). Never books: Finance books manually. DD-005 Flow 5.</description>
+    <description>After a Contract Check is created or its outcome or clearance changes: marks only the newest check on the Opportunity as Is Latest, then copies its outcome, cleared flag and one-line summary (DD-010, Latest Check Reason) to the Opportunity and sets Booking Status (PASS or cleared = Ready to Book, REVIEW = Review, BLOCK = Blocked). Never touches a deal already Booked (DEC-10). Never books: Finance books manually. DD-005 Flow 5.</description>
     <environments>Default</environments>
     <formulas>
         <name>fxBookingStatus</name>
@@ -214,6 +214,12 @@
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>Latest_Check_Reason__c</field>
+            <value>
+                <elementReference>varLatest.Summary__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Latest_Check_Outcome__c</field>
             <value>
                 <elementReference>varLatest.Outcome__c</elementReference>
@@ -227,7 +233,7 @@
         <connector>
             <targetReference>getChecks</targetReference>
         </connector>
-        <filterFormula>ISNEW() || ISCHANGED({!$Record.Run_At__c}) || ISCHANGED({!$Record.Outcome__c}) || ISCHANGED({!$Record.Cleared_At__c}) || ISCHANGED({!$Record.Clear_Reason_Code__c})</filterFormula>
+        <filterFormula>ISNEW() || ISCHANGED({!$Record.Run_At__c}) || ISCHANGED({!$Record.Outcome__c}) || ISCHANGED({!$Record.Summary__c}) || ISCHANGED({!$Record.Cleared_At__c}) || ISCHANGED({!$Record.Clear_Reason_Code__c})</filterFormula>
         <object>Contract_Check__c</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>

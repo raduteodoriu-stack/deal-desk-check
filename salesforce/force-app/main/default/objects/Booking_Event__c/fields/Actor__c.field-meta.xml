@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Actor__c</fullName>
+    <label>Actor</label>
+    <description>User whose action caused the change (the importer for a new check).</description>
+    <inlineHelpText>User whose action caused the change (the importer for a new check).</inlineHelpText>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Booking_Events</relationshipName>
+    <relationshipLabel>Booking Events</relationshipLabel>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

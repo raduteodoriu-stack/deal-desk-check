@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DD_Send_Back_Rules</fullName>
+    <active>true</active>
+    <description>DD-010 (DEC-61 A): only Deal Desk (Clear_Contract_Check) or Finance (Book_Deal) can send a deal back to the AE, only from Review, Blocked or Ready to Book, always with a reason code from rules v1.6, and with a note when the code is other.</description>
+    <errorConditionFormula>AND(
+  ISCHANGED(Booking_Status__c),
+  ISPICKVAL(Booking_Status__c, "Sent Back"),
+  OR(
+    NOT(OR($Permission.Clear_Contract_Check, $Permission.Book_Deal)),
+    NOT(OR(
+      ISPICKVAL(PRIORVALUE(Booking_Status__c), "Review"),
+      ISPICKVAL(PRIORVALUE(Booking_Status__c), "Blocked"),
+      ISPICKVAL(PRIORVALUE(Booking_Status__c), "Ready to Book")
+    )),
+    ISBLANK(TEXT(Send_Back_Reason_Code__c)),
+    AND(ISPICKVAL(Send_Back_Reason_Code__c, "other"), ISBLANK(Send_Back_Note__c))
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Booking_Status__c</errorDisplayField>
+    <errorMessage>Can't send back: only Deal Desk or Finance can, only from Review, Blocked or Ready to Book, and a reason code is needed (a note too when the code is other).</errorMessage>
+</ValidationRule>

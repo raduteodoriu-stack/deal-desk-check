@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Next_Owner__c</fullName>
+    <label>Next Owner</label>
+    <description>Who acts next on the booking: Deal Desk (Checking, Review, Blocked), AE (Sent Back), Finance (Ready to Book).</description>
+    <inlineHelpText>Who acts next on the booking: Deal Desk (Checking, Review, Blocked), AE (Sent Back), Finance (Ready to Book).</inlineHelpText>
+    <formula>CASE(Booking_Status__c, "Checking", "Deal Desk", "Review", "Deal Desk", "Blocked", "Deal Desk", "Sent Back", "AE", "Ready to Book", "Finance", "")</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <type>Text</type>
+</CustomField>

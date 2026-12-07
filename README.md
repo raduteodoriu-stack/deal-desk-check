@@ -186,7 +186,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
   - The test set is small: 15 deals plus one extra case. Eight C-rules that no deal plants are proven by unit tests only.
 
 ## Decisions and cards
-- Every design choice is logged with its options and the reason, as **DEC-01 to DEC-58**, in [docs/cards/DD-001_scope.md](docs/cards/DD-001_scope.md).
+- Every design choice is logged with its options and the reason, as **DEC-01 to DEC-62**, in [docs/cards/DD-001_scope.md](docs/cards/DD-001_scope.md).
 - The cards and their acceptance criteria are in [docs/cards/04_roadmap_cards.md](docs/cards/04_roadmap_cards.md).
 - The policy is in [docs/cards/DD-002_deal_desk_policy_v1.md](docs/cards/DD-002_deal_desk_policy_v1.md). The JSON wins if the two disagree.
 
@@ -194,7 +194,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 | Card | Title | Phase | Status |
 |---|---|---|---|
 | DD-001 | Scope & governance | MVP | Done |
-| DD-002 | Policy & rules (v1.4; v1.5 adds holiday dates) | MVP | Done |
+| DD-002 | Policy & rules (v1.4; v1.5 adds holiday dates, v1.6 send-back codes) | MVP | Done |
 | DD-003 | Test deal set & answer keys | MVP | Done |
 | DD-004 | Quote engine (slim) | MVP | Done |
 | DD-006 | Standard contract, clause playbook, generator | MVP | Done |
@@ -204,9 +204,9 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 | DD-005 | Salesforce thin slice: gate, approvals, Flows | MVP | Done |
 | DD-013 | Portfolio (slim) | MVP | Done (pitch, interview Q&A and 30/60/90 plan deferred) |
 | DD-012 | Claude skills | Post-MVP | Deferred |
-| DD-009 | n8n orchestration | Post-MVP | Deferred |
-| DD-010 | Booking queue & Finance export | Post-MVP | Deferred |
-| DD-011 | Analytics (dbt + Superset) | Post-MVP | Deferred |
+| DD-010 | Booking queue & Finance export | Post-MVP | Done (dashboard optional) |
+| DD-011 | Analytics (dbt + Superset) | Post-MVP | Next |
+| DD-009 | n8n orchestration | Post-MVP | Last |
 | DD-015 | Approval recall | Post-MVP (improvement) | Deferred |
 
 Progress is tracked as one GitHub issue per card on the project board.

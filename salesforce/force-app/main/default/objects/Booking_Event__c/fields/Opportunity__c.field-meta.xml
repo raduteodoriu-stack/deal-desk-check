@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity__c</fullName>
+    <label>Opportunity</label>
+    <description>Deal whose Booking Status changed.</description>
+    <inlineHelpText>Deal whose Booking Status changed.</inlineHelpText>
+    <referenceTo>Opportunity</referenceTo>
+    <relationshipName>Booking_Events</relationshipName>
+    <relationshipLabel>Booking Events</relationshipLabel>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>

@@ -55,7 +55,7 @@ Do these in Setup first, because the deploy references them.
 ```zsh
 cd ~/Desktop/DealDeskS/deal-desk-check
 source .venv/bin/activate
-python tools/sf/rules_to_cmdt.py --check        # Custom Metadata matches rules v1.5: 60 records
+python tools/sf/rules_to_cmdt.py --check        # Custom Metadata matches rules v1.6: 60 records
 cd salesforce
 sf project deploy start --source-dir force-app --target-org dd-dev --wait 10
 ```
@@ -93,13 +93,13 @@ All eight `DD_` Flows (active versions), `Quote_Approval__c.Approve_Reject` and 
 
 ## 6. Every Q4: next year's holiday calendar (A-08 business days)
 
-Rules v1.5 holds the Spanish national holidays for 2026 to 2028. The test
+Rules v1.5 (and v1.6) hold the Spanish national holidays for 2026 to 2028. The test
 `test_holiday_calendar_covers_next_year` fails once the calendar doesn't cover next calendar year,
 so `pytest` tells you when it's due (first in January 2028). Each October to December:
 
 1. Take next year's national holidays from the BOE resolution (published in the autumn); keep only
    the days common to every region, as in v1.5.
-2. Copy the current rules file to the next version (e.g. `deal_desk_rules_v1.6.json`), add the dates
+2. Copy the current rules file to the next version (e.g. `deal_desk_rules_v1.7.json`), add the dates
    to `business_hours.holiday_dates`, add a `change_log` entry, and point `DEFAULT_RULES` in
    `tools/sf/rules_to_cmdt.py` at the new file.
 3. Regenerate and deploy:
@@ -109,6 +109,56 @@ so `pytest` tells you when it's due (first in January 2028). Each October to Dec
    cd salesforce && sf project deploy start --source-dir force-app/main/default/customMetadata --target-org dd-dev --wait 10
    ```
 Old years stay in the list, so past approvals keep their business-day counts.
+
+## 7. DD-010: booking queue, actions, log and Finance export
+
+What it adds (`docs/cards/04_roadmap_cards.md`, DD-010, DEC-59 to DEC-62): `Contract_Check__c.Summary__c`; Opportunity
+fields Latest Check Reason, Queue Entered At, Days in Queue, Next Owner, Booked By, Send Back Reason Code / Note and
+ARR Year 1 to 4; Booking Status value Sent Back; object `Booking_Event__c`; validation rule `DD_Send_Back_Rules` and a
+stricter gate (book only from Ready to Book); Flows 8 to 11 (`DD_Opportunity_Booking_Stamp`, `DD_Booking_Status_Log`,
+`DD_Book_Deal`, `DD_Send_Back`) and changes to Flows 5 and 6; actions Book deal and Send back to AE on the Opportunity
+layout; list view "Booking queue"; report folder DD Booking with "Booking queue by status"; rules v1.6 Custom Metadata.
+
+```zsh
+cd ~/Desktop/DealDeskS/deal-desk-check
+source .venv/bin/activate
+pytest -q                                        # all tests, offline
+python tools/sf/rules_to_cmdt.py --check         # rules v1.6
+cd salesforce
+sf project deploy start --source-dir force-app --target-org dd-dev --dry-run --wait 10   # check first
+sf project deploy start --source-dir force-app --target-org dd-dev --wait 10
+cd ..
+
+# FIRST: ARR schedule on the 15 DL opportunities, and Queue Entered At for deals that were already Closed Won.
+# The backfill reads the run time of the checks already in out/contract_checks.csv, so run it before the
+# comparator writes a new run time below.
+python tools/sf/build_test_data.py --ae-username "$SF_AE_USERNAME"
+sf data upsert bulk --sobject Opportunity --file out/sf/08_opportunities.csv --external-id Deal_Id__c --wait 10
+sf data upsert bulk --sobject Opportunity --file out/sf/11_queue_backfill.csv --external-id Deal_Id__c --wait 10
+
+# THEN: results again, now with the one-line Summary (same keys, so the checks are updated, not duplicated)
+python -m dealdesk.compare --all --out out
+sf data upsert bulk --sobject Contract_Check__c --file out/contract_checks.csv --external-id Check_Key__c --wait 10
+```
+
+On dd-dev (2026-12-07) the comparator ran first, so the backfill took that day's run time; it was corrected with a
+one-off file setting Queue Entered At to the first import, 2026-12-01T23:42:16Z.
+
+Setup clicks after the deploy:
+1. **Dashboard** (Reports → Dashboards → New, folder DD Booking, name "Booking queue"): component 1 = report "Booking queue
+   by status", horizontal bar, Booked ARR by Booking Status; component 2 = the same report, metric, Sum of Booked ARR
+   ("ARR waiting to book"); component 3 = the same report, table, Booking Status with Record Count and Oldest (days).
+   Save, then retrieve it: `sf project retrieve start --metadata "Dashboard:DD_Booking/*" --target-org dd-dev`.
+2. **Pin the list view:** Opportunities tab → list view "Booking queue" → pin it, so Deal Desk and Finance land on it.
+
+Month-end export (Finance, any month with bookings):
+
+```zsh
+python tools/sf/booking_export.py --period 2026-12 --target-org dd-dev
+# -> out/finance/booking_export_2026-12.csv (git-ignored) and reports/booking_recon_2026-12.md (committed)
+```
+
+The export holds only synthetic deal data and the internal name of the Finance user who booked; no customer contacts.
 
 ## Data protection
 

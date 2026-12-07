@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Days_In_Queue__c</fullName>
+    <label>Days in Queue</label>
+    <description>Calendar days since the deal entered the booking queue; frozen at the booking date once Booked.</description>
+    <inlineHelpText>Calendar days since the deal entered the booking queue; frozen at the booking date once Booked.</inlineHelpText>
+    <formula>IF(ISBLANK(Queue_Entered_At__c), NULL, IF(ISPICKVAL(Booking_Status__c, "Booked"), Booking_Date__c, TODAY()) - DATEVALUE(Queue_Entered_At__c))</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <precision>18</precision>
+    <scale>0</scale>
+    <type>Number</type>
+</CustomField>

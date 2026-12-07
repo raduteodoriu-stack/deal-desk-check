@@ -18,12 +18,12 @@ DD-005 needs only DD-002 and the DD-003 answer keys, so it can run alongside DD-
 | DD-005 | Salesforce thin slice: gate, terms approvals, Flows | MVP | 002, 003 | 3 | "Salesforce admin changes: fields, page layouts, validation rules, flows"; "price books and SKUs" |
 | DD-013 | Portfolio (slim) | MVP | all MVP | 0.5 | "Commercial runbooks, process maps, system documentation" |
 | DD-012 | Claude skills packaging + evals | Post-MVP (first add-on) | 004, 008 | 1 | "Claude skills and plugins" |
-| DD-009 | Orchestration in n8n | Post-MVP | 005, 008 | 1.5 | "n8n, Workato, or Zapier"; "integrations… test before rollout" |
-| DD-010 | Booking queue & Finance export | Post-MVP | 005, 009 | 1 | "Reconcile bookings with Finance" |
+| DD-009 | Orchestration in n8n (after DD-010 and DD-011) | Post-MVP (last) | 005, 008, 010 | 1.5 | "n8n, Workato, or Zapier"; "integrations… test before rollout" |
+| DD-010 | Booking queue & Finance export | Post-MVP (next) | 005, 008 | 1.5 | "Reconcile bookings with Finance"; "build Salesforce reports and dashboards" |
 | DD-011 | Deal desk analytics (dbt + Superset) | Post-MVP | 004, 010 | 1.5 | "Snowflake, dbt, Superset"; "analyse… turn findings into recommendations" |
 | DD-015 | Approval recall | Post-MVP (improvement) | 005 | 0.5 | "Keep approvals moving" |
 
-**MVP total: about 11.5 days.** Post-MVP: about 5.5 days.
+**MVP total: about 11.5 days.** Post-MVP: about 6 days. Post-MVP order (owner, 2026-12-07): DD-010 → DD-011 → DD-009 (n8n last, as the "make it run itself" step); DD-012 and DD-015 when there is time.
 
 ---
 
@@ -1014,10 +1014,78 @@ Deferred: not part of the MVP (see DD-001). Card text kept for later.
 - [ ] Credentials in n8n credentials / `.env` only; exported workflow JSON committed without secrets
 
 ### DD-010 — Booking queue & Finance export
-- [ ] Deal Desk queue (list view or report) of Review/Blocked/Ready to Book deals
-- [ ] Book, Override (reason code + text) and Send back to AE actions, all logged
-- [ ] Booking export (CSV) for Finance: opportunity, account, booked ARR, ACV, TCV, ARR schedule, booking date
-- [ ] Reconciliation check: Σ Booked ARR in Salesforce = Σ in the export = Σ in the dbt mart
+**Purpose:** give Deal Desk and Finance one place to see every Closed Won deal that isn't booked yet, why, and who acts next; let them book or send back with one click, with every step logged; and hand Finance a month-end booking file that provably ties out to Salesforce.
+
+**Story:** the DD-005 gate stops a wrong booking, but it doesn't run the queue. Today Finance has to find Ready to Book deals by hand, a blocked deal shows only rule codes ("C-11"), nobody can see how long a deal has waited, and a send-back happens in Slack with no record. At month end Finance re-keys ARR from the Opportunity and hopes it matches. DD-010 turns the gate into a working queue: a list view and a report with the reason in plain English and the days waiting, two actions (Book deal for Finance, Send back to AE for Deal Desk or Finance), a log row for every status change, and an export script that writes the Finance file and checks three totals against each other before close.
+
+**Changes to the card (owner approved, DEC-59 to DEC-62):** DD-010 no longer depends on DD-009. Contract check results keep arriving by the DD-005 CLI import, and DD-009 (n8n) moves to the end as the "make it run itself" step. The third leg of the reconciliation (the dbt mart) moves to DD-011, which builds the mart. The card's "Override" is the existing Deal Desk clearance on the Contract Check (DD-005, reason codes from DD-002); DD-010 logs it but doesn't rebuild it.
+
+**Decisions** (owner approved DEC-59 A, DEC-60 B, DEC-61 A, DEC-62 A)
+
+**DEC-59. What Finance and Deal Desk look at**
+| Option | Trade-offs |
+|---|---|
+| **A. Opportunity list view "Booking queue" + one summary report (chart, totals) (chosen)** | The list view is the daily inbox; the report groups by status, sums ARR waiting and shows the oldest deal. Four new Opportunity fields: Latest Check Reason, Queue Entered At, Days in Queue, Next Owner |
+| B. List view only | Cheapest, but no totals or chart |
+| C. Report and dashboard only | Totals, but no working inbox |
+*Example:* DL-08 · Blocked · next owner Deal Desk · 3 days · €56,380 ARR · "C-11 payment terms days: expected 30, found 60".
+
+**DEC-60. How the blocking reason reads**
+| Option | Trade-offs |
+|---|---|
+| A. Rule codes only (`Failed_Rules__c`) | No build, but "C-11" means nothing to Finance |
+| **B. The comparator writes a one-line `Summary__c` per check; Flow 5 copies it to the Opportunity (chosen)** | Deterministic, tested code; arrives through the same CSV; root causes first, at most three rules, 255 characters |
+| C. A Flow builds the text from the finding records | Loops in a Flow, harder to test |
+
+**DEC-61. Actions and the log**
+| Option | Trade-offs |
+|---|---|
+| **A. Two screen-Flow actions (Book deal, Send back to AE) and a `Booking_Event__c` row for every Booking Status change (chosen)** | A confirm step before booking, a reason code on every send-back, and an audit trail Finance can report on; feeds K-07 and K-08 in DD-011 |
+| B. Same actions, field history only | Less build; history is awkward to report on |
+| C. No actions; Finance edits the picklist | Cheapest; no confirmation and no send-back reason |
+*Knock-on (rules v1.6, data only):* send-back reason codes `contract_correction_needed`, `opportunity_data_wrong`, `missing_document`, `other` (note required) live in the rules JSON next to the override codes.
+
+**DEC-62. Finance export and reconciliation**
+| Option | Trade-offs |
+|---|---|
+| **A. `ARR_Y1__c` to `ARR_Y4__c` on the Opportunity, loaded from the deal data; `tools/sf/booking_export.py` writes the month's CSV and `reports/booking_recon_<period>.md` (chosen)** | Repeatable month-end file with proof it ties out: Salesforce aggregate = export rows = DD-004 engine from the quotes, plus Y1 = Booked ARR and schedule = engine per deal |
+| B. Report export by hand, totals compared by eye | No code, not repeatable |
+| C. Script only, schedule outside Salesforce | Finance can't see the schedule on the record |
+*Example:* DL-01 to DL-03 booked in 2026-12: Σ Booked ARR €223,852.00 in Salesforce, in the file and in the engine → RECONCILED.
+
+**Walkthrough (DL-08, Net 60 in the contract, Net 30 approved)**
+1. Closed Won → Checking; Queue Entered At is stamped. The check import gives BLOCK with the reason "C-11 payment terms days: expected 30, found 60". The queue shows it as Blocked, next owner Deal Desk.
+2. Deal Desk clicks **Send back to AE**, picks `contract_correction_needed`, writes "Net 60 in the signed copy; get the Net 30 amendment signed". Status Sent Back, next owner AE; Ada gets a Task due in 2 days; the log has a row with the code and note.
+3. The amended contract is checked again; run R002 is PASS → Ready to Book, next owner Finance (log row).
+4. Finance clicks **Book deal**, checks ARR €56,380, TCV €112,760 and the schedule (Y1 56,380, Y2 56,380), ticks the confirmation → Booked; Booking Date and Booked By are stamped (log row).
+5. At month end `booking_export.py --period 2026-12` writes the Finance file and the reconciliation.
+
+**Acceptance criteria**
+*Queue (DEC-59, DEC-60)*
+- [x] Comparator export adds `Summary__c` (root causes first, at most 3 rules, ≤ 255 characters, empty on PASS); `Contract_Check__c.Summary__c` field; Flow 5 copies it to `Opportunity.Latest_Check_Reason__c`
+- [x] Opportunity fields `Queue_Entered_At__c` (stamped by Flow 6 at Closed Won), `Days_In_Queue__c` (frozen at the booking date), `Next_Owner__c`; existing deals backfilled from their first check run
+- [x] List view "Booking queue" (Checking, Review, Blocked, Sent Back, Ready to Book) with status, next owner, days, ARR and reason
+- [ ] Report "Booking queue by status" (Booked ARR waiting by status, average and oldest days) with a chart, plus a one-page dashboard built from it in Setup and retrieved
+
+*Actions and log (DEC-61)*
+- [x] Booking Status gets "Sent Back"; rules v1.6 adds `send_back_reason_codes`; `Send_Back_Reason_Code__c` picklist = the rules list (test)
+- [x] "Book deal" action (Flow 10, Finance only): shows the figures and the schedule, needs a confirmation, books only from Ready to Book; the gate validation rule now also requires the prior status Ready to Book
+- [x] "Send back to AE" action (Flow 11, Deal Desk or Finance): reason code + note, Task for the owner; validation rule `DD_Send_Back_Rules` enforces who, from which status and the reason
+- [x] Flow 8 stamps Booking Date and Booked By on Booked, however the status was set
+- [x] Flow 9 writes one `Booking_Event__c` per status change (from, to, who, when, reason code, note, check outcome, ARR); clearance code when the change came from a clearance; nobody can edit or delete events
+- [x] Booking Status, Booking Date and send-back fields are read-only on the layout: the actions are the way in
+
+*Export and reconciliation (DEC-62)*
+- [x] `ARR_Y1__c` to `ARR_Y4__c` on the Opportunity, loaded for the 15 DL deals (Y1 = Booked ARR)
+- [x] `tools/sf/booking_export.py`: Finance CSV `out/finance/booking_export_<period>.csv` and `reports/booking_recon_<period>.md`; exit code 1 on any difference; offline tests on a replayed query
+- [x] Reconciliation: Σ Booked ARR and Σ TCV in Salesforce (aggregate query) = Σ in the export = Σ recomputed by the DD-004 engine from the quotes, and per deal Y1 = Booked ARR and schedule = engine. The dbt mart leg is added in DD-011
+
+*Shared*
+- [x] Deployed to the Developer Edition org; DD-010 rows in `docs/sf_test_script.md` run and pass (send back, book, refused book, log rows, queue, export)
+- [x] `docs/sf_flows.md` regenerated (11 numbered Flows) and the life-of-a-deal diagram extended; all tests pass
+
+**Est. days:** 1.5.
+**Proves:** "Reconcile bookings with Finance"; "check every closed-won deal against the signed contract before it's booked"; "build Salesforce reports and dashboards"; "Salesforce admin changes: fields, page layouts, validation rules, flows".
 
 ### DD-011 — Analytics
 - [ ] dbt models: stg_quotes, stg_approvals, stg_contract_checks → fct_quotes, fct_approvals, fct_bookings; dim_account, dim_product, dim_date

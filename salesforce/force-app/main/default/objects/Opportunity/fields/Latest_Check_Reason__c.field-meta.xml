@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Latest_Check_Reason__c</fullName>
+    <label>Latest Check Reason</label>
+    <description>Copied by DD_Contract_Check_Latest from the latest Contract Check Summary: why the deal is not ready to book.</description>
+    <inlineHelpText>Copied by DD_Contract_Check_Latest from the latest Contract Check Summary: why the deal is not ready to book.</inlineHelpText>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

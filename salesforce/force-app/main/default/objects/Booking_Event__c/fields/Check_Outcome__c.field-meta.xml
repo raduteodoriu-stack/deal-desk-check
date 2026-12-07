@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_Outcome__c</fullName>
+    <label>Check Outcome</label>
+    <description>Latest contract check outcome at the time (PASS, REVIEW, BLOCK).</description>
+    <inlineHelpText>Latest contract check outcome at the time (PASS, REVIEW, BLOCK).</inlineHelpText>
+    <length>10</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

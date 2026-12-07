@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Send_Back_Reason_Code__c</fullName>
+    <label>Send Back Reason Code</label>
+    <description>Why Deal Desk or Finance sent the deal back to the AE (rules v1.6 send_back_reason_codes). 'other' needs a note.</description>
+    <inlineHelpText>Why Deal Desk or Finance sent the deal back to the AE (rules v1.6 send_back_reason_codes). 'other' needs a note.</inlineHelpText>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>contract_correction_needed</fullName>
+                <default>false</default>
+                <label>contract_correction_needed</label>
+            </value>
+            <value>
+                <fullName>opportunity_data_wrong</fullName>
+                <default>false</default>
+                <label>opportunity_data_wrong</label>
+            </value>
+            <value>
+                <fullName>missing_document</fullName>
+                <default>false</default>
+                <label>missing_document</label>
+            </value>
+            <value>
+                <fullName>other</fullName>
+                <default>false</default>
+                <label>other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <required>false</required>
+    <type>Picklist</type>
+</CustomField>

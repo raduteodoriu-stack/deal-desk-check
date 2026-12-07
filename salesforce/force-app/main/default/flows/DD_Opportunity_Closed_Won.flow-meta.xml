@@ -13,7 +13,15 @@
                 <stringValue>Checking</stringValue>
             </value>
         </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Queue_Entered_At__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
     </assignments>
+    <description>DD-005 Flow 6: at Closed Won sets Booking Status = Checking. DD-010 adds Queue Entered At (now), so the booking queue can show days in queue.</description>
     <environments>Default</environments>
     <interviewLabel>DD Opportunity Closed Won {!$Flow.CurrentDateTime}</interviewLabel>
     <label>DD Opportunity Closed Won</label>

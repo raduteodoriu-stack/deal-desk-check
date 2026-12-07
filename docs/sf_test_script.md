@@ -86,3 +86,26 @@ Approval flow (on T-B20):
 | T-D7 | Field history | Metadata and history rows | Booking Status, Booking Date and the latest-check fields on Opportunity; the four clearance fields on Contract Check | PASS 2026-12-03: tracked in source and history rows written in T-A6 / T-A7 |
 
 Known limit (DEC-53, post-MVP card DD-015): setting an In Review quote back to Draft by hand leaves its approvals Pending in the queues. Flow 7 refuses a decision on them (the quote isn't In Review), so nothing is wrongly approved; recall is an improvement after the MVP.
+
+## E. DD-010 booking queue, actions, log and export
+
+Run after `salesforce/README.md` section 7. You play Deal Desk and Finance (both permission sets); Ada is the AE.
+Book only the deals named here, so the export example stays small. DL-12 was booked on 2026-12-06 in T-A7, before Flows 8 and 9 existed, so it has no Booked By and no Booking Event; it is kept as it is (a booking from before DD-010) and counts in the December export.
+
+| ID | Area | Step | Expected | Result |
+|---|---|---|---|---|
+| T-E1 | Reason (DEC-60) | Re-import the checks with Summary; open DL-08 and DL-01 | DL-08 Latest Check Reason = "C-11 payment terms days: expected 30, found 60"; DL-01 empty || PASS 2026-12-07: DL-08 shows the C-11 line; PASS deals empty |
+| T-E2 | Queue fields | After the backfill and ARR load, open DL-01 | Queue Entered At = the first check's run time (2026-12-01 23:42 UTC on dd-dev); Days in Queue filled; ARR Y1 146,000, Y2 193,500, Y3 231,000, Y4 blank || PASS 2026-12-07: Queue Entered At 2026-12-01 23:42 UTC (corrected after the first backfill took the rerun time); DL-01 Y1 146,000 / Y2 193,500 / Y3 231,000 |
+| T-E3 | List view (DEC-59) | Opportunities → "Booking queue" | 14 DL deals (DL-12 is already Booked from T-A7): 3 Ready to Book (next owner Finance), 9 Blocked and 2 Review (Deal Desk); reason column filled for the 11 || PASS 2026-12-07 (Radu) |
+| T-E4 | Report | Run "Booking queue by status" | Grand total Booked ARR = Σ of the 14 DL deals in the queue; chart by status; Oldest (days) per status || PASS 2026-12-07 (Radu) |
+| T-E5 | Who can act | Log in as Ada (Login As) → DL-08 | Neither Book deal nor Send back to AE works for her (not visible, or the Flow refuses to run) || PASS 2026-12-07 (Radu, as Ada) |
+| T-E6 | Send back (DEC-61) | As yourself: DL-08 → Send back to AE → `contract_correction_needed`, note "Net 60 in signed copy" | Status Sent Back, next owner AE; Ada has a Task due in 2 days; one Booking Event Blocked → Sent Back with code and note || PASS 2026-12-07: BE-00001 Blocked → Sent Back, contract_correction_needed, ARR 56,380; Task for Ada |
+| T-E7 | Send back rules | DL-09 → Send back with `other` and no note | The screen asks for a note; nothing saved || PASS 2026-12-07: nothing saved |
+| T-E8 | Book only when ready | DL-08 (Sent Back) → Book deal | "Only a deal that is Ready to Book can be booked"; nothing saved || PASS 2026-12-07 |
+| T-E9 | Clearance logged | DL-08: clear its check R001 with `customer_amendment_pending` and a reason (as in T-A6) | Status Ready to Book; Booking Event Sent Back → Ready to Book with reason code `customer_amendment_pending` || PASS 2026-12-07: BE-00002 Sent Back → Ready to Book, customer_amendment_pending |
+| T-E10 | Book (DEC-61) | DL-01 → Book deal → Next without choosing Yes, then with it | Without: "Complete this field"; with: Booked, Booking Date today, Booked By you; Booking Event Ready to Book → Booked with ARR 146,000 || PASS 2026-12-07 after one fix: the first version's checkbox didn't register the tick, so it became a required Yes choice (Flow 10 v2). BE-00003, DL-01 Booked by Radu |
+| T-E11 | Gate still holds | `sf data update record --sobject Opportunity --where "Deal_Id__c='DL-04'" --values "Booking_Status__c=Booked"` | Refused by `DD_Booked_Needs_Passed_Check` (Blocked, not Ready to Book) || PASS 2026-12-07: refused with the gate message ("…Closed Won and Ready to Book…") |
+| T-E12 | Stamp outside the action | Book DL-02, DL-03 and DL-08 (Ready to Book after T-E9) with `sf data update record` | Booked; Booking Date and Booked By stamped by Flow 8; three Booking Events || PASS 2026-12-07: DL-02, DL-03, DL-08 Booked, stamped; BE-00004 to BE-00006 |
+| T-E13 | Log is read-only | As Ada, open a Booking Event | No Edit or Delete || PASS 2026-12-07 (Radu) |
+| T-E14 | Export (DEC-62) | `python tools/sf/booking_export.py --period <this month>` | 5 rows (DL-12, booked on 2026-12-06 in T-A7, plus DL-01, DL-02, DL-03, DL-08); report RECONCILED: Σ Booked ARR €310,232.00 in Salesforce, file and engine; schedules match || PASS 2026-12-07: 5 rows, Σ Booked ARR €310,232.00 and Σ TCV €851,144.00 equal in Salesforce, file and engine (`reports/booking_recon_2026-12.md`); 2027-01 empty month reconciles too |
+

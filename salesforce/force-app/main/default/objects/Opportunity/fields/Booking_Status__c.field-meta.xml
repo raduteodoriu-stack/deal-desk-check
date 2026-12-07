@@ -2,8 +2,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Booking_Status__c</fullName>
     <label>Booking Status</label>
-    <description>Booking gate (DEC-10). Set by Flows except Booked, which only Finance sets.</description>
-    <inlineHelpText>Booking gate (DEC-10). Set by Flows except Booked, which only Finance sets.</inlineHelpText>
+    <description>Booking gate (DEC-10). Set by Flows; Sent Back by Deal Desk or Finance and Booked by Finance, through the DD-010 actions.</description>
+    <inlineHelpText>Booking gate (DEC-10). Set by Flows; Sent Back by Deal Desk or Finance and Booked by Finance, through the DD-010 actions.</inlineHelpText>
     <required>false</required>
     <valueSet>
         <restricted>true</restricted>
@@ -28,6 +28,11 @@
                 <fullName>Blocked</fullName>
                 <default>false</default>
                 <label>Blocked</label>
+            </value>
+            <value>
+                <fullName>Sent Back</fullName>
+                <default>false</default>
+                <label>Sent Back</label>
             </value>
             <value>
                 <fullName>Ready to Book</fullName>

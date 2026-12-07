@@ -16,12 +16,16 @@ These are the same files that are deployed to the org, so each diagram shows the
 | 5 | [`DD_Contract_Check_Latest`](#dd_contract_check_latest) | Contract_Check__c, after save (create and update) | none | 1 lookup, 2 decisions, 2 assignments, 1 loop, 2 updates, 2 formulas |
 | 6 | [`DD_Opportunity_Closed_Won`](#dd_opportunity_closed_won) | Opportunity, before save (create and update) | none | 1 assignment |
 | 7 | [`DD_Approval_Decide`](#dd_approval_decide) | Screen Flow, launched by a user | A-06, A-07, A-08 | 5 lookups, 3 decisions, 1 assignment, 1 update, 6 screens, 5 formulas |
+| 8 | [`DD_Opportunity_Booking_Stamp`](#dd_opportunity_booking_stamp) | Opportunity, before save (update) | none | 1 assignment |
+| 9 | [`DD_Booking_Status_Log`](#dd_booking_status_log) | Opportunity, after save (update) | none | 1 lookup, 2 decisions, 3 assignments, 1 create |
+| 10 | [`DD_Book_Deal`](#dd_book_deal) | Screen Flow, launched by a user | none | 1 lookup, 1 decision, 1 update, 4 screens, 2 formulas |
+| 11 | [`DD_Send_Back`](#dd_send_back) | Screen Flow, launched by a user | none | 1 lookup, 1 decision, 1 create, 1 update, 4 screens, 3 formulas |
 
-8 Flows, 115 elements and 129 formulas in total. All are stored with status Active.
+12 Flows, 138 elements and 134 formulas in total. All are stored with status Active.
 
 ## Life of a deal
 
-How the eight Flows fit together, from a new quote to a booked deal. This one diagram is written by hand, because no single Flow file holds the whole story; a test checks that it names every Flow below. Nothing books automatically: a person approves, a person clears, and Finance books.
+How the twelve Flows fit together, from a new quote to a booked and exported deal. This one diagram is written by hand, because no single Flow file holds the whole story; a test checks that it names every Flow below. Nothing books automatically: a person approves, a person clears, and Finance books.
 
 ```mermaid
 flowchart TD
@@ -49,23 +53,33 @@ flowchart TD
   end
   subgraph CB["Contract-to-booking check"]
     won(["Opportunity is set to Closed Won"])
-    f6["DD_Opportunity_Closed_Won<br/>Booking Status = Checking"]
-    chk["Contract checker (Python, outside Salesforce)<br/>compares the signed contract with the quote;<br/>the result is imported as a Contract Check"]
+    f6["DD_Opportunity_Closed_Won<br/>Booking Status = Checking, queue clock starts"]
+    chk["Contract checker (Python, outside Salesforce)<br/>compares the signed contract with the quote;<br/>the result and a one-line reason are imported as a Contract Check"]
     f5{"DD_Contract_Check_Latest<br/>Outcome of the newest check?"}
-    bRev["Booking Status = Review or Blocked"]
+    bRev["Booking Status = Review or Blocked<br/>(Booking queue list view: next owner Deal Desk)"]
     clr["A named person with the clearance permission,<br/>not the deal owner, clears it with a reason"]
-    bReady["Booking Status = Ready to Book"]
-    gate{"Finance sets Booked<br/>Validation rule DD_Booked_Needs_Passed_Check"}
-    booked(["Booked"])
+    sb[/"DD_Send_Back (screen, Deal Desk or Finance)<br/>reason code + note; Booking Status = Sent Back;<br/>Task for the AE"/]
+    fix(["AE fixes the contract or the opportunity;<br/>the check runs again"])
+    bReady["Booking Status = Ready to Book<br/>(next owner Finance)"]
+    gate{"DD_Book_Deal (screen, Finance): confirm the figures<br/>Validation rule DD_Booked_Needs_Passed_Check"}
+    booked(["Booked<br/>DD_Opportunity_Booking_Stamp sets booking date and booked by"])
     refused[["Save refused"]]
+    log[("DD_Booking_Status_Log<br/>one Booking Event per status change:<br/>who, when, reason code, ARR")]
+    exp["booking_export.py at month end:<br/>Finance CSV + reconciliation"]
     won --> f6 --> chk --> f5
     f5 -->|"PASS"| bReady
     f5 -->|"REVIEW or BLOCK"| bRev
     bRev --> clr -->|"DD_Contract_Check_Latest runs again"| bReady
+    bRev --> sb
+    bReady --> sb
+    sb --> fix --> chk
     bReady --> gate
-    bRev -->|"Someone tries to book"| gate
-    gate -->|"Check is PASS or cleared, user has Book Deal"| booked
+    gate -->|"Ready to Book, check PASS or cleared, user has Book Deal"| booked
     gate -->|"Otherwise"| refused
+    booked --> exp
+    f5 -.-> log
+    sb -.-> log
+    booked -.-> log
   end
   qApp --> won
 ```
@@ -74,7 +88,7 @@ flowchart TD
 
 ![Setup, Flows list: the eight DD Flows, all with the Active box ticked](sf_screenshots/09_flows_active.png)
 
-*Shot 09. Setup → Flows in the Developer Edition org: the eight unmanaged `DD` Flows, all Active (seven autolaunched, one screen Flow). The two Managed-Installed rows below them ship with the org and are not part of this project.*
+*Shot 09, taken when the MVP closed (DD-013), before DD-010 added four booking Flows (8 to 11). Setup → Flows in the Developer Edition org: the eight unmanaged `DD` Flows, all Active (seven autolaunched, one screen Flow). The two Managed-Installed rows below them ship with the org and are not part of this project.*
 
 ## How to read the diagrams
 
@@ -290,7 +304,7 @@ flowchart TD
 
 **Flow 5: DD Contract Check Latest.** Starts on: Contract_Check__c, after save (create and update). 1 lookup, 2 decisions, 2 assignments, 1 loop, 2 updates, 2 formulas.
 
-After a Contract Check is created or its outcome or clearance changes: marks only the newest check on the Opportunity as Is Latest, then copies its outcome and cleared flag to the Opportunity and sets Booking Status (PASS or cleared = Ready to Book, REVIEW = Review, BLOCK = Blocked). Never touches a deal already Booked (DEC-10). Never books: Finance books manually. DD-005 Flow 5.
+After a Contract Check is created or its outcome or clearance changes: marks only the newest check on the Opportunity as Is Latest, then copies its outcome, cleared flag and one-line summary (DD-010, Latest Check Reason) to the Opportunity and sets Booking Status (PASS or cleared = Ready to Book, REVIEW = Review, BLOCK = Blocked). Never touches a deal already Booked (DEC-10). Never books: Finance books manually. DD-005 Flow 5.
 
 ```mermaid
 flowchart TD
@@ -319,6 +333,8 @@ flowchart TD
 ## DD_Opportunity_Closed_Won
 
 **Flow 6: DD Opportunity Closed Won.** Starts on: Opportunity, before save (create and update). 1 assignment.
+
+At Closed Won sets Booking Status = Checking. DD-010 adds Queue Entered At (now), so the booking queue can show days in queue.
 
 ```mermaid
 flowchart TD
@@ -368,4 +384,98 @@ flowchart TD
   n_asgCount --> n_updDecision
   n_updDecision --> n_scrDone
   n_updDecision -.->|"Fault"| n_scrError
+```
+
+## DD_Opportunity_Booking_Stamp
+
+**Flow 8: DD Opportunity Booking Stamp.** Starts on: Opportunity, before save (update). 1 assignment.
+
+DD-010 Flow 8: when Booking Status becomes Booked (through the Book deal action or an inline edit), stamps Booking Date (today) and Booked By (the user). The gate validation rule DD_Booked_Needs_Passed_Check decides whether the save is allowed; this Flow only records it.
+
+```mermaid
+flowchart TD
+  START(["Start: Opportunity, before save (update)"])
+  n_setStamp["Stamp booking date and user"]
+  START --> n_setStamp
+```
+
+## DD_Booking_Status_Log
+
+**Flow 9: DD Booking Status Log.** Starts on: Opportunity, after save (update). 1 lookup, 2 decisions, 3 assignments, 1 create.
+
+DD-010 Flow 9 (DEC-61 A): after every Booking Status change on an Opportunity, writes one Booking Event with from and to status, who, when, the Booked ARR, the latest check outcome and the reason: the Deal Desk clearance code when the change came from a clearance, the send-back code when the deal was sent back. The log is the audit trail for Finance and the source for K-07 and K-08 in DD-011.
+
+```mermaid
+flowchart TD
+  START(["Start: Opportunity, after save (update)"])
+  n_getLatestCheck[("Get latest check")]
+  n_dHasCheck{"Has a check?"}
+  n_asgCheck["Remember the check"]
+  n_dWhy{"Why did the status change?"}
+  n_asgCleared["Reason = clearance"]
+  n_asgSentBack["Reason = send-back"]
+  n_createEvent["Create: Create booking event"]
+  START --> n_getLatestCheck
+  n_getLatestCheck --> n_dHasCheck
+  n_dHasCheck -->|"Has check"| n_asgCheck
+  n_dHasCheck -->|"No check yet"| n_dWhy
+  n_asgCheck --> n_dWhy
+  n_dWhy -->|"Cleared by Deal Desk"| n_asgCleared
+  n_dWhy -->|"Sent back"| n_asgSentBack
+  n_dWhy -->|"Other change"| n_createEvent
+  n_asgCleared --> n_createEvent
+  n_asgSentBack --> n_createEvent
+```
+
+## DD_Book_Deal
+
+**Flow 10: DD Book Deal.** Starts on: Screen Flow, launched by a user. 1 lookup, 1 decision, 1 update, 4 screens, 2 formulas.
+
+DD-010 Flow 10 (DEC-61 A): the Book deal action for Finance. Shows the figures Finance books (Booked ARR, ACV, TCV, term, ARR schedule, latest check), asks for a required confirmation choice, then sets Booking Status = Booked. Only a deal that is Ready to Book can be booked; the gate validation rule still decides (PASS or cleared, Book Deal permission). Booking Date, Booked By and the Booking Event are written by Flows 8 and 9.
+
+```mermaid
+flowchart TD
+  START(["Start: Screen Flow, launched by a user"])
+  n_getOpp[("Get opportunity")]
+  n_dReady{"Ready to book?"}
+  n_scrConfirm[/"Screen: Confirm booking"/]
+  n_scrNotReady[/"Screen: Not ready"/]
+  n_updBook["Update: Set Booked"]
+  n_scrDone[/"Screen: Booked"/]
+  n_scrError[/"Screen: Error"/]
+  START --> n_getOpp
+  n_getOpp --> n_dReady
+  n_dReady -->|"Ready"| n_scrConfirm
+  n_dReady -->|"Not ready"| n_scrNotReady
+  n_scrConfirm --> n_updBook
+  n_updBook --> n_scrDone
+  n_updBook -.->|"Fault"| n_scrError
+```
+
+## DD_Send_Back
+
+**Flow 11: DD Send Back.** Starts on: Screen Flow, launched by a user. 1 lookup, 1 decision, 1 create, 1 update, 4 screens, 3 formulas.
+
+DD-010 Flow 11 (DEC-61 A): the Send back to AE action for Deal Desk and Finance. From Review, Blocked or Ready to Book: asks for a reason code (rules v1.6 send_back_reason_codes) and a note, sets Booking Status = Sent Back and gives the opportunity owner a Task due in 2 days. The validation rule DD_Send_Back_Rules enforces who, from which status and the reason; Flow 9 logs the event. The deal comes back into the queue when the next contract check is imported (Flow 5).
+
+```mermaid
+flowchart TD
+  START(["Start: Screen Flow, launched by a user"])
+  n_getOpp[("Get opportunity")]
+  n_dCan{"Can be sent back?"}
+  n_scrSendBack[/"Screen: Send back to AE"/]
+  n_scrNotAllowed[/"Screen: Not allowed"/]
+  n_updSendBack["Update: Set Sent Back"]
+  n_createTask["Create: Task for the AE"]
+  n_scrError[/"Screen: Error"/]
+  n_scrDone[/"Screen: Sent back"/]
+  START --> n_getOpp
+  n_getOpp --> n_dCan
+  n_dCan -->|"Review, Blocked or Ready to Book"| n_scrSendBack
+  n_dCan -->|"Other status"| n_scrNotAllowed
+  n_scrSendBack --> n_updSendBack
+  n_updSendBack --> n_createTask
+  n_updSendBack -.->|"Fault"| n_scrError
+  n_createTask --> n_scrDone
+  n_createTask -.->|"Fault"| n_scrError
 ```

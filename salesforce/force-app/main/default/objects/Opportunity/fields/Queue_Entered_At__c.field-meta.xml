@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Queue_Entered_At__c</fullName>
+    <label>Queue Entered At</label>
+    <description>When the deal entered the booking queue (Booking Status = Checking at Closed Won). Set by DD_Opportunity_Closed_Won.</description>
+    <inlineHelpText>When the deal entered the booking queue (Booking Status = Checking at Closed Won). Set by DD_Opportunity_Closed_Won.</inlineHelpText>
+    <required>false</required>
+    <type>DateTime</type>
+</CustomField>

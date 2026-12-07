@@ -16,7 +16,7 @@ The deal desk fixes these with one written policy, an approval path the system w
 | # | Deliverable | Where | What it contains |
 |---|---|---|---|
 | 1 | Scope statement | This card: In scope / Out of scope | The MVP boundary and the deferred list, so every later card can be checked against it |
-| 2 | Decision log | This card: Decisions | DEC-01 to DEC-58 with the option chosen and why. New decisions get the next DEC number here |
+| 2 | Decision log | This card: Decisions | DEC-01 to DEC-62 with the option chosen and why. New decisions get the next DEC number here |
 | 3 | Stakeholder map and RACI | This card: Stakeholders, RACI | Who needs what, and who is Responsible / Accountable / Consulted / Informed at each step |
 | 4 | To-be process map | This card: Process map | The quote-to-booking flow the MVP implements, with the system steps and the human steps |
 | 5 | Glossary | This card: Glossary | Each term links to its definition in DD-002, so there is one definition per term |
@@ -45,7 +45,8 @@ R = does the work · A = owns the outcome (one per row) · C = consulted · I = 
 | Approve non-standard terms (N-rules) | I | C | R/A for Deal Desk items | R/A for Finance/CFO items | R/A for legal items | | Routes |
 | Mark Closed Won at last signature | R | A | I | I | | | Sets Booking Status = Checking |
 | Run the contract check | | | A | I | | | R (pre-check, LLM, comparator) |
-| Clear a REVIEW or BLOCK, or send back | C | C | R/A | C | C for C-17 | | Logs who, when, reason |
+| Clear a REVIEW or BLOCK | C | C | R/A | C | C for C-17 | | Logs who, when, reason |
+| Send a deal back to the AE (DD-010) | R (fixes) | I | A | R | | | Logs who, when, reason code; Task for the AE |
 | Book the deal | I | I | C | R/A | | I | Gate enforces PASS or cleared |
 | Change the policy (rules version) | C | C | R | C (A for discount bands and payment terms) | C | A | Tests re-run |
 
@@ -87,7 +88,7 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 
 ## Out of scope (v1)
 - n8n orchestration and any Salesforce API integration (deferred, DD-009).
-- Booking queue, override UI and Finance export beyond the gate itself (deferred, DD-010).
+- Booking queue, override UI and Finance export beyond the gate itself (deferred, DD-010; built after the MVP, DEC-59 to DEC-62).
 - dbt / Superset analytics (deferred, DD-011). The MVP reports K-09, K-10 and K-11 from the test report.
 - Claude skills packaging (deferred, first add-on after the MVP, DD-012).
 - PDF parsing and scanned documents. Contracts are plain text in v1. The C-20 page-sequence check stays; the text-layer check is deferred.
@@ -167,6 +168,10 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 | DEC-56 | DD-013 Flow evidence (widens DEC-55) | A. Add Flow Builder canvas shots for the three Flows that carry the policy / B. One canvas per Flow, all eight / C. Record pages only | **A** (owner asked for Flow shots): `09_flow_route_quote.png` (Flow 1 routing, one readable crop because it has about 120 elements), `10_flow_quote_after_save.png` (Flow 2 submit, supersede, approvals per role), `11_flow_approval_decide.png` (Flow 7 queue, expiry and open checks, fault path). They show that the automation was built by hand; the other five Flows stay documented in `docs/sf_flow_spec.md` and in source |
 | DEC-57 | DD-013 shot 03 content (refines DEC-55) | A. Approvals decided with business days vs target (A-08) / B. AE refused by the queue check (A-06) / C. Re-approval on change (A-05) / D. Policy block before approval (N-08) / (was: reject without comment) | **A + C** (owner): `03_approvals_decided_sla.png` replaces `03_reject_needs_comment.png`, and `03b_reapproval_on_change.png` is added. They show the SLA and the version control a deal desk lead looks for; the reject-comment rule stays proven by T-B25. Owner also added `02b_approval_record.png` (one Pending approval as the approver sees it: rule, SLA target, queue owner, actions). Shot set: 10 record pages + 3 Flow canvases, plus optional 09b. Quote layout's Quote Approvals related list gains Business Days and Target Business Days |
 | DEC-58 | DD-013 Flow evidence, revised (replaces the three canvas shots of DEC-56) | A. Diagrams generated from the Flow source, plus one Setup → Flows list shot / B. Canvas shots stitched from several crops / C. Screen recording of the canvases | **A** (owner; the canvases don't fit a screen readably): `tools/sf/flow_to_mermaid.py` reads the eight `DD_*.flow-meta.xml` files and writes `docs/sf_flows.md` (inventory table and one Mermaid diagram per Flow); a test fails if the document is out of date or drops an element or connector. `09_flows_active.png` shows all eight active in the org. Shots `09_flow_route_quote.png`, `10_flow_quote_after_save.png`, `11_flow_approval_decide.png` and optional 09b are dropped, so the list is 11 shots: 10 record pages + 1 Setup page. Why: the diagrams come from the deployed files, so they can't drift from the build, and they stay readable on GitHub |
+| DEC-59 | DD-010 what Finance and Deal Desk look at | A. Opportunity list view "Booking queue" + one summary report with a chart / B. List view only / C. Report and dashboard only | **A:** the list view is the daily inbox, the report gives ARR waiting by status and the oldest deal; adds Latest Check Reason, Queue Entered At, Days in Queue and Next Owner on the Opportunity |
+| DEC-60 | DD-010 how the blocking reason reads | A. Rule codes only / B. Comparator writes a one-line Summary per check, Flow 5 copies it to the Opportunity / C. A Flow builds the text from the findings | **B:** deterministic and tested, no Flow loops; e.g. "C-11 payment terms days: expected 30, found 60" |
+| DEC-61 | DD-010 actions and the log | A. Two screen-Flow actions (Book deal, Send back to AE) + a Booking Event row per status change / B. Same actions, field history only / C. No actions | **A:** a confirmation before booking, a reason code on every send-back, an audit trail Finance can report on and the data for K-07 and K-08. Knock-on: rules v1.6 adds `send_back_reason_codes` (data only) |
+| DEC-62 | DD-010 Finance export and reconciliation | A. ARR_Y1 to ARR_Y4 on the Opportunity + `tools/sf/booking_export.py` (Finance CSV + three-way reconciliation report) / B. Report export compared by eye / C. Script only, schedule outside Salesforce | **A:** a repeatable month-end file that proves Salesforce = export = DD-004 engine; the dbt leg comes with DD-011. Card change approved with it: DD-010 no longer waits for DD-009, and DD-009 moves to last |
 
 ## Glossary
 One definition per term, kept in DD-002. This list only points to it.
@@ -218,7 +223,7 @@ Measured on the synthetic test set. These are not claims about real impact.
 
 ## Acceptance criteria
 - [x] Scope, out of scope and stakeholders agreed
-- [x] DEC-01 to DEC-58 decided and recorded here
+- [x] DEC-01 to DEC-58 decided and recorded here (MVP); DEC-59 to DEC-62 added for DD-010
 - [x] RACI reviewed and agreed by the owner (Finance books and owns the booking; Deal Desk clears)
 - [x] To-be process map reviewed by the owner; it matches the DD-005 Flows (parallel approvals, no placeholder check, separate Review and Blocked, Finance books) and the DD-008 outcomes
 - [x] Glossary terms link to DD-002, with no second definition anywhere else

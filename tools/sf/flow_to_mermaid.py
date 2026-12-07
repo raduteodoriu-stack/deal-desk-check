@@ -56,6 +56,10 @@ FLOW_NUMBERS = {
     "DD_Contract_Check_Latest": "5",
     "DD_Opportunity_Closed_Won": "6",
     "DD_Approval_Decide": "7",
+    "DD_Opportunity_Booking_Stamp": "8",
+    "DD_Booking_Status_Log": "9",
+    "DD_Book_Deal": "10",
+    "DD_Send_Back": "11",
 }
 RULE_ID = re.compile(r"\b([ACNPQ])[-_](\d{2})\b")
 MIN_GROUP = 3  # a run of at least this many lookups on one object becomes one box
@@ -296,7 +300,7 @@ def _counts_text(flow: Flow) -> str:
 
 def load_flows(flow_dir: Path = FLOW_DIR) -> list:
     flows = [parse_flow(p) for p in sorted(flow_dir.glob("DD_*.flow-meta.xml"))]
-    return sorted(flows, key=lambda f: (f.number, f.api_name))
+    return sorted(flows, key=lambda f: (int("".join(c for c in f.number if c.isdigit()) or 0), f.number, f.api_name))
 
 
 # Written by hand: it joins the Flows into one story, which no single Flow file holds.
@@ -326,23 +330,33 @@ LIFE_OF_A_DEAL = """flowchart TD
   end
   subgraph CB["Contract-to-booking check"]
     won(["Opportunity is set to Closed Won"])
-    f6["DD_Opportunity_Closed_Won<br/>Booking Status = Checking"]
-    chk["Contract checker (Python, outside Salesforce)<br/>compares the signed contract with the quote;<br/>the result is imported as a Contract Check"]
+    f6["DD_Opportunity_Closed_Won<br/>Booking Status = Checking, queue clock starts"]
+    chk["Contract checker (Python, outside Salesforce)<br/>compares the signed contract with the quote;<br/>the result and a one-line reason are imported as a Contract Check"]
     f5{"DD_Contract_Check_Latest<br/>Outcome of the newest check?"}
-    bRev["Booking Status = Review or Blocked"]
+    bRev["Booking Status = Review or Blocked<br/>(Booking queue list view: next owner Deal Desk)"]
     clr["A named person with the clearance permission,<br/>not the deal owner, clears it with a reason"]
-    bReady["Booking Status = Ready to Book"]
-    gate{"Finance sets Booked<br/>Validation rule DD_Booked_Needs_Passed_Check"}
-    booked(["Booked"])
+    sb[/"DD_Send_Back (screen, Deal Desk or Finance)<br/>reason code + note; Booking Status = Sent Back;<br/>Task for the AE"/]
+    fix(["AE fixes the contract or the opportunity;<br/>the check runs again"])
+    bReady["Booking Status = Ready to Book<br/>(next owner Finance)"]
+    gate{"DD_Book_Deal (screen, Finance): confirm the figures<br/>Validation rule DD_Booked_Needs_Passed_Check"}
+    booked(["Booked<br/>DD_Opportunity_Booking_Stamp sets booking date and booked by"])
     refused[["Save refused"]]
+    log[("DD_Booking_Status_Log<br/>one Booking Event per status change:<br/>who, when, reason code, ARR")]
+    exp["booking_export.py at month end:<br/>Finance CSV + reconciliation"]
     won --> f6 --> chk --> f5
     f5 -->|"PASS"| bReady
     f5 -->|"REVIEW or BLOCK"| bRev
     bRev --> clr -->|"DD_Contract_Check_Latest runs again"| bReady
+    bRev --> sb
+    bReady --> sb
+    sb --> fix --> chk
     bReady --> gate
-    bRev -->|"Someone tries to book"| gate
-    gate -->|"Check is PASS or cleared, user has Book Deal"| booked
+    gate -->|"Ready to Book, check PASS or cleared, user has Book Deal"| booked
     gate -->|"Otherwise"| refused
+    booked --> exp
+    f5 -.-> log
+    sb -.-> log
+    booked -.-> log
   end
   qApp --> won"""
 
@@ -374,7 +388,7 @@ def render(flows: list) -> str:
     out += [
         "## Life of a deal",
         "",
-        "How the eight Flows fit together, from a new quote to a booked deal. This one diagram is written by hand, "
+        "How the twelve Flows fit together, from a new quote to a booked and exported deal. This one diagram is written by hand, "
         "because no single Flow file holds the whole story; a test checks that it names every Flow below. "
         "Nothing books automatically: a person approves, a person clears, and Finance books.",
         "",
@@ -384,7 +398,7 @@ def render(flows: list) -> str:
         "",
         "![Setup, Flows list: the eight DD Flows, all with the Active box ticked](sf_screenshots/09_flows_active.png)",
         "",
-        "*Shot 09. Setup → Flows in the Developer Edition org: the eight unmanaged `DD` Flows, all Active "
+        "*Shot 09, taken when the MVP closed (DD-013), before DD-010 added four booking Flows (8 to 11). Setup → Flows in the Developer Edition org: the eight unmanaged `DD` Flows, all Active "
         "(seven autolaunched, one screen Flow). The two Managed-Installed rows below them ship with the org "
         "and are not part of this project.*",
         "",

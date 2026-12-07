@@ -187,13 +187,40 @@ def opportunity_rows(rules: Rules, quotes: list[dict], deals: list[dict]) -> lis
                      "Term_Months__c": o["term_months"], "Booked_ARR__c": o["booked_arr"], "ACV__c": o["acv"],
                      "TCV__c": o["tcv"], "Concession_Value__c": o["concession_value"],
                      "Pricebook2.Pricebook_Key__c": PB_ACAD if is_academic_quote(rules, q) else PB_STD,
-                     "Amended_Contract__r.Contract_Ref__c": o.get("amended_contract_ref")})
+                     "Amended_Contract__r.Contract_Ref__c": o.get("amended_contract_ref"),
+                     **arr_schedule_columns(o["arr_schedule"])})
     return rows
+
+
+ARR_YEARS = 4  # longest term in the test set is 48 months (QT-05); DL deals run up to 36
+
+
+def arr_schedule_columns(schedule: list) -> dict:
+    """DD-010 (DEC-62 A): ARR_Y1__c..ARR_Y4__c from the deal's contracted ARR schedule (DD-002 ARR_y)."""
+    if len(schedule) > ARR_YEARS:
+        raise ValueError(f"ARR schedule has {len(schedule)} years; the org has fields for {ARR_YEARS}")
+    return {f"ARR_Y{y}__c": (schedule[y - 1] if y <= len(schedule) else None) for y in range(1, ARR_YEARS + 1)}
+
+
+def queue_backfill_rows(deals: list[dict], checks_csv: Path) -> list[dict]:
+    """DD-010: Queue_Entered_At__c for deals that went Closed Won before the field existed.
+
+    Uses the Run_At__c of each deal's first DD-008 check (the moment it was in the queue at the latest);
+    deals without a check are left out. One-off: a fresh load gets the stamp from DD_Opportunity_Closed_Won.
+    """
+    if not checks_csv.exists():
+        return []
+    with checks_csv.open(encoding="utf-8") as fh:
+        first: dict[str, str] = {}
+        for r in csv.DictReader(fh):
+            deal = r["Opportunity__r.Deal_Id__c"]
+            first[deal] = min(first.get(deal, r["Run_At__c"]), r["Run_At__c"])
+    return [{"Deal_Id__c": c["key"], "Queue_Entered_At__c": first[c["key"]]} for c in deals if c["key"] in first]
 
 
 OPP_COLUMNS = ["Deal_Id__c", "Name", "Account.Account_Ref__c", "StageName", "CloseDate", "Term_Months__c",
                "Booked_ARR__c", "ACV__c", "TCV__c", "Concession_Value__c", "Pricebook2.Pricebook_Key__c",
-               "Amended_Contract__r.Contract_Ref__c"]
+               "Amended_Contract__r.Contract_Ref__c", "ARR_Y1__c", "ARR_Y2__c", "ARR_Y3__c", "ARR_Y4__c"]
 
 QUOTE_COLUMNS = ["Quote_Key__c", "Name", "Opportunity.Deal_Id__c", "Pricebook2.Pricebook_Key__c", "Status",
                  "ExpirationDate", "Quote_Date__c", "Start_Date__c", "End_Date__c", "Term_Months__c", "Deal_Type__c",
@@ -311,6 +338,9 @@ def main(argv=None) -> int:
         _write(out / "08_opportunities.csv", *with_owner(OPP_COLUMNS, opportunity_rows(rules, quotes, deals), args.ae_username, OPP_OWNER_COLUMN)),
         _write(out / "09_quotes.csv", *with_owner(QUOTE_COLUMNS, [quote_row(rules, c["key"], c["quote"]) for c in quotes], args.ae_username, QUOTE_OWNER_COLUMN)),
     ]
+    backfill = queue_backfill_rows(deals, ROOT / "out" / "contract_checks.csv")
+    if backfill:
+        written.append(_write(out / "11_queue_backfill.csv", ["Deal_Id__c", "Queue_Entered_At__c"], backfill))
     if args.std_pricebook_id:
         std, custom = pbe_rows(rules, args.std_pricebook_id)
         cols = ["Pricebook2Id", "Product2.SKU__c", "UnitPrice", "IsActive", "UseStandardPrice"]

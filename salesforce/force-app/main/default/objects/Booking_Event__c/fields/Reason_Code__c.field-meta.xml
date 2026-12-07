@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_Code__c</fullName>
+    <label>Reason Code</label>
+    <description>Clearance code (override_reason_codes) when the change came from a Deal Desk clearance; send-back code when sent back; else blank.</description>
+    <inlineHelpText>Clearance code (override_reason_codes) when the change came from a Deal Desk clearance; send-back code when sent back; else blank.</inlineHelpText>
+    <length>80</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

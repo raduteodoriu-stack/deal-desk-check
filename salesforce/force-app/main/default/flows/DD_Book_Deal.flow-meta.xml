@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <choices>
+        <name>chConfirm</name>
+        <choiceText>Yes: I checked these figures against the signed contract and the billing set-up</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>confirmed</stringValue>
+        </value>
+    </choices>
+    <decisions>
+        <name>dReady</name>
+        <label>Ready to book?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>scrNotReady</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not ready</defaultConnectorLabel>
+        <rules>
+            <name>ready</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>getOpp.Booking_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Ready to Book</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>scrConfirm</targetReference>
+            </connector>
+            <label>Ready</label>
+        </rules>
+    </decisions>
+    <description>DD-010 Flow 10 (DEC-61 A): the Book deal action for Finance. Shows the figures Finance books (Booked ARR, ACV, TCV, term, ARR schedule, latest check), asks for a required confirmation choice, then sets Booking Status = Booked. Only a deal that is Ready to Book can be booked; the gate validation rule still decides (PASS or cleared, Book Deal permission). Booking Date, Booked By and the Booking Event are written by Flows 8 and 9.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>fxCleared</name>
+        <dataType>String</dataType>
+        <expression>IF({!getOpp.Latest_Check_Cleared__c}, " (cleared by Deal Desk)", "")</expression>
+    </formulas>
+    <formulas>
+        <name>fxFaultReason</name>
+        <dataType>String</dataType>
+        <expression>IF(
+          CONTAINS({!$Flow.FaultMessage}, "FIELD_CUSTOM_VALIDATION_EXCEPTION: "),
+          MID({!$Flow.FaultMessage},
+              FIND("FIELD_CUSTOM_VALIDATION_EXCEPTION: ", {!$Flow.FaultMessage}) + 35,
+              FIND(". You can look up", {!$Flow.FaultMessage})
+                - FIND("FIELD_CUSTOM_VALIDATION_EXCEPTION: ", {!$Flow.FaultMessage}) - 35),
+          {!$Flow.FaultMessage}
+        )</expression>
+    </formulas>
+    <interviewLabel>DD Book Deal {!$Flow.CurrentDateTime}</interviewLabel>
+    <isAdditionalPermissionRequiredToRun>true</isAdditionalPermissionRequiredToRun>
+    <label>DD Book Deal</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>getOpp</name>
+        <label>Get opportunity</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>dReady</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>updBook</name>
+        <label>Set Booked</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>scrDone</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>scrError</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Booking_Status__c</field>
+            <value>
+                <stringValue>Booked</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <runInMode>SystemModeWithoutSharing</runInMode>
+    <screens>
+        <name>scrConfirm</name>
+        <label>Confirm booking</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>updBook</targetReference>
+        </connector>
+        <fields>
+            <name>dtFigures</name>
+            <fieldText>&lt;p&gt;&lt;b&gt;{!getOpp.Name}&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Booked ARR: {!getOpp.Booked_ARR__c} · ACV: {!getOpp.ACV__c} · TCV: {!getOpp.TCV__c} · Term: {!getOpp.Term_Months__c} months&lt;/p&gt;&lt;p&gt;ARR schedule (blank = after the term): Y1 {!getOpp.ARR_Y1__c} · Y2 {!getOpp.ARR_Y2__c} · Y3 {!getOpp.ARR_Y3__c} · Y4 {!getOpp.ARR_Y4__c}&lt;/p&gt;&lt;p&gt;Concession value (not in ARR or TCV): {!getOpp.Concession_Value__c}&lt;/p&gt;&lt;p&gt;Latest contract check: {!getOpp.Latest_Check_Outcome__c}{!fxCleared}&lt;/p&gt;&lt;p&gt;{!getOpp.Latest_Check_Reason__c}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>rbConfirm</name>
+            <choiceReferences>chConfirm</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Confirmation</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>scrDone</name>
+        <label>Booked</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>dtDone</name>
+            <fieldText>&lt;p&gt;Booked. Booking date and your name are recorded, and the booking log has a new row.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>scrError</name>
+        <label>Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>dtError</name>
+            <fieldText>&lt;p&gt;The deal was not booked: {!fxFaultReason}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>scrNotReady</name>
+        <label>Not ready</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>dtNotReady</name>
+            <fieldText>&lt;p&gt;Only a deal that is Ready to Book can be booked. This one is {!getOpp.Booking_Status__c}.&lt;/p&gt;&lt;p&gt;{!getOpp.Latest_Check_Reason__c}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>getOpp</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

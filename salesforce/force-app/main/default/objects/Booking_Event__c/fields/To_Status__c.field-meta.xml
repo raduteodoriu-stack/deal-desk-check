@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>To_Status__c</fullName>
+    <label>To Status</label>
+    <description>Booking Status after the change.</description>
+    <inlineHelpText>Booking Status after the change.</inlineHelpText>
+    <length>40</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>
