@@ -1,0 +1,15 @@
+database_name: Deal Desk warehouse
+sqlalchemy_uri: postgresql+psycopg2://dealdesk:XXXXXXXXXX@postgres:5432/dealdesk
+cache_timeout: null
+expose_in_sqllab: true
+allow_run_async: false
+allow_ctas: false
+allow_cvas: false
+allow_dml: false
+allow_file_upload: false
+extra:
+  allows_virtual_table_explore: true
+impersonate_user: false
+configuration_method: dynamic_form
+uuid: ae561717-0b0e-49da-b7d9-d2ba31329616
+version: 1.0.0

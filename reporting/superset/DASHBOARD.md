@@ -21,7 +21,7 @@ from `.env`, display name **Deal Desk warehouse**. Test connection → Connect.
 | 2 | Approver steps within target | Big Number | kpi_summary | Metric MAX(value); filters `source = all`, `kpi = K-02`; number format `.0%` |
 | 3 | First check PASS | Big Number | kpi_summary | Metric MAX(value); filters `source = all`, `kpi = K-06`; `.0%` |
 | 4 | Days to book, median | Big Number | kpi_summary | Metric MAX(value); filters `source = all`, `kpi = K-08` |
-| 5 | K-01 quote turnaround by month | Line Chart | k01_quote_turnaround | X-axis `month`; metrics MAX(median_hours), MAX(p90_hours); filter `source = all` |
+| 5 | K-01 quote turnaround by month | Line Chart | k01_quote_turnaround | X-axis `month`; metrics MAX(median_hours), MAX(p90_hours); filter `source = all`; time range Jan–Nov 2026 (section 5) |
 | 6 | K-02 approver step, median hours vs target | Line Chart | k02_approval_cycle | X-axis `month`; metric MAX(median_hours); dimension `role`; filter `source = all`; annotation or note: targets 9 h Deal Desk, 18 h others (A-08) |
 | 7 | K-06 first contract check outcome | Bar Chart (stacked) | k06_check_outcome_mix | X-axis `month`; metrics MAX(pass_share), MAX(review_share), MAX(block_share); stacked; filter `source = all` |
 | 8 | K-05 weighted subscription discount | Line Chart | k05_subscription_discount | X-axis `month`; metric MAX(weighted_discount); filter `source = all`; `.1%` |
@@ -32,6 +32,14 @@ Add a Markdown box at the top: "History Jan–Nov 2026 is generated (DEC-64 A); 
 Salesforce test set. KPI definitions: DD-002 section 9."
 
 ## 4. Save the evidence
-- Dashboards → "Deal desk health" → ⋯ → **Download → Export to YAML** (zip). Save it as
-  `reporting/superset/deal_desk_health_export.zip`. Superset leaves the database password out of exports.
-- Screenshot the page as `docs/sf_screenshots/11_superset_deal_desk_health.png`.
+- Dashboards → "Deal desk health" → ⋯ → **Download → Export YAML**. The unzipped export is committed as
+  [deal_desk_health_export/](deal_desk_health_export/) (dashboard, 9 charts, 6 datasets, database). Superset
+  masks the database password (`XXXXXXXXXX`). To import it elsewhere: zip the folder, then Dashboards → Import,
+  and enter the database password when asked.
+- Screenshot: [11_superset_deal_desk_health.png](../../docs/sf_screenshots/11_superset_deal_desk_health.png).
+
+## 5. Note on December
+Monthly trend charts (5–8) use the time range 2026-01-01 ≤ month < 2026-12-01. December holds only the
+Salesforce test set (one quote went through approval), so a December point would read as a trend break
+(for example K-05 dropping to 0%). The Salesforce rows are shown in chart 9 and reconciled in
+`kpis.booking_recon`.

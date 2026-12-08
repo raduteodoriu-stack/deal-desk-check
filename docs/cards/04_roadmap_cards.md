@@ -20,7 +20,7 @@ DD-005 needs only DD-002 and the DD-003 answer keys, so it can run alongside DD-
 | DD-012 | Claude skills packaging + evals | Post-MVP (first add-on) | 004, 008 | 1 | "Claude skills and plugins" |
 | DD-009 | Orchestration in n8n (after DD-010 and DD-011) | Post-MVP (last) | 005, 008, 010 | 1.5 | "n8n, Workato, or Zapier"; "integrations… test before rollout" |
 | DD-010 | Booking queue & Finance export | Post-MVP (done) | 005, 008 | 1.5 | "Reconcile bookings with Finance"; "build Salesforce reports and dashboards" |
-| DD-011 | Deal desk analytics (dbt + Superset) | Post-MVP (next) | 004, 010 | 1.5 | "Snowflake, dbt, Superset"; "analyse… turn findings into recommendations" |
+| DD-011 | Deal desk analytics (dbt + Superset) | Post-MVP (done) | 004, 010 | 1.5 | "Snowflake, dbt, Superset"; "analyse… turn findings into recommendations" |
 | DD-015 | Approval recall | Post-MVP (improvement) | 005 | 0.5 | "Keep approvals moving" |
 
 **MVP total: about 11.5 days.** Post-MVP: about 6 days. Post-MVP order (owner, 2026-12-07): DD-010 → DD-011 → DD-009 (n8n last, as the "make it run itself" step); DD-012 and DD-015 when there is time.
@@ -1132,17 +1132,17 @@ Deferred: not part of the MVP (see DD-001). Card text kept for later.
 
 **Acceptance criteria**
 *Pipeline (DEC-63, DEC-64)*
-- [ ] `tools/analytics/extract_sf.py` + `load_raw.py`: eight raw tables (account, product, opportunity, quote, quote_line, quote_approval, contract_check, booking_event) with a `source` column; offline tests on a replayed query
-- [ ] `tools/analytics/gen_history.py`: about 200 quotes, Jan–Nov 2026, from the 30 DD-003 cases through the DD-004 engine; fixed seed, assumptions in the file and `data/analytics/history/assumptions.json`; committed CSVs equal a fresh run (test)
-- [ ] dbt models: stg_* (8) → fct_quotes, fct_approvals, fct_bookings; dim_account, dim_product, dim_date (business days from the rules holidays, seed `es_holidays`)
+- [x] `tools/analytics/extract_sf.py` + `load_raw.py`: eight raw tables (account, product, opportunity, quote, quote_line, quote_approval, contract_check, booking_event) with a `source` column; offline tests on a replayed query
+- [x] `tools/analytics/gen_history.py`: about 200 quotes, Jan–Nov 2026, from the 30 DD-003 cases through the DD-004 engine; fixed seed, assumptions in the file and `data/analytics/history/assumptions.json`; committed CSVs equal a fresh run (test)
+- [x] dbt models: stg_* (8) → fct_quotes, fct_approvals, fct_bookings; dim_account, dim_product, dim_date (business days from the rules holidays, seed `es_holidays`)
 *KPIs (DEC-66)*
-- [ ] K-01 to K-08 as dbt models with tests, by month and source, plus `kpi_summary`; K-09 to K-11 stay in `docs/test_report.md`
-- [ ] Rules v1.7: `definitions.queue_entered_at` and `definitions.days_to_book`; DD-002 K-08 row and change log updated; Custom Metadata regenerated
+- [x] K-01 to K-08 as dbt models with tests, by month and source, plus `kpi_summary`; K-09 to K-11 stay in `docs/test_report.md`
+- [x] Rules v1.7: `definitions.queue_entered_at` and `definitions.days_to_book`; DD-002 K-08 row and change log updated; Custom Metadata regenerated
 *Reconciliation*
-- [ ] `kpis.booking_recon` (Salesforce rows only) and the dbt test raw = mart; `booking_export.py --pg` writes the fourth column; December 2026 reconciles four ways
+- [x] `kpis.booking_recon` (Salesforce rows only) and the dbt test raw = mart; `booking_export.py --pg` writes the fourth column; December 2026 reconciles four ways
 *Dashboard and memo (DEC-65)*
-- [ ] Postgres + Superset in Docker (`reporting/docker/docker-compose.yml`, secrets only in `.env`); one page that passes the 5-second test (turnaround, approver steps against target, outcome mix, queue age, discount), exported to `reporting/superset/` with a screenshot
-- [ ] One-page findings memo `docs/analytics_memo.md`: 3 recommendations with the KPI each one moves, and what is synthetic
+- [x] Postgres + Superset in Docker (`reporting/docker/docker-compose.yml`, secrets only in `.env`); one page that passes the 5-second test (turnaround, approver steps against target, outcome mix, queue age, discount), exported to `reporting/superset/` with a screenshot
+- [x] One-page findings memo `docs/analytics_memo.md`: 3 recommendations with the KPI each one moves, and what is synthetic
 
 **Est. days:** 1.5.
 **Proves:** "Snowflake, dbt, Superset" (Postgres standing in for Snowflake); "analyse deal desk performance and turn findings into recommendations"; "reconcile bookings with Finance".

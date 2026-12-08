@@ -1,0 +1,332 @@
+dashboard_title: Deal desk health
+description: null
+css: ''
+slug: null
+certified_by: ''
+certification_details: ''
+published: false
+uuid: c0081c47-f599-42af-8323-b9d44cdc88ed
+position:
+  CHART--e5LP8crwxbyxT3gRvADt:
+    children: []
+    id: CHART--e5LP8crwxbyxT3gRvADt
+    meta:
+      chartId: 1
+      height: 32
+      sliceName: Quote turnaround, median (h)
+      uuid: 0104e4d7-9cbc-4469-af3e-4f07d58c834a
+      width: 3
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-nWvtAnhCIpW1E9HjcyF_K
+    type: CHART
+  CHART-85QmrVzauZxQuGGqsHOFA:
+    children: []
+    id: CHART-85QmrVzauZxQuGGqsHOFA
+    meta:
+      chartId: 2
+      height: 32
+      sliceName: Approver steps within target
+      uuid: bd6eced7-564d-48f7-b9ef-1c913ad10a46
+      width: 3
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-nWvtAnhCIpW1E9HjcyF_K
+    type: CHART
+  CHART-EUpSS_bEbC6V9e9pFJol3:
+    children: []
+    id: CHART-EUpSS_bEbC6V9e9pFJol3
+    meta:
+      chartId: 3
+      height: 32
+      sliceName: First check PASS
+      uuid: 69b46009-7b79-49cf-a4d2-4412f1c2d22b
+      width: 3
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-nWvtAnhCIpW1E9HjcyF_K
+    type: CHART
+  CHART-JfQ9J3_Fv3JQW2Uj3dxvu:
+    children: []
+    id: CHART-JfQ9J3_Fv3JQW2Uj3dxvu
+    meta:
+      chartId: 4
+      height: 32
+      sliceName: Days to book, median
+      uuid: 905fc71e-2736-44ed-8de3-51fe1676a5d0
+      width: 3
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-nWvtAnhCIpW1E9HjcyF_K
+    type: CHART
+  CHART-explore-5-1:
+    children: []
+    id: CHART-explore-5-1
+    meta:
+      chartId: 5
+      height: 50
+      sliceName: K-01 quote turnaround by month
+      uuid: a44c4c0d-bc14-4c9a-aead-bbbd36828dac
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-TzvbsB3PgEPJ5YB824cPB
+    type: CHART
+  CHART-explore-6-1:
+    children: []
+    id: CHART-explore-6-1
+    meta:
+      chartId: 6
+      height: 50
+      sliceName: K-02 approver step, median hours
+      uuid: 766d2f0e-cfe1-49fb-b592-d5c8d723499f
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-TzvbsB3PgEPJ5YB824cPB
+    type: CHART
+  CHART-explore-7-1:
+    children: []
+    id: CHART-explore-7-1
+    meta:
+      chartId: 7
+      height: 50
+      sliceName: K-06 first contract check outcome
+      uuid: 10a37851-4074-4131-b491-30d6c3d405ad
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-n9SoaAVJ22KBPda0ZuzhY
+    type: CHART
+  CHART-explore-8-1:
+    children: []
+    id: CHART-explore-8-1
+    meta:
+      chartId: 8
+      height: 50
+      sliceName: K-05 weighted subscription discount
+      uuid: 4a22f3f1-3a51-4762-8641-65b6d3960a87
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-n9SoaAVJ22KBPda0ZuzhY
+    type: CHART
+  CHART-explore-9-1:
+    children: []
+    id: CHART-explore-9-1
+    meta:
+      chartId: 9
+      height: 50
+      sliceName: Booking queue now (Salesforce)
+      uuid: 3bc7fed6-9062-4721-b4ad-0d61b2c8dc5f
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-4g-UbnolW_np3RJ9Y7CwS
+    type: CHART
+  DASHBOARD_VERSION_KEY: v2
+  GRID_ID:
+    children:
+    - ROW-gPIKqZYQF01szBx6rk040
+    - ROW-nWvtAnhCIpW1E9HjcyF_K
+    - ROW-TzvbsB3PgEPJ5YB824cPB
+    - ROW-n9SoaAVJ22KBPda0ZuzhY
+    - ROW-4g-UbnolW_np3RJ9Y7CwS
+    id: GRID_ID
+    parents:
+    - ROOT_ID
+    type: GRID
+  HEADER_ID:
+    id: HEADER_ID
+    meta:
+      text: Deal desk health
+    type: HEADER
+  MARKDOWN-Y0kPXRV3TV4lqYMvSHtC2:
+    children: []
+    id: MARKDOWN-Y0kPXRV3TV4lqYMvSHtC2
+    meta:
+      code: "## History Jan\u2013Nov 2026 is generated (DEC-64 A); December 2026 is\
+        \ the Salesforce test set. KPI definitions: DD-002 section 9. ##"
+      height: 18
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-gPIKqZYQF01szBx6rk040
+    type: MARKDOWN
+  ROOT_ID:
+    children:
+    - GRID_ID
+    id: ROOT_ID
+    type: ROOT
+  ROW-4g-UbnolW_np3RJ9Y7CwS:
+    children:
+    - CHART-explore-9-1
+    id: ROW-4g-UbnolW_np3RJ9Y7CwS
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+  ROW-TzvbsB3PgEPJ5YB824cPB:
+    children:
+    - CHART-explore-5-1
+    - CHART-explore-6-1
+    id: ROW-TzvbsB3PgEPJ5YB824cPB
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+  ROW-gPIKqZYQF01szBx6rk040:
+    children:
+    - MARKDOWN-Y0kPXRV3TV4lqYMvSHtC2
+    id: ROW-gPIKqZYQF01szBx6rk040
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+  ROW-n9SoaAVJ22KBPda0ZuzhY:
+    children:
+    - CHART-explore-7-1
+    - CHART-explore-8-1
+    id: ROW-n9SoaAVJ22KBPda0ZuzhY
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+  ROW-nWvtAnhCIpW1E9HjcyF_K:
+    children:
+    - CHART--e5LP8crwxbyxT3gRvADt
+    - CHART-85QmrVzauZxQuGGqsHOFA
+    - CHART-JfQ9J3_Fv3JQW2Uj3dxvu
+    - CHART-EUpSS_bEbC6V9e9pFJol3
+    id: ROW-nWvtAnhCIpW1E9HjcyF_K
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+metadata:
+  color_scheme_domain: []
+  shared_label_colors: []
+  map_label_colors:
+    CFO: '#1FA8C9'
+    Legal: '#454E7C'
+    CRO: '#5AC189'
+    Finance: '#FF7F44'
+    Deal Desk: '#666666'
+    MAX(weighted_discount): '#1FA8C9'
+    MAX(p90_hours): '#1FA8C9'
+    MAX(median_hours): '#454E7C'
+    MAX(pass_share): '#1FA8C9'
+    MAX(review_share): '#454E7C'
+    MAX(block_share): '#5AC189'
+  label_colors: {}
+  chart_configuration:
+    '5':
+      id: 5
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 6
+        - 7
+        - 8
+        - 9
+    '6':
+      id: 6
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 7
+        - 8
+        - 9
+    '7':
+      id: 7
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 8
+        - 9
+    '8':
+      id: 8
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 9
+    '9':
+      id: 9
+      crossFilters:
+        scope: global
+        chartsInScope:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+  global_chart_configuration:
+    scope:
+      rootPath:
+      - ROOT_ID
+      excluded: []
+    chartsInScope:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+  native_filter_configuration: []
+  chart_customization_config: []
+  color_scheme: ''
+  refresh_frequency: 0
+  expanded_slices: {}
+  timed_refresh_immune_slices: []
+  cross_filters_enabled: true
+  default_filters: '{}'
+theme_uuid: null
+version: 1.0.0

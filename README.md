@@ -117,6 +117,7 @@ The shots are listed in [docs/sf_screenshots/SHOT_LIST.md](docs/sf_screenshots/S
 | [08](docs/sf_screenshots/08_ada_read_only.png) | The AE's view: she can see the check but can't edit or clear it |
 | [09](docs/sf_screenshots/09_flows_active.png) | Setup → Flows: all eight `DD_` Flows active in the org (six record-triggered, one subflow, one screen Flow). Their logic is in [docs/sf_flows.md](docs/sf_flows.md) |
 | [10](docs/sf_screenshots/10_booking_queue_dashboard.png) | Booking queue dashboard: ARR waiting by status, €990K waiting, oldest days (DD-010) |
+| [11](docs/sf_screenshots/11_superset_deal_desk_health.png) | Superset "Deal desk health": K-01, K-02, K-06, K-08 headline numbers, monthly trends Jan–Nov 2026 (generated history) and the Salesforce booking queue (DD-011) |
 
 ## How to run
 Everything except the Salesforce slice runs offline in Python. No API key is needed, because the LLM answers are replayed from recorded fixtures.
@@ -206,7 +207,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 | DD-013 | Portfolio (slim) | MVP | Done (pitch, interview Q&A and 30/60/90 plan deferred) |
 | DD-012 | Claude skills | Post-MVP | Deferred |
 | DD-010 | Booking queue & Finance export | Post-MVP | Done |
-| DD-011 | Analytics (dbt + Superset) | Post-MVP | In progress (pipeline reconciled; Superset page pending) |
+| DD-011 | Analytics (dbt + Superset) | Post-MVP | Done |
 | DD-009 | n8n orchestration | Post-MVP | Last |
 | DD-015 | Approval recall | Post-MVP (improvement) | Deferred |
 
