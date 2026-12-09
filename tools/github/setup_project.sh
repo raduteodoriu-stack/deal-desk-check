@@ -40,7 +40,8 @@ DD-012|Claude skills packaging + evals|Post-MVP|1|AI|Post-MVP||DD-004 DD-008
 DD-009|Orchestration in n8n|Post-MVP|1.5|Automation|Post-MVP||DD-005 DD-008
 DD-010|Booking queue & Finance export|Post-MVP|1|Salesforce|Post-MVP||DD-005 DD-009
 DD-011|Deal desk analytics (dbt + Superset)|Post-MVP|1.5|Analytics|Post-MVP||DD-004 DD-010
-DD-015|Approval recall|Post-MVP|0.5|Salesforce|Post-MVP||DD-005'
+DD-015|Approval recall|Post-MVP|0.5|Salesforce|Post-MVP||DD-005
+DD-016|Portfolio launch: GitHub and LinkedIn|Post-MVP|1|Docs|Post-MVP||'
 
 AREAS="Rules,Tests,Engine,AI,Salesforce,Automation,Analytics,Docs"
 

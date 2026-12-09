@@ -1,4 +1,4 @@
-# Roadmap: cards DD-001 to DD-015
+# Roadmap: cards DD-001 to DD-016
 
 Order matters: rules → answer keys → deterministic code → AI only where needed → Salesforce → packaging.
 **MVP build order:** DD-001 → DD-002 → DD-003 → DD-004 → DD-006 → DD-014 → DD-007 → DD-008 → DD-005 → DD-013.
@@ -22,6 +22,7 @@ DD-005 needs only DD-002 and the DD-003 answer keys, so it can run alongside DD-
 | DD-010 | Booking queue & Finance export | Post-MVP (done) | 005, 008 | 1.5 | "Reconcile bookings with Finance"; "build Salesforce reports and dashboards" |
 | DD-011 | Deal desk analytics (dbt + Superset) | Post-MVP (done) | 004, 010 | 1.5 | "Snowflake, dbt, Superset"; "analyse… turn findings into recommendations" |
 | DD-015 | Approval recall | Post-MVP (improvement) | 005 | 0.5 | "Keep approvals moving" |
+| DD-016 | Portfolio launch: GitHub and LinkedIn | Post-MVP (packaging) | all done cards | 1 | "Has redesigned at least one commercial process end to end… can show what improved" |
 
 **MVP total: about 11.5 days.** Post-MVP: about 6.5 days. Post-MVP order (owner, 2026-12-07): DD-010 → DD-011 → DD-009 (n8n last, as the "make it run itself" step); DD-012 and DD-015 when there is time.
 
@@ -1333,3 +1334,38 @@ The reason is stored on each superseded Quote Approval of the round (new field `
 
 **Est. days:** 0.5.
 **Proves:** "keep approvals moving" and "has redesigned at least one commercial process end to end (quote approvals…): mapped it, documented it, fixed it, and can show what improved": a gap found in testing, logged as a decision (DEC-53), and closed as a scoped follow-up card.
+
+---
+### DD-016 — Portfolio launch: GitHub and LinkedIn
+**Purpose:** make the finished project easy to judge in 60 seconds by a recruiter or a RevOps hiring manager, on GitHub and on LinkedIn, with every number traceable to a committed report.
+
+**Story:** all MVP and post-MVP cards are done except DD-015. The README opens on the problem statement and the results are 70 lines down; the repo has no About text, topics, release or social preview; the test count is a claim nobody can click. The owner wants the project on LinkedIn and the repo ready for a quick skim (2026-12-09).
+
+**Scope**
+- In: README top section, repo About / website / topics, pin, v1.0 release, CI test run with a live badge, social preview image, LinkedIn post and profile entries (drafts only, the owner posts), Notion page refresh, demo video script, one-page case study, a "how I'd roll this out" README section, a second LinkedIn post as a carousel.
+- Out: GitHub Pages (the Notion page is the landing page), anything Seqera-branded, posting on the owner's behalf, the Seqera-specific "how I'd run this at Seqera" (private application doc).
+
+**Decisions (DEC-78 to DEC-83, recorded in DD-001):** card (A, this card); Seqera not named in the public post (A); README keeps its body under a new "In 60 seconds" block (A); text post with one image now, carousel later (A); CI on GitHub Actions runs pytest on every push (A); extras in the ranked order below.
+
+**Acceptance criteria**
+
+*Repo*
+- [x] Audit: no keys, tokens, webhooks, passwords or personal logins in tracked files or history; working files (`.commit_msg_*`, `private/`, patches) git-ignored; MIT licence present
+- [ ] README "In 60 seconds" block merged: pitch, badges, problem / build / outcome, key numbers with KPI definitions, one diagram, the BLOCK screenshot; stale counts fixed (77 decisions, rules v1.0 to v1.7)
+- [ ] `.github/workflows/tests.yml` runs `pytest -q` on push and pull request (Python 3.12, offline, no secrets); the README test badge reads from that workflow and is green
+- [ ] About description, website (Notion page) and topics set; repo pinned first on the profile
+- [ ] Social preview image (1280 x 640, no Seqera branding) uploaded in Settings
+- [ ] Release `v1.0` tagged with notes (results, scope, what is deferred)
+
+*LinkedIn and Notion*
+- [ ] Post, Featured entry and Projects entry drafted, each mapped to job-description lines (launch kit doc); the owner posts
+- [ ] Notion page: milestone 08 ticked, test count, "Next" updated, wording matches the README
+
+*Extras (in this order)*
+- [ ] 3-minute demo video script and shot list (one deal: quote, approvals, BLOCK, clearance, booked, reconciled)
+- [ ] One-page case study PDF
+- [ ] README section "How I'd roll this out in a real company"
+- [ ] Second LinkedIn post as a PDF carousel
+
+**Est. days:** 1.
+**Proves:** "has redesigned at least one commercial process end to end: mapped it, documented it, fixed it, and can show what improved", shown in a form a hiring team can check in a minute.

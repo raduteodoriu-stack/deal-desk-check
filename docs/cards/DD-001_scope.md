@@ -16,7 +16,7 @@ The deal desk fixes these with one written policy, an approval path the system w
 | # | Deliverable | Where | What it contains |
 |---|---|---|---|
 | 1 | Scope statement | This card: In scope / Out of scope | The MVP boundary and the deferred list, so every later card can be checked against it |
-| 2 | Decision log | This card: Decisions | DEC-01 to DEC-77 with the option chosen and why. New decisions get the next DEC number here |
+| 2 | Decision log | This card: Decisions | DEC-01 to DEC-83 with the option chosen and why. New decisions get the next DEC number here |
 | 3 | Stakeholder map and RACI | This card: Stakeholders, RACI | Who needs what, and who is Responsible / Accountable / Consulted / Informed at each step |
 | 4 | To-be process map | This card: Process map | The quote-to-booking flow the MVP implements, with the system steps and the human steps |
 | 5 | Glossary | This card: Glossary | Each term links to its definition in DD-002, so there is one definition per term |
@@ -187,6 +187,12 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 | DEC-75 | DD-012 where the plugin lives | A. Repo root is the plugin (`.claude-plugin/plugin.json` + `marketplace.json`, `skills/`) / B. `plugin/` subfolder with a copy of the engine / C. `.claude/skills/` only | **A:** no duplicated code; installable from GitHub with `/plugin marketplace add` |
 | DEC-76 | DD-012 evals | A. Offline pytest on all 30 DD-003 cases + 6-case `claude plugin eval` with deterministic graders, 1 run, no baseline, $3 ceiling / B. All 30 cases, 3 runs, baseline / C. pytest only | **A:** proves the answers and that Claude picks and reports the skill correctly, at minimal spend |
 | DEC-77 | DD-012 LLM step in the contract skill | A. Replay recorded Mistral answers, live off (`DD_LLM_LIVE=0`), unrecorded clause → REVIEW / B. Live Mistral under the €4 guard / C. Claude extracts, `verify.py` checks snippets | **A:** €0 per run, same results as DD-008 |
+| DEC-78 | DD-016 track the launch as a card | A. New card DD-016 / B. Reopen DD-013 / C. No card | **A:** keeps "no build outside a card"; DD-013 stays as signed off |
+| DEC-79 | DD-016 name Seqera in the public LinkedIn post | A. No; neutral wording, the repo keeps "pricing structure modelled on Seqera's public pricing" / B. Name it once / C. Tag Seqera | **A:** no use of the brand in public outreach; the application names Seqera |
+| DEC-80 | DD-016 README change | A. "In 60 seconds" block on top, body kept / B. Rewrite shorter, detail to docs/ / C. Badges only | **A:** results above the fold, deep detail and Notion links kept |
+| DEC-81 | DD-016 LinkedIn format | A. Text post + one image now, PDF carousel a week later / B. Carousel first / C. Link-only post | **A:** fast to ship; links in the first comment for reach |
+| DEC-82 | DD-016 test badge | A. GitHub Actions runs pytest on every push, live badge / B. Static badge | **A:** the test count becomes something a reviewer can click and check |
+| DEC-83 | DD-016 extras and order | A. Release v1.0, CI, social preview, demo script, case study, rollout section, Notion refresh, carousel; no GitHub Pages / B. Pages landing site too | **A:** most value per hour; the Notion page already is the landing page |
 
 ## Glossary
 One definition per term, kept in DD-002. This list only points to it.
@@ -238,7 +244,7 @@ Measured on the synthetic test set. These are not claims about real impact.
 
 ## Acceptance criteria
 - [x] Scope, out of scope and stakeholders agreed
-- [x] DEC-01 to DEC-58 decided and recorded here (MVP); DEC-59 to DEC-62 added for DD-010; DEC-63 to DEC-66 for DD-011; DEC-67 to DEC-72 for DD-009; DEC-73 to DEC-77 for DD-012
+- [x] DEC-01 to DEC-58 decided and recorded here (MVP); DEC-59 to DEC-62 added for DD-010; DEC-63 to DEC-66 for DD-011; DEC-67 to DEC-72 for DD-009; DEC-73 to DEC-77 for DD-012; DEC-78 to DEC-83 for DD-016
 - [x] RACI reviewed and agreed by the owner (Finance books and owns the booking; Deal Desk clears)
 - [x] To-be process map reviewed by the owner; it matches the DD-005 Flows (parallel approvals, no placeholder check, separate Review and Blocked, Finance books) and the DD-008 outcomes
 - [x] Glossary terms link to DD-002, with no second definition anywhere else

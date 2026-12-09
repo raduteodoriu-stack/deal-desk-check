@@ -1,6 +1,49 @@
 # Deal Desk & Contract-to-Booking Check
 
+**Every quote checked against a versioned deal desk policy and routed to the right approvers. Every signed contract compared with what was sold before the deal is booked. Rules do the reading, an LLM reads only the clauses rules can't, and a named person clears every exception.**
+
+[![tests](https://github.com/raduteodoriu-stack/deal-desk-check/actions/workflows/tests.yml/badge.svg)](https://github.com/raduteodoriu-stack/deal-desk-check/actions/workflows/tests.yml) ![answer keys](https://img.shields.io/badge/answer%20keys-15%2F15%20match-brightgreen) ![LLM spend](https://img.shields.io/badge/LLM%20spend-%E2%82%AC0.035-blue) ![data](https://img.shields.io/badge/data-synthetic%20only-lightgrey) ![licence](https://img.shields.io/badge/licence-MIT-lightgrey)
+
 > Portfolio project · synthetic data only · fictional company **MoP Cloud** (research-technology SaaS selling in Spain, Portugal and France) · pricing structure modelled on Seqera's public model (platform plans plus committed compute credits)
+
+## In 60 seconds
+**The business problem.** As deals get bigger (multi-year terms, step-ups, committed credits, non-standard clauses), quotes go out with terms nobody approved, approvals stall, and bookings stop matching the signed contract. Finance finds out at month-end close, and the ARR reported to the board is wrong.
+
+**What I built.** One versioned rules file drives two controls:
+1. **Quote review:** price book, discount bands and 13 non-standard-term rules, with parallel approvals per role against business-day targets (Salesforce Flows + a Python engine that agree 15 of 15).
+2. **Contract-to-booking check:** hash, template diff and regex read the standard text; an LLM (Mistral) reads only changed clauses and must quote them word for word; 23 deterministic checks return PASS / REVIEW / BLOCK; a Salesforce validation rule refuses booking until the check passes or a named Deal Desk user clears it with a reason.
+
+**The outcome it is built for.** Fewer booking errors, faster quote turnaround, clean ARR, and a month-end close with Finance that needs no spreadsheet hunt.
+
+| Result | Number | What it means |
+|---|---|---|
+| Planted contract errors caught (K-09: errors flagged with the right rule ÷ errors planted) | **100%** (12/12) | The gate stops wrong bookings |
+| Clean deals wrongly blocked (K-10: clean deals given BLOCK ÷ clean deals) | **0%** (0/3) | Sales is not slowed by false alarms |
+| Finding precision (K-11: correct findings ÷ all findings raised) | **100%** (17/17) | Every flag is worth a person's time |
+| Clauses that needed the LLM | **3 of 238** | AI cost and risk stay tiny |
+| LLM spend, whole project | **€0.035** (hard stop €4, cap €5) | Cheap to run at scale |
+| December bookings reconciled (Salesforce = export = engine = dbt) | **€310,232 ARR / €851,144 TCV** | Month-end close with Finance to the cent |
+| Salesforce routing vs the Python engine | **15/15** | Policy behaves the same everywhere |
+| Automated tests (offline) · Salesforce manual tests · Claude skill evals | **788** · **62/62** · **6/6** | Every number above is reproducible |
+
+ARR is the net recurring amount for a contract year at run-rate (one-offs and overage excluded); TCV is the recurring amount invoiced over the term plus net one-off amounts. Full definitions in [DD-002 §6](docs/cards/DD-002_deal_desk_policy_v1.md).
+
+```mermaid
+flowchart LR
+  P[("Versioned policy<br/>rules JSON")] --> Q["Quote review<br/>ARR / ACV / TCV<br/>approvers per role"]
+  Q --> S["Signed contract"]
+  S --> D["Deterministic pre-check<br/>hash · diff · regex"]
+  D -->|"3 of 238 clauses"| L["LLM extraction<br/>verbatim snippet required"]
+  D --> C["23 checks<br/>PASS / REVIEW / BLOCK"]
+  L --> C
+  C --> G{"Booking gate<br/>in Salesforce"}
+  G -->|"PASS, or cleared by a<br/>named person with a reason"| B["Finance books"]
+  B --> R["Reconciled reporting<br/>dbt + Superset"]
+```
+
+![Salesforce Contract Check with a BLOCK result: each finding shows the expected value, the value found and the contract text](docs/sf_screenshots/04_contract_check_block.png)
+
+**Where to look next:** [screenshots](#salesforce-slice-screenshots) · [test report](docs/test_report.md) · [December reconciliation](reports/booking_recon_2026-12.md) · [decision log (DEC-01 to DEC-83)](docs/cards/DD-001_scope.md) · [what this proves for a RevOps role](#what-this-proves)
 
 ## The problem
 Deals get more complex as they grow: multi-year terms, step-ups, committed credits and non-standard terms. As that happens, three things break:
@@ -98,7 +141,7 @@ All numbers come from committed reports. The test set is 15 synthetic deals: 3 c
 | Quote engine vs answer keys | 15 deals + 15 quote-only cases match (valid flag, blocking rule, approvers, booked ARR, ACV, TCV) | `tests/answer_keys.csv`, `tests/quote_keys.csv` |
 | Salesforce routing vs the engine | **15 of 15** quotes give the same approvers or blocking rule | [docs/sf_parity_report.md](docs/sf_parity_report.md) |
 | Salesforce manual tests | **62/62 PASS**: booking gate, approvals, routing per N-rule, Flow edge cases, booking queue and Finance export | [docs/sf_test_script.md](docs/sf_test_script.md) |
-| Automated tests | 788 passing (`pytest -q`, offline, no network) | `tests/` |
+| Automated tests | 788 passing (`pytest -q`, offline, no network; run on every push by [GitHub Actions](https://github.com/raduteodoriu-stack/deal-desk-check/actions/workflows/tests.yml)) | `tests/` |
 
 ### Salesforce slice (screenshots)
 The shots are listed in [docs/sf_screenshots/SHOT_LIST.md](docs/sf_screenshots/SHOT_LIST.md). Shots 01–08, 02b and 03b are record pages; 09 is the Setup list with all eight Flows active; 10 is the booking queue dashboard added with DD-010; 11 is the Superset page (DD-011); 12 is the n8n workflow (DD-009). The Flows themselves are drawn in [docs/sf_flows.md](docs/sf_flows.md): a [life-of-a-deal diagram](docs/sf_flows.md#life-of-a-deal) that follows one deal from a new quote to booking across all eight Flows, then one diagram per Flow, generated from the Flow files in [salesforce/force-app/main/default/flows/](salesforce/force-app/main/default/flows/) that are deployed to the org, so the diagrams can't drift from the build (a test fails if they do). The written spec is in [docs/sf_flow_spec.md](docs/sf_flow_spec.md).
@@ -190,10 +233,10 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 | Price books and SKUs | Price book and SKUs (P-rules) loaded as Product2 / PricebookEntry; credit tiers and the committed vs overage split (DD-002 §2) |
 | Reconcile numbers; ARR / TCV | ARR schedule, ACV and TCV to the cent against hand-worked examples; Salesforce routing reconciled with the engine 15/15 |
 | AI workflows that remove manual work | LLM limited to the 3 of 238 clauses that rules can't read, with verbatim snippets and a spend cap; model comparison with a local fallback (DD-007) |
-| Redesigned a commercial process end to end | Scope, policy, answer keys, build and tests in versioned cards, with 58 logged decisions (DD-001 to DD-014) |
+| Redesigned a commercial process end to end | Scope, policy, answer keys, build and tests in versioned cards, with 83 logged decisions (DEC-01 to DEC-83, cards DD-001 to DD-016) |
 | Runbooks and system documentation | Load, import and test runbooks; Flow spec and generated Flow diagrams; manual test script with dated results |
 | Claude skills and plugins | Two skills packaged as a Claude Code plugin over the tested engine, with an offline check on all 30 answer keys and a 6-case `claude plugin eval` suite with a prompt-injection case (DD-012) |
-| AI-assisted development reviewed through a change process | Built with Claude Code. The owner reviewed and deployed every change, every rule change is versioned (v1.0 to v1.5), and every decision is logged |
+| AI-assisted development reviewed through a change process | Built with Claude Code. The owner reviewed and deployed every change, every rule change is versioned (v1.0 to v1.7), and every decision is logged |
 
 ## Known limits
 - **Approval recall (DD-015, post-MVP).** An AE can't take back a quote that is In Review. If someone sets it back to Draft by hand, its approvals stay Pending in the queues. The Approve / Reject Flow refuses any decision on a quote that isn't In Review, so nothing is wrongly approved, but the queue isn't cleaned up. See DEC-53.
@@ -203,7 +246,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
   - The test set is small: 15 deals plus one extra case. Eight C-rules that no deal plants are proven by unit tests only.
 
 ## Decisions and cards
-- Every design choice is logged with its options and the reason, as **DEC-01 to DEC-77**, in [docs/cards/DD-001_scope.md](docs/cards/DD-001_scope.md).
+- Every design choice is logged with its options and the reason, as **DEC-01 to DEC-83**, in [docs/cards/DD-001_scope.md](docs/cards/DD-001_scope.md).
 - The cards and their acceptance criteria are in [docs/cards/04_roadmap_cards.md](docs/cards/04_roadmap_cards.md).
 - The policy is in [docs/cards/DD-002_deal_desk_policy_v1.md](docs/cards/DD-002_deal_desk_policy_v1.md). The JSON wins if the two disagree.
 
@@ -211,7 +254,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 | Card | Title | Phase | Status |
 |---|---|---|---|
 | DD-001 | Scope & governance | MVP | Done |
-| DD-002 | Policy & rules (v1.4; v1.5 adds holiday dates, v1.6 send-back codes) | MVP | Done |
+| DD-002 | Policy & rules (v1.4; v1.5 adds holiday dates, v1.6 send-back codes, v1.7 K-08 definition) | MVP | Done |
 | DD-003 | Test deal set & answer keys | MVP | Done |
 | DD-004 | Quote engine (slim) | MVP | Done |
 | DD-006 | Standard contract, clause playbook, generator | MVP | Done |
@@ -225,6 +268,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 | DD-011 | Analytics (dbt + Superset) | Post-MVP | Done |
 | DD-009 | n8n orchestration | Post-MVP | Done (`docs/e2e_run.md`) |
 | DD-015 | Approval recall | Post-MVP (improvement) | Deferred |
+| DD-016 | Portfolio launch: GitHub and LinkedIn | Post-MVP (packaging) | In progress |
 
 Progress is tracked as one GitHub issue per card on the project board.
 
