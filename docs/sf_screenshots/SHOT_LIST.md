@@ -1,6 +1,6 @@
 # Salesforce slice: screenshot shot list (DD-013, DEC-55)
 
-Thirteen screenshots: ten record pages that show the DD-005 slice working (01–08 plus 02b and 03b), one Setup page that shows all eight Flows active (09), one dashboard page added with DD-010 (10), and the Superset page added with DD-011 (11; built outside Salesforce, spec in [../../reporting/superset/DASHBOARD.md](../../reporting/superset/DASHBOARD.md)). How the Flows are built is shown by diagrams generated from the Flow source, in [../sf_flows.md](../sf_flows.md), not by Flow Builder canvas shots (DEC-58: the canvases are too large to capture readably). The README links to these file names, so save each PNG in this folder (`docs/sf_screenshots/`) with the exact name given.
+Fourteen screenshots: ten record pages that show the DD-005 slice working (01–08 plus 02b and 03b), one Setup page that shows all eight Flows active (09), one dashboard page added with DD-010 (10), and the Superset page added with DD-011 (11; built outside Salesforce, spec in [../../reporting/superset/DASHBOARD.md](../../reporting/superset/DASHBOARD.md)), and the n8n workflow canvas added with DD-009 (12; built outside Salesforce, see [../../n8n/README.md](../../n8n/README.md)). How the Flows are built is shown by diagrams generated from the Flow source, in [../sf_flows.md](../sf_flows.md), not by Flow Builder canvas shots (DEC-58: the canvases are too large to capture readably). The README links to these file names, so save each PNG in this folder (`docs/sf_screenshots/`) with the exact name given.
 
 **Users**
 - **You**: the System Administrator, with the DD Deal Desk, DD Finance and DD Legal permission sets, and a member of all five approval queues.
@@ -37,6 +37,7 @@ Take the shots in this order, because shots 2 → 2b → 3 → 3b and 6 → 7 �
 | 9 | `09_flows_active.png` | Setup → Flows | You | All eight `DD_` Flows are active in the org; their logic is in `docs/sf_flows.md` |
 | 10 | `10_booking_queue_dashboard.png` | Dashboard "Booking queue" | You | Finance and Deal Desk see the ARR waiting to be booked and how old it is; chart, metric and table tie out (DD-010) |
 | 11 | `11_superset_deal_desk_health.png` | Superset "Deal desk health" (localhost:8088) | You | A RevOps lead sees in five seconds turnaround, slow approver steps, first-check outcome mix, discount trend and the queue (DD-011) |
+| 12 | `12_n8n_workflow.png` | n8n editor, workflow for DD-009 (localhost) | You | The contract check runs on a schedule with retries, a dry-run switch, explicit stops on a refused write, and no automatic booking (DD-009) |
 
 ## 1. `01_quote_routing_preview.png`: quote routing preview
 - **Record:** quote QT-09 Q-2027-0209 v1.
@@ -187,9 +188,16 @@ Take the shots in this order, because shots 2 → 2b → 3 → 3b and 6 → 7 �
 - **Why:** Finance and Deal Desk see what is waiting to be booked and how old it is, and the three widgets tie out: €161,725 (Review, 2 deals) + €828,640 (Blocked, 8 deals) = €990,365.
 - **Taken after DD-010:** 10 deals are waiting and 5 are Booked (DL-12, DL-01, DL-02, DL-03, DL-08), so there is no Ready to Book row. This shot is not part of the 2 → 3b and 6 → 8 sequences above.
 
-## After all thirteen
+## 12. `12_n8n_workflow.png`: n8n workflow
+- **Caption:** "n8n workflow for DD-009. Every 15 minutes, or on demand with Run now, it finds Closed Won deals that are not Booked and have a contract version that has not been checked, runs the check, saves the check and its findings to Salesforce, and posts the result to Slack and email. A check that fails 3 times is parked as REVIEW. A dry-run switch (`DD_DRY_RUN`) writes nothing. The workflow stops explicitly if Salesforce refuses a write. Nothing is booked automatically."
+- **User:** You.
+- **Click path:** n8n at localhost → **Workflows** → the DD-009 contract check workflow → zoom to fit.
+- **Must be visible:** both triggers (Every 15 minutes, Run now), Park as REVIEW, Dry run?, the two save steps, the two Stop nodes, and Slack + email at the end.
+- **Why:** it shows the orchestration in one picture: the check runs without anyone starting it, failures don't get lost, and a person still books.
+
+## After all fourteen
 - **Optional:** put DL-12 back to its test state, as after T-A7:
   1. Set Booking Status = Review and blank the Booking Date on the opportunity.
   2. Blank the four clearance fields on CC-00012.
 - If you leave it booked, the 15 checks still match their answer keys. Only DL-12's Booking Status differs from T-A1.
-- All thirteen PNGs are in this folder and were checked against this list.
+- All fourteen PNGs are in this folder and were checked against this list.

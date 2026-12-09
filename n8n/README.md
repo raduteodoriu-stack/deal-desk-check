@@ -12,6 +12,10 @@ Schedule (15 min) ─► SF: open Closed Won deals ─► SF: contract Files ─
 Message ─► Slack #deal-desk, Email Deal Desk
 ```
 
+![n8n workflow for DD-009](../docs/sf_screenshots/12_n8n_workflow.png)
+
+*n8n workflow for DD-009. Every 15 minutes, or on demand with Run now, it finds Closed Won deals that are not Booked and have a contract version that has not been checked, runs the check, saves the check and its findings to Salesforce, and posts the result to Slack and email. A check that fails 3 times is parked as REVIEW. A dry-run switch (`DD_DRY_RUN`) writes nothing. The workflow stops explicitly if Salesforce refuses a write. Nothing is booked automatically.*
+
 | Piece | File |
 |---|---|
 | Check service (`/plan`, `/check`, `/error`, `/health`) | `dealdesk/pipeline/` (tests: `tests/test_pipeline.py`) |
