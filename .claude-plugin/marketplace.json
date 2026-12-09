@@ -1,0 +1,13 @@
+{
+  "name": "deal-desk-check",
+  "description": "Portfolio marketplace: one plugin, the MoP Cloud deal desk skills (synthetic data only).",
+  "owner": { "name": "Radu Teodoriu-Ceru", "url": "https://github.com/raduteodoriu-stack" },
+  "plugins": [
+    {
+      "name": "deal-desk",
+      "source": "./",
+      "description": "Quote review and contract-to-booking check skills over the tested deal desk engine.",
+      "category": "revops"
+    }
+  ]
+}

@@ -156,6 +156,19 @@ Live LLM calls are for the owner only. They need a `.env` file, and `.env.exampl
 
 Only the queued clauses are sent, with known names and emails redacted.
 
+**Claude skills (DD-012):** the repo is also a Claude Code plugin with two skills. Ask "review QT-07" or "is DL-08 ready to book?" and Claude runs the tested engine, then explains the answer: verdict, rule IDs, who acts next, ARR / ACV / TCV with their definitions. The code decides; the skills never decide, edit, approve, book or call a live LLM.
+
+```bash
+# install in Claude Code (from GitHub)
+/plugin marketplace add raduteodoriu-stack/deal-desk-check
+/plugin install deal-desk@deal-desk-check
+# the skills run scripts/dd_skill.sh, which uses the repo's .venv (or python3 with requirements.txt installed)
+scripts/dd_skill.sh quote QT-07          # the JSON the quote skill reads
+scripts/dd_skill.sh contract DL-08       # the JSON the contract skill reads (replayed extraction, writes nothing)
+```
+
+Evals: `tests/test_skills.py` checks the skills' entry point against all 30 DD-003 answer keys offline; `evals/` holds 6 `claude plugin eval` cases with deterministic graders, including a prompt-injection contract. How to run them and the last result: [docs/skill_eval.md](docs/skill_eval.md).
+
 **Salesforce (Developer Edition):**
 - [salesforce/README.md](salesforce/README.md) covers the deploy and the Setup steps.
 - [tools/sf/load_test_data.md](tools/sf/load_test_data.md) loads the test data.
@@ -178,6 +191,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 | AI workflows that remove manual work | LLM limited to the 3 of 238 clauses that rules can't read, with verbatim snippets and a spend cap; model comparison with a local fallback (DD-007) |
 | Redesigned a commercial process end to end | Scope, policy, answer keys, build and tests in versioned cards, with 58 logged decisions (DD-001 to DD-014) |
 | Runbooks and system documentation | Load, import and test runbooks; Flow spec and generated Flow diagrams; manual test script with dated results |
+| Claude skills and plugins | Two skills packaged as a Claude Code plugin over the tested engine, with an offline check on all 30 answer keys and a 6-case `claude plugin eval` suite with a prompt-injection case (DD-012) |
 | AI-assisted development reviewed through a change process | Built with Claude Code. The owner reviewed and deployed every change, every rule change is versioned (v1.0 to v1.5), and every decision is logged |
 
 ## Known limits
@@ -188,7 +202,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
   - The test set is small: 15 deals plus one extra case. Eight C-rules that no deal plants are proven by unit tests only.
 
 ## Decisions and cards
-- Every design choice is logged with its options and the reason, as **DEC-01 to DEC-62**, in [docs/cards/DD-001_scope.md](docs/cards/DD-001_scope.md).
+- Every design choice is logged with its options and the reason, as **DEC-01 to DEC-77**, in [docs/cards/DD-001_scope.md](docs/cards/DD-001_scope.md).
 - The cards and their acceptance criteria are in [docs/cards/04_roadmap_cards.md](docs/cards/04_roadmap_cards.md).
 - The policy is in [docs/cards/DD-002_deal_desk_policy_v1.md](docs/cards/DD-002_deal_desk_policy_v1.md). The JSON wins if the two disagree.
 
@@ -205,7 +219,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 | DD-008 | Comparator & decision | MVP | Done |
 | DD-005 | Salesforce thin slice: gate, approvals, Flows | MVP | Done |
 | DD-013 | Portfolio (slim) | MVP | Done (pitch, interview Q&A and 30/60/90 plan deferred) |
-| DD-012 | Claude skills | Post-MVP | Deferred |
+| DD-012 | Claude skills (plugin + evals) | Post-MVP | Built (`docs/skill_eval.md`) |
 | DD-010 | Booking queue & Finance export | Post-MVP | Done |
 | DD-011 | Analytics (dbt + Superset) | Post-MVP | Done |
 | DD-009 | n8n orchestration | Post-MVP | Done (`docs/e2e_run.md`) |
@@ -226,7 +240,11 @@ prompts/      versioned prompts
 reports/      model comparison
 tests/        deals, quotes, answer keys, recorded LLM fixtures + pytest
 salesforce/   Salesforce metadata (SF CLI project, DD-005)
-tools/        Salesforce loaders and parity check; GitHub issue bodies
+tools/        Salesforce loaders and parity check; GitHub issue bodies; skill eval helpers
+.claude-plugin/  plugin manifest + marketplace (DD-012)
+skills/       Claude skills: deal-desk-quote-review, contract-booking-check (DD-012)
+evals/        claude plugin eval cases (DD-012)
+scripts/      dd_skill.sh, the read-only entry point the skills call
 ```
 
 ## Principles

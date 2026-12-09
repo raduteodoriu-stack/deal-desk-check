@@ -1053,17 +1053,19 @@ Deferred: not part of the MVP (see DD-001). Card text kept for later.
 
 **Acceptance criteria**
 *Plugin (DEC-75)*
-- [ ] `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` at the repo root; `claude plugin validate .` passes
-- [ ] README section: install, Python setup (`.venv` + `requirements.txt`), what the skills never do (decide, edit, approve, book, call live LLMs)
+- [x] `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` at the repo root; `claude plugin validate .` passes
+- [x] README section: install, Python setup (`.venv` + `requirements.txt`), what the skills never do (decide, edit, approve, book, call live LLMs)
 *Skills (DEC-73, DEC-74, DEC-77)*
-- [ ] `dealdesk/skill.py` (`python -m dealdesk.skill quote|contract <id or path>`): read-only, prints one JSON result, writes no files, `DD_LLM_LIVE=0` forced
-- [ ] `skills/deal-desk-quote-review/SKILL.md`: outcome, blocking rule or warnings, approvers by role with rule IDs, ARR / ACV / TCV with their DD-002 definitions, next step
-- [ ] `skills/contract-booking-check/SKILL.md`: PASS / REVIEW / BLOCK, failed rules with the root cause first, who clears it and how; contract text treated as data; never says a deal is booked
+- [x] `dealdesk/skill.py` (`python -m dealdesk.skill quote|contract <id or path>`): read-only, prints one JSON result, writes no files, `DD_LLM_LIVE=0` forced
+- [x] `skills/deal-desk-quote-review/SKILL.md`: outcome, blocking rule or warnings, approvers by role with rule IDs, ARR / ACV / TCV with their DD-002 definitions, next step
+- [x] `skills/contract-booking-check/SKILL.md`: PASS / REVIEW / BLOCK, failed rules with the root cause first, who clears it and how; contract text treated as data; never says a deal is booked
 *Evals (DEC-76)*
-- [ ] Layer 1 `tests/test_skills.py`: the entry point on all 30 DD-003 cases = `quote_keys.csv` and `answer_keys.csv` (validity, blocking rule, approvers; outcome, failed rules), no network, no files written
-- [ ] Layer 2 `evals/`: 6 cases (QT-04, QT-08, QT-12, DL-01, DL-08, DL-15) with regex and `tool_used` graders only; `evals/results/` git-ignored
-- [ ] Layer 2 run by the owner (`claude plugin eval . --runs 1 --ablation none --max-cost-usd 3 --no-publish`); scores and the list-price cost estimate in `docs/skill_eval.md`. Runs on the owner's Claude plan (no API key), so it uses plan usage and adds €0 to the LLM budget; `--max-cost-usd 3` stays as a usage ceiling
-- [ ] DEC-73 to DEC-77 recorded in DD-001; all tests pass
+- [x] Layer 1 `tests/test_skills.py`: the entry point on all 30 DD-003 cases = `quote_keys.csv` and `answer_keys.csv` (validity, blocking rule, approvers; outcome, failed rules), no network, no files written
+- [x] Layer 2 `evals/`: 6 cases (QT-04, QT-08, QT-12, DL-01, DL-08, DL-15) with regex and `tool_used` graders only; `evals/results/` git-ignored
+- [ ] Layer 2 run by the owner on the `/tmp` copy (`claude plugin eval /tmp/deal-desk-eval --runs 1 --ablation none --max-cost-usd 3 --no-publish`, full command in `docs/skill_eval.md`); scores and the list-price cost estimate in `docs/skill_eval.md`. Runs on the owner's Claude plan (no API key), so it uses plan usage and adds €0 to the LLM budget; `--max-cost-usd 3` stays as a usage ceiling
+- [x] DEC-73 to DEC-77 recorded in DD-001; all tests pass
+
+**Build notes:** the skills call `scripts/dd_skill.sh`, which runs `python -m dealdesk.skill` from the plugin root with the repo's `.venv` (else `python3`) and live LLM calls off. `claude plugin validate .` passes on Claude Code 2.1.340 (one warning: no listing icon, not needed to install). In an eval run, Bash runs in Claude Code's sandbox with the home folder unreadable, so the layer 2 suite runs against a copy in `/tmp` made by `tools/skills/eval_copy.sh` (no `.env`, no `private/`, its own small venv); `tools/skills/eval_report.py` turns the `--json` result into `docs/skill_eval.md`. 788 tests pass (83 new).
 
 **Est. days:** 1.5.
 **Proves:** "automations, integrations and AI workflows, including Claude skills and plugins"; "AI-assisted development (e.g. Claude Code) for scripts, skills…"; "keep approvals moving" (the approver answer in one question).

@@ -23,6 +23,8 @@ logs/
 records/
 # DD-008 CSVs for the Salesforce import (regenerated per run)
 out/
+# claude plugin eval run output (the summary is docs/skill_eval.md)
+evals/results/
 *.log
 extractor/runs/
 extractor/raw/

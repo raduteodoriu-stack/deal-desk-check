@@ -1,0 +1,10 @@
+{
+  "name": "deal-desk",
+  "displayName": "Deal Desk (MoP Cloud, synthetic)",
+  "version": "1.0.0",
+  "description": "Quote review against the deal desk policy and the contract-to-booking check, as Claude skills over the tested Python engine. Synthetic data only; Claude explains, code decides; nothing is approved or booked.",
+  "author": { "name": "Radu Teodoriu-Ceru", "url": "https://github.com/raduteodoriu-stack" },
+  "repository": "https://github.com/raduteodoriu-stack/deal-desk-check",
+  "license": "MIT",
+  "keywords": ["deal-desk", "revops", "quote-review", "contract-check", "booking", "salesforce"]
+}
