@@ -223,6 +223,9 @@ def test_six_eval_cases():
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c.name)
 def test_eval_case_uses_free_graders_and_the_right_skill(case):
+    yaml = pytest.importorskip("yaml")   # claude plugin eval refuses a case whose frontmatter isn't valid YAML
+    for f in [case / "prompt.md", *sorted((case / "graders").glob("*.md"))]:
+        assert isinstance(yaml.safe_load(re.match(r"^---\n(.*?)\n---\n", f.read_text(encoding="utf-8"), re.S).group(1)), dict), f
     graders = sorted((case / "graders").glob("*.md"))
     types = [_frontmatter(g)["type"] for g in graders]
     assert set(types) <= {"regex", "tool_used"}, "no judge graders (DEC-76 A)"

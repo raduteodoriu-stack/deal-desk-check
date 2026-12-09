@@ -81,7 +81,14 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     path = Path(argv[0])
+    if not path.is_file():
+        print(f"no result file at {path}: the claude plugin eval run stopped before writing it. "
+              "Scroll up to its first error line (claude --version must be 2.1.269 or later).")
+        return 1
     doc = json.loads(path.read_text(encoding="utf-8"))
+    if doc.get("partial") and not doc.get("cases"):
+        print(f"{path}: the run stopped before any case ran ({doc.get('partialReason')}); nothing to report")
+        return 1
     try:
         shown = str(path.resolve().relative_to(REPO))
     except ValueError:
