@@ -12,7 +12,7 @@ Every expected result is written by hand before the code that produces it exists
 | Extraction | Field accuracy, snippet verification, schema validity | `tests/test_extraction.py` (recorded LLM outputs) | ≥ 98% of fields; 100% schema-valid after retries | MVP |
 | Comparator | Each C-rule as a pure function, plus full deals | `tests/test_comparator.py` | K-09 = 100%, K-10 ≤ 10%, K-11 reported | MVP |
 | Salesforce | Validation rules, approval routing, Flows, permissions, and Flow vs DD-004 parity | Manual test script `docs/sf_test_script.md` with screenshots | Every row checked | MVP |
-| Pipeline | End-to-end in n8n on 5 deals, including a forced API failure | `docs/e2e_run.md` | Outcomes = answer key; no duplicate findings on re-run | Deferred (DD-009) |
+| Pipeline | End-to-end in n8n on 5 deals, including a forced API failure | `docs/e2e_run.md` | Outcomes = answer key; no duplicate findings on re-run | Done (DD-009): 10/10, re-run writes nothing, forced failure parked in Review |
 | Reconciliation | Salesforce = export = dbt mart | `tests/reconciliation.sql` | Differences = 0 | Deferred (DD-010/011) |
 
 ## Scoring: precision and recall per C-rule

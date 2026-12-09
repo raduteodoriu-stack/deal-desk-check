@@ -1,0 +1,54 @@
+# DD-009 (DEC-67 A, DEC-68 A): n8n + the check service, on your Mac.
+# Secrets and settings come from the repo's .env (git-ignored; see .env.example). From the repo root:
+#   docker compose --env-file .env -f n8n/docker-compose.yml up -d --build
+# n8n:           http://localhost:5678  (create the owner account on first visit)
+# check service: http://localhost:8765/health  (n8n reaches it as http://dd-check:8765)
+# Both ports are bound to 127.0.0.1 only: nothing is reachable from your network.
+name: dealdesk-n8n
+
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:${N8N_VERSION:-3.5.4}   # tested version (docs/e2e_run.md)
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: http://localhost:5678/
+      GENERIC_TIMEZONE: Europe/Madrid
+      TZ: Europe/Madrid
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?set N8N_ENCRYPTION_KEY in .env}   # encrypts stored credentials
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      # The workflow reads these few non-secret settings with $env (n8n 2.x blocks $env by default).
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      SF_INSTANCE_URL: ${SF_INSTANCE_URL:?set SF_INSTANCE_URL in .env}
+      SF_API_VERSION: ${SF_API_VERSION:-v62.0}
+      DD_DRY_RUN: ${DD_DRY_RUN:-true}
+      DD_NOTIFY_EMAIL: ${DD_NOTIFY_EMAIL:-}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+    ports:
+      - "127.0.0.1:5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n   # n8n's own database: workflows, encrypted credentials, executions
+    depends_on:
+      dd-check:
+        condition: service_healthy
+
+  dd-check:
+    build:
+      context: .
+      dockerfile: check.Dockerfile
+    image: dealdesk-check:1
+    environment:
+      DD_LLM_LIVE: ${DD_LLM_LIVE:-1}   # 0 = replay only; a changed clause then parks the deal in REVIEW
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - ..:/app:ro                 # the repo: code, rules, deal folders, recorded LLM answers, .env (Mistral key)
+      - ../logs:/app/logs          # the only writable folder: logs/llm/spend.jsonl, the running LLM spend
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health')"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  n8n_data:

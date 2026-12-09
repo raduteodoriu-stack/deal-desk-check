@@ -16,7 +16,7 @@ The deal desk fixes these with one written policy, an approval path the system w
 | # | Deliverable | Where | What it contains |
 |---|---|---|---|
 | 1 | Scope statement | This card: In scope / Out of scope | The MVP boundary and the deferred list, so every later card can be checked against it |
-| 2 | Decision log | This card: Decisions | DEC-01 to DEC-66 with the option chosen and why. New decisions get the next DEC number here |
+| 2 | Decision log | This card: Decisions | DEC-01 to DEC-72 with the option chosen and why. New decisions get the next DEC number here |
 | 3 | Stakeholder map and RACI | This card: Stakeholders, RACI | Who needs what, and who is Responsible / Accountable / Consulted / Informed at each step |
 | 4 | To-be process map | This card: Process map | The quote-to-booking flow the MVP implements, with the system steps and the human steps |
 | 5 | Glossary | This card: Glossary | Each term links to its definition in DD-002, so there is one definition per term |
@@ -87,7 +87,7 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 - **Offline testing** with JSON fixtures, scored by precision and recall per C-rule (05_test_method.md).
 
 ## Out of scope (v1)
-- n8n orchestration and any Salesforce API integration (deferred, DD-009).
+- n8n orchestration and any Salesforce API integration (deferred, DD-009; built after the MVP, DEC-67 to DEC-72).
 - Booking queue, override UI and Finance export beyond the gate itself (deferred, DD-010; built after the MVP, DEC-59 to DEC-62).
 - dbt / Superset analytics (deferred, DD-011). The MVP reports K-09, K-10 and K-11 from the test report.
 - Claude skills packaging (deferred, first add-on after the MVP, DD-012).
@@ -115,7 +115,7 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 | DEC-03 | LLM for extraction | Mistral / Claude / provider-agnostic | **Provider-agnostic interface, Mistral by default** (EU processing). One comparison run against one other model on the same changed clauses: accuracy, cost, stability |
 | DEC-04 | Booking ARR for step-up deals | Book Year-1 ARR + scheduled step-ups / book average ARR | **Book Year-1 ARR**, with step-ups kept in a contracted ARR schedule (see DD-002 §6) |
 | DEC-05 | Committed credits in ARR | Count / don't count | **Count committed credits**; overage and pay-as-you-go never count |
-| DEC-06 | Orchestration | n8n / Salesforce Flow only / Python only | **Salesforce Flow + Approval Process** for quote approvals and the booking gate. n8n deferred (DD-009) |
+| DEC-06 | Orchestration | n8n / Salesforce Flow only / Python only | **Salesforce Flow + Approval Process** for quote approvals and the booking gate. n8n deferred (DD-009; built after the MVP, DEC-67 to DEC-72: n8n runs the contract check, Flows stay the gate) |
 | DEC-07 | Analytics | PostgreSQL + dbt + Superset / Power BI / Snowflake trial | **Deferred** (DD-011). When built: PostgreSQL + dbt + Superset (confirmed by DEC-65 B) |
 | DEC-08 | Repo | `deal-desk-check` (public, MIT) | The owner creates it and runs git/gh locally |
 | DEC-09 | Currency | EUR only / EUR + USD | **EUR only** in v1; a USD contract against an EUR quote is a C-check failure |
@@ -176,6 +176,12 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 | DEC-64 | DD-011 data volume | A. ~200 generated quotes Jan–Nov 2026 through the DD-004 engine, Postgres only, `source = synthetic_history` / B. The 15 test deals only / C. History loaded into Salesforce too | **A:** trends need history; routing and money are real engine results, timings are stated assumptions with two planted patterns; the reconciliation reads Salesforce rows only |
 | DEC-65 | DD-011 dashboard tool | A. Metabase / B. Superset in Docker (DEC-07) / C. Static page from dbt | **B:** the job description names "Snowflake, dbt, Superset"; keeps DEC-07. Power BI Desktop doesn't run on macOS |
 | DEC-66 | DD-011 K-08 Days to book | A. From `Queue_Entered_At__c` (Closed Won stamp) to booking date, rules v1.7 / B. Move synthetic close dates into 2026 / C. Keep, "n/a" for org deals | **A:** measures the real queue time (Close Date is AE-editable; synthetic close dates are after the bookings). Definition change only, logged in rules v1.7 |
+| DEC-67 | DD-009 what starts a check | A. n8n polls every 15 min with SOQL (Closed Won, not Booked, newest contract version unchecked) / B. Salesforce Flow → n8n webhook / C. Run by hand in n8n | **A:** nothing inbound to the laptop, a missed poll is caught by the next; B needs a public tunnel |
+| DEC-68 | DD-009 how n8n runs the Python check | A. Small HTTP service (`python -m dealdesk.pipeline`, Docker `dd-check`) / B. Execute Command node / C. Rules rewritten in n8n Code nodes | **A:** the tested DD-008 code is what runs; B is off by default in n8n 2.x and the image has no Python |
+| DEC-69 | DD-009 Salesforce sign-in | A. External Client App, OAuth 2.0 code flow with PKCE / B. JWT bearer + certificate / C. sf CLI inside the service | **A:** current Salesforce way (new Connected Apps off by default since Spring '26), refresh token stored encrypted by n8n. Note: n8n's credential requests the `full` scope, so the app offers it |
+| DEC-70 | DD-009 where the contract lives, checked once | A. File (ContentVersion) on the Opportunity, corrections as new versions, `Contract_Version_Id__c` on the check / B. Long text field / C. Files on disk | **A:** standard object, idempotent per version, version history is the audit trail |
+| DEC-71 | DD-009 notifications | A. Slack incoming webhook / B. Gmail SMTP / C. Salesforce Task | **A + B (owner):** one line per result with a link to the deal, in #deal-desk and by email; secrets only in `.env` / n8n credentials |
+| DEC-72 | DD-009 LLM inside the pipeline | A. Replay the recorded answer while the clause is unchanged, else Mistral live under the €4 guard / B. Always live / C. Replay only | **A:** re-runs of the test contracts cost €0; a new clause is still read; `DD_LLM_LIVE=0` sends it to REVIEW instead |
 
 ## Glossary
 One definition per term, kept in DD-002. This list only points to it.
@@ -227,7 +233,7 @@ Measured on the synthetic test set. These are not claims about real impact.
 
 ## Acceptance criteria
 - [x] Scope, out of scope and stakeholders agreed
-- [x] DEC-01 to DEC-58 decided and recorded here (MVP); DEC-59 to DEC-62 added for DD-010; DEC-63 to DEC-66 for DD-011
+- [x] DEC-01 to DEC-58 decided and recorded here (MVP); DEC-59 to DEC-62 added for DD-010; DEC-63 to DEC-66 for DD-011; DEC-67 to DEC-72 for DD-009
 - [x] RACI reviewed and agreed by the owner (Finance books and owns the booking; Deal Desk clears)
 - [x] To-be process map reviewed by the owner; it matches the DD-005 Flows (parallel approvals, no placeholder check, separate Review and Blocked, Finance books) and the DD-008 outcomes
 - [x] Glossary terms link to DD-002, with no second definition anywhere else

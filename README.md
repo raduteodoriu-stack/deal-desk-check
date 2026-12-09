@@ -184,7 +184,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 - **Approval recall (DD-015, post-MVP).** An AE can't take back a quote that is In Review. If someone sets it back to Draft by hand, its approvals stay Pending in the queues. The Approve / Reject Flow refuses any decision on a quote that isn't In Review, so nothing is wrongly approved, but the queue isn't cleaned up. See DEC-53.
 - **Rules version.** The Python engine and the committed reports run on rules **v1.4**. The Salesforce org runs **v1.5**, which differs only by the Spanish national holiday dates used for A-08 business days. There are no rule, threshold or approver changes.
 - **Scope.** All data is synthetic, and the contracts are plain text, not scanned PDFs.
-  - The comparator runs offline: its CSVs are loaded with `sf data upsert bulk`, not pushed by an integration. Orchestration (n8n), the Finance booking export and analytics are post-MVP cards.
+  - The comparator runs offline: its CSVs are loaded with `sf data upsert bulk`, not pushed by an integration. Orchestration (n8n), the Finance booking export and analytics were added after the MVP (DD-009, DD-010, DD-011): n8n now polls Salesforce every 15 minutes and writes the checks back itself (`n8n/README.md`).
   - The test set is small: 15 deals plus one extra case. Eight C-rules that no deal plants are proven by unit tests only.
 
 ## Decisions and cards
@@ -208,7 +208,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 | DD-012 | Claude skills | Post-MVP | Deferred |
 | DD-010 | Booking queue & Finance export | Post-MVP | Done |
 | DD-011 | Analytics (dbt + Superset) | Post-MVP | Done |
-| DD-009 | n8n orchestration | Post-MVP | Last |
+| DD-009 | n8n orchestration | Post-MVP | Done (`docs/e2e_run.md`) |
 | DD-015 | Approval recall | Post-MVP (improvement) | Deferred |
 
 Progress is tracked as one GitHub issue per card on the project board.

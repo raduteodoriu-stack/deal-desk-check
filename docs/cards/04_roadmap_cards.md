@@ -18,7 +18,7 @@ DD-005 needs only DD-002 and the DD-003 answer keys, so it can run alongside DD-
 | DD-005 | Salesforce thin slice: gate, terms approvals, Flows | MVP | 002, 003 | 3 | "Salesforce admin changes: fields, page layouts, validation rules, flows"; "price books and SKUs" |
 | DD-013 | Portfolio (slim) | MVP | all MVP | 0.5 | "Commercial runbooks, process maps, system documentation" |
 | DD-012 | Claude skills packaging + evals | Post-MVP (first add-on) | 004, 008 | 1 | "Claude skills and plugins" |
-| DD-009 | Orchestration in n8n (after DD-010 and DD-011) | Post-MVP (last) | 005, 008, 010 | 1.5 | "n8n, Workato, or Zapier"; "integrations… test before rollout" |
+| DD-009 | Orchestration in n8n (after DD-010 and DD-011) | Post-MVP (done) | 005, 008, 010 | 1.5 | "n8n, Workato, or Zapier"; "integrations… test before rollout" |
 | DD-010 | Booking queue & Finance export | Post-MVP (done) | 005, 008 | 1.5 | "Reconcile bookings with Finance"; "build Salesforce reports and dashboards" |
 | DD-011 | Deal desk analytics (dbt + Superset) | Post-MVP (done) | 004, 010 | 1.5 | "Snowflake, dbt, Superset"; "analyse… turn findings into recommendations" |
 | DD-015 | Approval recall | Post-MVP (improvement) | 005 | 0.5 | "Keep approvals moving" |
@@ -1008,10 +1008,78 @@ Deferred: not part of the MVP (see DD-001). Card text kept for later.
 - [ ] Packaged as a plugin repo folder with a README
 
 ### DD-009 — Orchestration (n8n)
-- [ ] Trigger: Salesforce Flow → n8n webhook (or n8n polls every 15 min with a SOQL query on Booking_Status__c = Checking)
-- [ ] Steps: fetch the Opportunity, Quote, lines, Account and the contract file (ContentVersion) → pre-check → extract → compare → write Contract_Check__c and findings → update Booking_Status__c → Slack or email the Deal Desk queue
-- [ ] Error handling: retry with backoff (3 tries), then Booking_Status__c = Review with `pipeline_error`; idempotent on the same contract version
-- [ ] Credentials in n8n credentials / `.env` only; exported workflow JSON committed without secrets
+**Purpose:** make the contract-to-booking check run by itself: when a contract File is on a Closed Won deal, it is checked within 15 minutes, the result lands on the deal, and the Deal Desk hears about it. No command line, nothing booked automatically.
+
+**Story:** today a person runs `python -m dealdesk.compare`, then loads two CSVs with the sf CLI (DD-005). That is fine for 15 test deals and wrong for a real month end. DD-009 puts n8n (self-hosted, free) in charge of the run: every 15 minutes it asks Salesforce which open Closed Won deals have a contract version nobody has checked, downloads it, sends it to the same Python check (pre-check → extraction → comparator), writes the check and its findings back, and posts the result to Slack and email. Flow 5 still sets the Booking Status from the outcome, so the gate, the queue and the KPIs work exactly as before. If anything keeps failing, the deal is parked in Review with `pipeline_error`, never passed.
+
+**Changes to the card (owner approved with DEC-67 to DEC-72):** Purpose, Story and the decisions added. n8n does not set Booking Status itself: it writes the check, and Flow 5 sets the status as it does for the CSV import (one path, already tested). A pipeline error is also a check (outcome REVIEW, reason `pipeline_error`), so it reaches Review the same way and is not retried forever. The approved quote and the Account are read from the deal's folder, because the org holds Quotes only for the QT routing cases (DD-005); the Opportunity figures come from Salesforce, so C-10 compares the contract with the org. A dry-run switch and a secret-scan test on the workflow file added. Notifications go to Slack and Gmail (owner, DEC-71).
+
+**Decisions** (owner approved DEC-67 A, DEC-68 A, DEC-69 A, DEC-70 A, DEC-71 A + Gmail, DEC-72 A)
+
+**DEC-67. What starts a check**
+| Option | Trade-offs |
+|---|---|
+| **A. n8n polls every 15 minutes with SOQL: Closed Won, not Booked, newest contract version not yet checked (chosen)** | No inbound URL to the laptop; misses nothing (a missed poll is caught by the next); up to 15 minutes' delay, fine for booking |
+| B. Salesforce Flow → n8n webhook | Instant, but Salesforce can't reach localhost without a public tunnel |
+| C. Run by hand in n8n | Simplest, but it's the CLI step again |
+
+**DEC-68. How n8n runs the Python check**
+| Option | Trade-offs |
+|---|---|
+| **A. A small HTTP service (`python -m dealdesk.pipeline`, Docker service `dd-check`) that n8n calls (chosen)** | The same tested code as DD-008; n8n only moves data; standard library only |
+| B. n8n Execute Command node | Off by default in n8n 2.x, and the n8n image has no Python |
+| C. Rewrite the checks in n8n Code nodes | Two copies of the rules; the tests no longer cover what runs |
+
+**DEC-69. How n8n signs in to Salesforce**
+| Option | Trade-offs |
+|---|---|
+| **A. External Client App, OAuth 2.0 authorization code with PKCE; n8n stores the refresh token encrypted (chosen)** | The current Salesforce way (Spring '26 stops new Connected Apps by default); no password in n8n |
+| B. JWT bearer flow with a certificate | Headless, but a key pair to create and guard |
+| C. The sf CLI inside the service | Reuses the login, but mixes Salesforce access into the check service |
+
+**DEC-70. Where the contract lives and how a version is checked once**
+| Option | Trade-offs |
+|---|---|
+| **A. The contract is a File (ContentVersion) on the Opportunity, titled "Contract DL-nn"; a corrected contract is a new version of the same File; new field `Contract_Check__c.Contract_Version_Id__c` records which version a check read (chosen)** | Standard Sales Cloud object; idempotent (same version = no new check); the version history is the audit trail |
+| B. Contract text in a long text field | Simple, but not how contracts arrive |
+| C. Files on disk | No Salesforce link to the deal |
+
+**DEC-71. How the Deal Desk hears about a result**
+| Option | Trade-offs |
+|---|---|
+| **A. Slack incoming webhook to #deal-desk, plus email through Gmail SMTP (owner: both) (chosen)** | One line per result with a link to the deal; the webhook URL and the app password live only in `.env` / n8n credentials |
+| B. Email only | No new tool, slower to see |
+| C. A Salesforce Task on the deal | Stays in Salesforce, but nobody is notified |
+
+**DEC-72. What the LLM step does inside the pipeline**
+| Option | Trade-offs |
+|---|---|
+| **A. Replay the recorded answer while the clause text is the one recorded; otherwise call Mistral live under the spend guard (€4 of the €5 cap); `DD_LLM_LIVE=0` turns live calls off and the deal goes to REVIEW (chosen)** | The 15 test contracts cost €0.00 to re-run; a genuinely new clause is still read; the cap holds |
+| B. Always live | Real, but spends on every poll of the same contracts |
+| C. Replay only | Free, but a new clause can never be read |
+
+**Walkthrough (DL-07, transposed VAT digits)**
+1. DL-07's contract File (v1) has VAT ID ESB12345687; the Account has ESB12345678. The 15:00 poll finds v1 unchecked, the service returns BLOCK C-03, n8n writes check `DL-07-R002` with its finding, Flow 5 sets Booking Status = Blocked, and #deal-desk gets "DL-07 contract check R002: BLOCK. C-03 …".
+2. The 15:15 poll finds nothing new: v1 already has a check. No duplicate.
+3. The AE uploads the corrected contract as v2 of the same File (`upload_contracts.py --deal DL-07 --file tests/pipeline/DL-07_contract_v2.txt`). The next poll checks v2: PASS, check `DL-07-R003` becomes the latest, Flow 5 sets Ready to Book, Finance books it from the DD-010 queue.
+4. If the check service fails three times (5 seconds apart), n8n writes a REVIEW check with `pipeline_error`; the deal waits in Review for a person.
+
+**Acceptance criteria**
+*Check service (DEC-68, DEC-72)*
+- [x] `dealdesk/pipeline/`: `plan` (which deals need a check, run number) and `check` (pre-check → extraction → comparator → Salesforce request bodies), HTTP service with `/plan`, `/check`, `/error`, `/health`
+- [x] Same outcome, rules and findings as the committed DD-008 results for all 15 deals (test); corrected DL-07 contract passes; a changed clause with live calls off is REVIEW, never PASS; replays cost €0.00
+*Salesforce (DEC-69, DEC-70)*
+- [x] `Contract_Check__c.Contract_Version_Id__c` deployed (read-only in all DD permission sets, on the layout)
+- [x] External Client App for n8n set up from `n8n/README.md`; nothing secret in the repo
+- [x] `tools/sf/upload_contracts.py` puts the 15 contracts on their deals as Files; `--file` uploads a new version
+*n8n (DEC-67, DEC-71)*
+- [x] `n8n/docker-compose.yml` (n8n + `dd-check`, ports on 127.0.0.1 only) and `n8n/dd009_contract_check.workflow.json`: 15-minute schedule, 3 tries then park as REVIEW, dry-run switch, Slack + email; tests prove the file has no secrets or credentials and its SOQL names exist in the metadata
+- [x] End-to-end in `docs/e2e_run.md`: dry run; live run on the open deals with outcomes = answer key; a second poll writes nothing; DL-07 v2 passes and reaches Ready to Book; a forced failure parks a deal in Review with `pipeline_error`
+
+**Build notes:** run results in `docs/e2e_run.md` (dry run, live run 10/10 = answer keys, re-run writes nothing, DL-07 v2 PASS → Ready to Book, forced failure → Review). Tested on n8n 3.5.4 (pinned). n8n's Salesforce credential always requests the `full` scope, so the External Client App offers `full`, `api` and `refresh_token` (DEC-69 note); Salesforce enforces PKCE and a 30-day idle refresh token, so the credential is reconnected after 30 days without a run.
+
+**Est. days:** 1.5.
+**Proves:** "n8n, Workato, or Zapier"; "build integrations… test before rollout"; "AI workflows to remove manual work" with a human still clearing every BLOCK and REVIEW.
 
 ### DD-010 — Booking queue & Finance export
 **Purpose:** give Deal Desk and Finance one place to see every Closed Won deal that isn't booked yet, why, and who acts next; let them book or send back with one click, with every step logged; and hand Finance a month-end booking file that provably ties out to Salesforce.

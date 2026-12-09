@@ -42,6 +42,10 @@
             </layoutItems>
             <layoutItems>
                 <behavior>Readonly</behavior>
+                <field>Contract_Version_Id__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
                 <field>Rules_Version__c</field>
             </layoutItems>
             <layoutItems>

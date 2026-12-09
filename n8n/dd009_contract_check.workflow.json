@@ -1,0 +1,829 @@
+{
+  "name": "DD-009 Contract check",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "8f15203c-8d4d-5aaa-9dbc-98533237ed90",
+      "name": "Every 15 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "edb216c4-9e6d-5bd6-9c4f-6b65f4742da2",
+      "name": "Run now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.SF_INSTANCE_URL }}/services/data/{{ $env.SF_API_VERSION }}/query",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "salesforceOAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "SELECT Id, Deal_Id__c, Name, StageName, Booking_Status__c, Booked_ARR__c, ACV__c, TCV__c, Concession_Value__c, Term_Months__c, CloseDate, (SELECT Check_Key__c, Contract_Version_Id__c FROM Contract_Checks__r) FROM Opportunity WHERE StageName = 'Closed Won' AND Booking_Status__c IN ('Checking','Review','Blocked','Sent Back')"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "826e7628-734c-5c03-9483-bcd06bb94d2d",
+      "name": "SF: open Closed Won deals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        100
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notes": "Closed Won, not Booked, with their checks so far",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "86dd7327-fd70-5898-a3b4-71e32b93290d",
+              "leftValue": "={{ $json.totalSize }}",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "rightValue": 0
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "b788bb45-7861-5242-ae01-3b8ce41ab700",
+      "name": "Any open deals?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.SF_INSTANCE_URL }}/services/data/{{ $env.SF_API_VERSION }}/query",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "salesforceOAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "=SELECT LinkedEntityId, ContentDocumentId, ContentDocument.Title, ContentDocument.LatestPublishedVersionId FROM ContentDocumentLink WHERE LinkedEntityId IN ({{ $json.records.map(r => \"'\" + r.Id + \"'\").join(',') }})"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "8e9dd963-7e60-5788-840f-9cdd488b0ccb",
+      "name": "SF: contract Files",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notes": "Files on those deals; newest version of each",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://dd-check:8765/plan",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ opportunities: $('SF: open Closed Won deals').item.json, links: $json }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "41b57edf-5b39-5903-af3d-edea1b1134e3",
+      "name": "Plan",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notes": "Python picks the deals whose newest contract version has no check yet",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "work",
+        "options": {}
+      },
+      "id": "f05f2403-f06c-575a-8488-b2260b89144d",
+      "name": "One item per deal",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.SF_INSTANCE_URL }}/services/data/{{ $env.SF_API_VERSION }}/sobjects/ContentVersion/{{ $json.content_version_id }}/VersionData",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "salesforceOAuth2Api",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "contract_text"
+            }
+          }
+        }
+      },
+      "id": "c2546342-3ad6-535f-84b6-089b0acbd493",
+      "name": "SF: download contract",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://dd-check:8765/check",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ...$('One item per deal').item.json, contract_text: $json.contract_text }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "79e8fd5d-b4f2-518a-ac30-463720e92038",
+      "name": "Check",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "notes": "Pre-check, extract, compare. 3 tries, 5 s apart",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://dd-check:8765/error",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ...$('One item per deal').item.json, reason: String(($json.error && ($json.error.message || $json.error)) || 'check failed') }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "5a53426b-6523-5c6e-b85d-880258a9c698",
+      "name": "Park as REVIEW",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1680,
+        240
+      ],
+      "notes": "After 3 failed tries: a REVIEW check with pipeline_error",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {},
+      "id": "381ad1f3-fd6d-5e46-b7ae-0c954907e2cd",
+      "name": "Result",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "41b5bbba-5be3-5cf1-be60-19fe609f2cf6",
+              "leftValue": "={{ $env.DD_DRY_RUN }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "rightValue": "true"
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "da21c373-6bdc-548f-b745-4b435185ea2c",
+      "name": "Dry run?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2160,
+        100
+      ],
+      "notes": "DD_DRY_RUN=true: nothing is written to Salesforce",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $env.SF_INSTANCE_URL }}/services/data/{{ $env.SF_API_VERSION }}/composite/sobjects/Contract_Check__c/Check_Key__c",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "salesforceOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.check_body) }}",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "sf_response"
+            }
+          }
+        }
+      },
+      "id": "2420775c-be7a-50d1-af8c-7394baa20bdb",
+      "name": "SF: save check",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2400,
+        200
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notes": "Upsert on Check_Key__c; Flow 5 then sets Booking Status",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9bd2b2cf-cf96-578c-9ff2-6216c85e929b",
+              "leftValue": "={{ JSON.parse($json.sf_response).every(r => r.success) }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "e7d00e59-7acf-575f-a3df-78b182fb0ae7",
+      "name": "Check saved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ $('Result').item.json.check_key }}: Salesforce refused the check: {{ $json.sf_response }}"
+      },
+      "id": "dd390248-1616-5b6f-a508-53ffec07860d",
+      "name": "Stop: Salesforce refused the check",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        2880,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ec3ff5c7-7680-56cf-931c-eb111230b42f",
+              "leftValue": "={{ $('Result').item.json.findings_body }}",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "d37daae1-cac1-5fea-9149-d2354a6d87c3",
+      "name": "Any findings?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2880,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $env.SF_INSTANCE_URL }}/services/data/{{ $env.SF_API_VERSION }}/composite/sobjects/Contract_Check_Finding__c/Finding_Key__c",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "salesforceOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Result').item.json.findings_body) }}",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "sf_response"
+            }
+          }
+        }
+      },
+      "id": "c7453cd3-fff7-5c2e-bc6a-32d67b71f79e",
+      "name": "SF: save findings",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3120,
+        100
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notes": "Upsert on Finding_Key__c, linked by Check_Key__c",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9bd2b2cf-cf96-578c-9ff2-6216c85e929b",
+              "leftValue": "={{ JSON.parse($json.sf_response).every(r => r.success) }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "a98f33b3-71be-5137-9587-cb78c1a7ae40",
+      "name": "Findings saved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3360,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ $('Result').item.json.check_key }}: Salesforce refused the findings: {{ $json.sf_response }}"
+      },
+      "id": "e7ff8209-2b4d-5741-9a7f-0892e27e4cb6",
+      "name": "Stop: Salesforce refused the findings",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        3600,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f56ca192-7745-53ca-a7db-3fc7885db485",
+              "name": "text",
+              "value": "={{ ($env.DD_DRY_RUN === 'true' ? '[dry run, nothing written] ' : '') + $('Result').item.json.message }}\n{{ $env.SF_INSTANCE_URL }}/lightning/r/Opportunity/{{ $('One item per deal').item.json.opportunity_id }}/view",
+              "type": "string"
+            },
+            {
+              "id": "2db893d3-57ca-5a44-945d-2c53386529c9",
+              "name": "subject",
+              "value": "=Deal Desk: {{ $('Result').item.json.deal_id }} contract check {{ $('Result').item.json.outcome }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6eb8369a-985a-5ef9-bee9-7c738a8fbe60",
+      "name": "Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3840,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "f8532889-02c0-5c39-b294-b74b7671c95a",
+      "name": "Slack #deal-desk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4080,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.DD_NOTIFY_EMAIL }}",
+        "toEmail": "={{ $env.DD_NOTIFY_EMAIL }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {}
+      },
+      "id": "202cd9dc-993c-5c43-ad21-9a3705d71d3c",
+      "name": "Email Deal Desk",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        4080,
+        200
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Every 15 minutes": {
+      "main": [
+        [
+          {
+            "node": "SF: open Closed Won deals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run now": {
+      "main": [
+        [
+          {
+            "node": "SF: open Closed Won deals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SF: open Closed Won deals": {
+      "main": [
+        [
+          {
+            "node": "Any open deals?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any open deals?": {
+      "main": [
+        [
+          {
+            "node": "SF: contract Files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SF: contract Files": {
+      "main": [
+        [
+          {
+            "node": "Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan": {
+      "main": [
+        [
+          {
+            "node": "One item per deal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per deal": {
+      "main": [
+        [
+          {
+            "node": "SF: download contract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SF: download contract": {
+      "main": [
+        [
+          {
+            "node": "Check",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Park as REVIEW",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Park as REVIEW",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Park as REVIEW": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Result": {
+      "main": [
+        [
+          {
+            "node": "Dry run?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dry run?": {
+      "main": [
+        [
+          {
+            "node": "Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "SF: save check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SF: save check": {
+      "main": [
+        [
+          {
+            "node": "Check saved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check saved?": {
+      "main": [
+        [
+          {
+            "node": "Any findings?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop: Salesforce refused the check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any findings?": {
+      "main": [
+        [
+          {
+            "node": "SF: save findings",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SF: save findings": {
+      "main": [
+        [
+          {
+            "node": "Findings saved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Findings saved?": {
+      "main": [
+        [
+          {
+            "node": "Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop: Salesforce refused the findings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message": {
+      "main": [
+        [
+          {
+            "node": "Slack #deal-desk",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email Deal Desk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Madrid",
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all"
+  },
+  "active": false,
+  "meta": {
+    "note": "DD-009. No credentials in this file: pick the Salesforce and SMTP credentials after import (n8n/README.md)."
+  }
+}
