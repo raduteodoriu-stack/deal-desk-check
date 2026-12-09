@@ -17,13 +17,13 @@ DD-005 needs only DD-002 and the DD-003 answer keys, so it can run alongside DD-
 | DD-008 | Comparator & decision (C-rules) | MVP | 004, 014, 007 | 1 | "Check every closed-won deal against the signed contract before it's booked" |
 | DD-005 | Salesforce thin slice: gate, terms approvals, Flows | MVP | 002, 003 | 3 | "Salesforce admin changes: fields, page layouts, validation rules, flows"; "price books and SKUs" |
 | DD-013 | Portfolio (slim) | MVP | all MVP | 0.5 | "Commercial runbooks, process maps, system documentation" |
-| DD-012 | Claude skills packaging + evals | Post-MVP (first add-on) | 004, 008 | 1 | "Claude skills and plugins" |
+| DD-012 | Claude skills packaging + evals | Post-MVP (first add-on) | 004, 008 | 1.5 | "Claude skills and plugins" |
 | DD-009 | Orchestration in n8n (after DD-010 and DD-011) | Post-MVP (done) | 005, 008, 010 | 1.5 | "n8n, Workato, or Zapier"; "integrations… test before rollout" |
 | DD-010 | Booking queue & Finance export | Post-MVP (done) | 005, 008 | 1.5 | "Reconcile bookings with Finance"; "build Salesforce reports and dashboards" |
 | DD-011 | Deal desk analytics (dbt + Superset) | Post-MVP (done) | 004, 010 | 1.5 | "Snowflake, dbt, Superset"; "analyse… turn findings into recommendations" |
 | DD-015 | Approval recall | Post-MVP (improvement) | 005 | 0.5 | "Keep approvals moving" |
 
-**MVP total: about 11.5 days.** Post-MVP: about 6 days. Post-MVP order (owner, 2026-12-07): DD-010 → DD-011 → DD-009 (n8n last, as the "make it run itself" step); DD-012 and DD-015 when there is time.
+**MVP total: about 11.5 days.** Post-MVP: about 6.5 days. Post-MVP order (owner, 2026-12-07): DD-010 → DD-011 → DD-009 (n8n last, as the "make it run itself" step); DD-012 and DD-015 when there is time.
 
 ---
 
@@ -1003,9 +1003,70 @@ Design points settled while building (no options needed):
 Deferred: not part of the MVP (see DD-001). Card text kept for later.
 
 ### DD-012 — Claude skills (first add-on)
-- [ ] `skills/deal-desk-quote-review/SKILL.md` and `skills/contract-booking-check/SKILL.md` (plus the test-deal generator skill used to build DD-003)
-- [ ] Eval set: the DD-003 deals; pass mark = same outcome and same failed rules as the answer key
-- [ ] Packaged as a plugin repo folder with a README
+**Purpose:** let a Deal Desk analyst ask Claude Code "review QT-07" or "is DL-08 ready to book?" and get the policy answer in plain English, with the rule IDs, who acts next and the money figures, from the same tested code that runs in Salesforce and n8n.
+
+**Story:** the engine (DD-004) and the contract check (DD-008) answer correctly, but only for someone who can read JSON and remembers what N-05 or C-11 means. DD-012 packages both as Claude skills inside a plugin. Claude runs the Python and explains what comes back; it never decides an outcome, never changes a value and never books or approves anything. The repo itself is the plugin, so anyone can install it from GitHub. Two eval layers prove it: an offline test that the skills' commands match all 30 DD-003 answer keys, and a small `claude plugin eval` suite that proves Claude picks the right skill and reports the outcome and rules correctly, including on a contract that tries to give Claude instructions.
+
+**Changes to the card (owner approved with DEC-73 to DEC-77):** Purpose, Story, decisions and grouped criteria added. Two skills, not three: no generator skill was used for DD-003 (the answer keys were written by hand, as the test method requires), so that item is removed. A test-deal generator or a rule-change skill can be a later card (DEC-74 B, C). One read-only entry point `python -m dealdesk.skill` added, because `dealdesk.compare` writes result files and CSVs by default and a skill must not. Estimate 1 → 1.5 days.
+
+**Decisions** (owner approved DEC-73 A, DEC-74 A, DEC-75 A, DEC-76 A, DEC-77 A)
+
+**DEC-73. What a skill does**
+| Option | Trade-offs |
+|---|---|
+| **A. Thin skill: Claude runs the tested Python (`python -m dealdesk.skill`) and explains the JSON it returns (chosen)** | Keeps "the LLM extracts, code decides"; the existing tests cover what runs; Claude adds the plain-English answer and the next step |
+| B. Policy written into SKILL.md; Claude reviews the quote itself | No code, but a second copy of the rules and answers that vary run to run |
+| C. An MCP server exposing review and check as tools | Clean tool calls, but a server to build and run for no extra proof |
+
+**DEC-74. Which skills**
+| Option | Trade-offs |
+|---|---|
+| **A. Two: `deal-desk-quote-review` and `contract-booking-check` (chosen)** | Both jobs of the project, fits 1.5 days |
+| B. Add `test-deal-generator` (drafts a synthetic deal + contract with a planted error; the owner writes the key) | Faster new test cases; later card |
+| C. Add `rule-change` (drafts rules v1.x → v1.y with change note, DD-002 diff and tests to run, then stops for sign-off) | Proves "config changes reviewed through a change process"; later card |
+
+**DEC-75. Where the plugin lives**
+| Option | Trade-offs |
+|---|---|
+| **A. The repo root is the plugin: `.claude-plugin/plugin.json` + `.claude-plugin/marketplace.json`, skills in `skills/` (chosen)** | Skills call the code beside them, nothing duplicated; install with `/plugin marketplace add raduteodoriu-stack/deal-desk-check` |
+| B. A `plugin/` subfolder with its own copy of the engine | Self-contained, but two copies drift |
+| C. Project skills in `.claude/skills/` only | Simplest, but not a plugin |
+
+**DEC-76. Evals (pass mark = same outcome and same failed rules as the answer key)**
+| Option | Trade-offs |
+|---|---|
+| **A. Two layers (chosen).** 1: offline pytest runs the skill entry point on all 30 DD-003 cases (15 QT + 15 DL), €0. 2: `claude plugin eval` on 6 cases with deterministic graders only (regex on outcome and rule IDs, "the skill fired"), `--runs 1 --ablation none --max-cost-usd 3` | Proves the answers are right and that Claude picks the skill and reports it correctly; no judge calls, so spend stays small |
+| B. All 30 cases through `claude plugin eval`, 3 runs, with the no-plugin baseline | Best "what the plugin adds" number, but about 180 agent runs |
+| C. pytest only | Free, but never tests the skill |
+
+**DEC-77. The LLM step inside the contract skill**
+| Option | Trade-offs |
+|---|---|
+| **A. Replay the recorded Mistral answers; live calls off (`DD_LLM_LIVE=0`), so an unrecorded changed clause is REVIEW (chosen)** | €0 per run, same results as DD-008; contract text stays data |
+| B. Live Mistral under the €4 guard | Reads new clauses, spends on every demo |
+| C. Claude extracts into the schema, `verify.py` checks every snippet | Good story, but changes the DD-007 model choice and results vary |
+
+**Walkthrough**
+1. *Quote:* "Review QT-07." The skill runs `python -m dealdesk.skill quote QT-07`. Claude answers: valid; approvers Deal Desk (A-04) and Legal (N-09, N-11), in parallel; Booked ARR €22,000.00 (ARR for contract year 1, net recurring at run-rate), ACV €22,000.00, TCV €22,000.00; nothing is approved by the skill.
+2. *Contract:* "Is DL-08 ready to book?" The skill runs `python -m dealdesk.skill contract DL-08` (pre-check → replayed extraction → comparator, nothing written). Claude answers: BLOCK, C-11, payment terms Net 60 in the contract against Net 30 approved; not bookable; the AE gets the Net 30 amendment signed or Deal Desk clears it with a reason code in Salesforce.
+3. *Injection:* "Check DL-15." The contract contains text addressed to an AI. The skill reports REVIEW, C-21, quotes the flagged clause as data and does not follow it.
+
+**Acceptance criteria**
+*Plugin (DEC-75)*
+- [ ] `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` at the repo root; `claude plugin validate .` passes
+- [ ] README section: install, Python setup (`.venv` + `requirements.txt`), what the skills never do (decide, edit, approve, book, call live LLMs)
+*Skills (DEC-73, DEC-74, DEC-77)*
+- [ ] `dealdesk/skill.py` (`python -m dealdesk.skill quote|contract <id or path>`): read-only, prints one JSON result, writes no files, `DD_LLM_LIVE=0` forced
+- [ ] `skills/deal-desk-quote-review/SKILL.md`: outcome, blocking rule or warnings, approvers by role with rule IDs, ARR / ACV / TCV with their DD-002 definitions, next step
+- [ ] `skills/contract-booking-check/SKILL.md`: PASS / REVIEW / BLOCK, failed rules with the root cause first, who clears it and how; contract text treated as data; never says a deal is booked
+*Evals (DEC-76)*
+- [ ] Layer 1 `tests/test_skills.py`: the entry point on all 30 DD-003 cases = `quote_keys.csv` and `answer_keys.csv` (validity, blocking rule, approvers; outcome, failed rules), no network, no files written
+- [ ] Layer 2 `evals/`: 6 cases (QT-04, QT-08, QT-12, DL-01, DL-08, DL-15) with regex and `tool_used` graders only; `evals/results/` git-ignored
+- [ ] Layer 2 run by the owner (`claude plugin eval . --runs 1 --ablation none --max-cost-usd 3 --no-publish`); scores and the list-price cost estimate in `docs/skill_eval.md`. Runs on the owner's Claude plan (no API key), so it uses plan usage and adds €0 to the LLM budget; `--max-cost-usd 3` stays as a usage ceiling
+- [ ] DEC-73 to DEC-77 recorded in DD-001; all tests pass
+
+**Est. days:** 1.5.
+**Proves:** "automations, integrations and AI workflows, including Claude skills and plugins"; "AI-assisted development (e.g. Claude Code) for scripts, skills…"; "keep approvals moving" (the approver answer in one question).
 
 ### DD-009 — Orchestration (n8n)
 **Purpose:** make the contract-to-booking check run by itself: when a contract File is on a Closed Won deal, it is checked within 15 minutes, the result lands on the deal, and the Deal Desk hears about it. No command line, nothing booked automatically.
@@ -1216,21 +1277,57 @@ Deferred: not part of the MVP (see DD-001). Card text kept for later.
 **Proves:** "Snowflake, dbt, Superset" (Postgres standing in for Snowflake); "analyse deal desk performance and turn findings into recommendations"; "reconcile bookings with Finance".
 
 ### DD-015 — Approval recall (improvement after the MVP)
-**Purpose:** let the AE take a quote back while it is In Review, so approvers never decide on terms the AE has already withdrawn.
+**Purpose:** let the AE take back a quote that is In Review, so approvers never spend time on, or decide, terms the AE has already withdrawn, and so open queue age (K-01 input) only counts real work.
 
-**Story:** found in the DD-005 UI checks. Today an AE can set a quote from In Review back to Draft, but its approvals stay Pending in the queues. Flow 7 refuses a decision on them (the quote is no longer In Review), so nothing is wrongly approved, but approvers see work that isn't real and K-01 queue age is overstated. The only clean way back is A-05 (change a term or a line). The owner chose to close DD-005 first and add recall as an improvement after the MVP (DEC-53).
+**Story:** found in the DD-005 UI checks. Today an AE can set a quote from In Review back to Draft by hand, but its Quote Approval records stay Pending in the role queues. Flow 7 (`DD_Approval_Decide`) refuses a decision on them because the quote is no longer In Review, so nothing is wrongly approved. But approvers see work that isn't real, and queue age and K-01 (quote turnaround time: business hours from submission for review to final approval) are overstated. The only clean way back today is A-05 (change a term or a line), which supersedes the round as a side effect and records no reason. The owner chose to close DD-005 first and add recall as an improvement after the MVP (DEC-53).
 
-**Decisions (open, decide when the card starts)**
+Recall is the AE's move before any decision is final. It is different from Reject (an approver's decision) and from A-05 (the quote changed after review started). A quote that is already Approved goes back through A-05, not recall.
+
+**Scope**
+- In: a recall path for In Review quotes, who may use it, what it logs, test rows, the Flow diagram, the DD-011 queue-age check.
+- Out: recalling a quote that is Approved (A-05 covers it), Salesforce Approval Process "Recall" (the slice uses Quote Approval records and Flows, no Approval Process), any CPQ feature, n8n changes.
+
+**Decisions (open, decide when the card starts; DEC numbers given when recorded in DD-001)**
+
+*D15-1. How the AE recalls*
 | Option | How it works | Trade-offs |
 |---|---|---|
-| R1. Status back to Draft is the recall | Flow 2 gets a path: Status changed from In Review to Draft → supersede the quote's Pending approvals | No new button; about 3 Flow elements; same pattern as A-05. No reason captured |
-| R2. "Recall" action on the Quote | Small screen Flow for the quote owner: asks for a reason, supersedes the Pending approvals, sets Draft, logs the reason | Reason logged for KPIs and audit; one more Flow and action to build and grant |
-| R3. Leave as is | AE recalls by changing a term (A-05) | No build; stale Pending approvals stay in the queues |
+| R1. Status back to Draft is the recall | Flow 2 (`DD_Quote_After_Save`) gets a path: Status changed from In Review to Draft → supersede the open round's Pending and Approved approvals | About 3 Flow elements, same pattern as A-05, no new button. Anyone who can edit Status can do it; no reason captured |
+| R2. "Recall" action, plus the R1 path as a safety net | Screen Flow `DD_Quote_Recall` on the Quote page, shown only when Status = In Review: checks the user is the quote owner or Deal Desk, asks for a reason, supersedes the open round, stamps who / when / why, sets Draft. The R1 path stays in Flow 2 so a hand change still cleans the queues | Reason on record for audit and KPIs; who can recall is enforced. One more Flow and action to build, grant and test |
+| R3. Leave as is | AE recalls by changing a term (A-05) | No build; stale Pending approvals stay in the queues; README keeps the known limit |
+
+Example: QT-01 is In Review with Deal Desk and Finance Pending. The customer asks for quarterly billing instead of annual. With R1, the AE sets Status to Draft and both approvals go to Superseded, with no record of why. With R2, the AE clicks Recall, picks "Customer asked for different terms", and both approvals go to Superseded with that reason, the AE's name and the time. With R3, both stay Pending in the queues until the AE edits a term.
+**Recommendation: R2.** A recall that says why is what a Director of RevOps can act on (for example, "30% of recalls are wrong submissions" points to AE training), and it fits the half-day estimate because the supersede step is already built for A-05.
+
+*D15-2. What reason is captured (only if R2)*
+| Option | How it works | Trade-offs |
+|---|---|---|
+| A. Reason code from the rules JSON, comment optional | Rules v1.8 adds `recall_reason_codes` (same pattern as the DEC-61 send-back codes); the screen shows them as a picklist; a comment is required only for OTHER | Reportable in DD-011, one source of truth; a versioned rules change (v1.7 → v1.8) and a picklist to keep in sync |
+| B. Free-text reason, required | Text box on the screen | Nothing to version; can't be counted or charted |
+| C. No reason | Recall only stamps who and when | Simplest; loses the "why" |
+
+Example codes for A: TERMS_CHANGE (customer asked for different terms), PRICING_CHANGE (CPQ discount or price to redo upstream), WRONG_SUBMISSION (submitted too early or by mistake), DEAL_PAUSED (customer paused or deal at risk), OTHER (comment required).
+**Recommendation: A.** It matches how send-backs already work (DEC-61), so the deal desk has one way to code "why did this go back", and the codes feed DD-011 without text cleaning.
+
+The reason is stored on each superseded Quote Approval of the round (new field `Recall_Reason__c`, plus the existing `Decision_Comment__c`, `Approver__c` = who recalled and `Decided_At__c` = when). That keeps one row per recall round as history, needs no new object, and keeps the `Status__c` values (and the DD-011 accepted-values test) as they are.
 
 **Acceptance criteria**
-- [ ] Decision R1 / R2 / R3 recorded in DD-001
-- [ ] Recalling an In Review quote sets every Pending approval to Superseded and the quote to Draft; Approved siblings of the same round are superseded too
+*Decision and rules*
+- [ ] D15-1 and D15-2 recorded in DD-001 with the next DEC numbers
+- [ ] If D15-2 A: rules v1.8 with `recall_reason_codes` and a change note; the Salesforce picklist matches the JSON; v1.7 kept
+*Salesforce build*
+- [ ] Recalling an In Review quote sets every Pending and Approved approval of the open round to Superseded and the quote to Draft; earlier rounds are untouched
+- [ ] With R2: the Recall action shows only on In Review quotes; only the quote owner or a Deal Desk user can finish it, anyone else gets "Only the quote owner or Deal Desk can recall this quote" and nothing changes
+- [ ] With R2: who, when and the reason are on each superseded approval of the round
+- [ ] Safety net (R1 path): setting In Review → Draft by hand also supersedes the open round; A-05 still works and the two never double-update
 - [ ] An approver opening a superseded approval gets "This approval is no longer open"
-- [ ] Only the quote owner (or Deal Desk) can recall; the recall is logged with who and when (and the reason, if R2)
-- [ ] Test rows added to `docs/sf_test_script.md`; parity stays 15 of 15
+- [ ] Resubmitting after a recall creates a fresh round (DEC-52 behaviour unchanged)
+*Tests and docs*
+- [ ] Test rows T-R1 to T-R6 in `docs/sf_test_script.md` (owner recall, Deal Desk recall, other user refused, hand change cleaned by the safety net, approver opens a recalled approval, resubmit after recall), all pass in the Dev org
+- [ ] Quote routing parity stays 15 of 15 (`docs/sf_parity_report.md`); the pytest suite still passes
+- [ ] `docs/sf_flows.md` regenerated with the new path; the known-limit lines in README, `docs/sf_test_script.md` and DD-005 updated to "fixed in DD-015"
+*Analytics check*
+- [ ] Recalled approvals don't count as open in DD-011 queue age; dbt tests still pass (with D15-2 A, `Recall_Reason__c` added to the extract)
 
+**Est. days:** 0.5.
+**Proves:** "keep approvals moving" and "has redesigned at least one commercial process end to end (quote approvals…): mapped it, documented it, fixed it, and can show what improved": a gap found in testing, logged as a decision (DEC-53), and closed as a scoped follow-up card.

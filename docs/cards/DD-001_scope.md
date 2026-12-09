@@ -16,7 +16,7 @@ The deal desk fixes these with one written policy, an approval path the system w
 | # | Deliverable | Where | What it contains |
 |---|---|---|---|
 | 1 | Scope statement | This card: In scope / Out of scope | The MVP boundary and the deferred list, so every later card can be checked against it |
-| 2 | Decision log | This card: Decisions | DEC-01 to DEC-72 with the option chosen and why. New decisions get the next DEC number here |
+| 2 | Decision log | This card: Decisions | DEC-01 to DEC-77 with the option chosen and why. New decisions get the next DEC number here |
 | 3 | Stakeholder map and RACI | This card: Stakeholders, RACI | Who needs what, and who is Responsible / Accountable / Consulted / Informed at each step |
 | 4 | To-be process map | This card: Process map | The quote-to-booking flow the MVP implements, with the system steps and the human steps |
 | 5 | Glossary | This card: Glossary | Each term links to its definition in DD-002, so there is one definition per term |
@@ -182,6 +182,11 @@ As-is (for the before/after in DD-013): approvals by email or Slack with no writ
 | DEC-70 | DD-009 where the contract lives, checked once | A. File (ContentVersion) on the Opportunity, corrections as new versions, `Contract_Version_Id__c` on the check / B. Long text field / C. Files on disk | **A:** standard object, idempotent per version, version history is the audit trail |
 | DEC-71 | DD-009 notifications | A. Slack incoming webhook / B. Gmail SMTP / C. Salesforce Task | **A + B (owner):** one line per result with a link to the deal, in #deal-desk and by email; secrets only in `.env` / n8n credentials |
 | DEC-72 | DD-009 LLM inside the pipeline | A. Replay the recorded answer while the clause is unchanged, else Mistral live under the €4 guard / B. Always live / C. Replay only | **A:** re-runs of the test contracts cost €0; a new clause is still read; `DD_LLM_LIVE=0` sends it to REVIEW instead |
+| DEC-73 | DD-012 what a skill does | A. Thin skill: Claude runs the tested Python (`python -m dealdesk.skill`) and explains the JSON / B. Policy in SKILL.md, Claude reviews itself / C. MCP server | **A:** keeps "the LLM extracts, code decides"; the tests cover what runs; Claude only explains and names the next step |
+| DEC-74 | DD-012 which skills | A. Two: `deal-desk-quote-review`, `contract-booking-check` / B. + test-deal generator / C. + rule-change skill | **A:** both jobs of the project in 1.5 days; B and C possible later cards. The card's generator item removed (DD-003 keys were hand-written) |
+| DEC-75 | DD-012 where the plugin lives | A. Repo root is the plugin (`.claude-plugin/plugin.json` + `marketplace.json`, `skills/`) / B. `plugin/` subfolder with a copy of the engine / C. `.claude/skills/` only | **A:** no duplicated code; installable from GitHub with `/plugin marketplace add` |
+| DEC-76 | DD-012 evals | A. Offline pytest on all 30 DD-003 cases + 6-case `claude plugin eval` with deterministic graders, 1 run, no baseline, $3 ceiling / B. All 30 cases, 3 runs, baseline / C. pytest only | **A:** proves the answers and that Claude picks and reports the skill correctly, at minimal spend |
+| DEC-77 | DD-012 LLM step in the contract skill | A. Replay recorded Mistral answers, live off (`DD_LLM_LIVE=0`), unrecorded clause → REVIEW / B. Live Mistral under the €4 guard / C. Claude extracts, `verify.py` checks snippets | **A:** €0 per run, same results as DD-008 |
 
 ## Glossary
 One definition per term, kept in DD-002. This list only points to it.
@@ -233,7 +238,7 @@ Measured on the synthetic test set. These are not claims about real impact.
 
 ## Acceptance criteria
 - [x] Scope, out of scope and stakeholders agreed
-- [x] DEC-01 to DEC-58 decided and recorded here (MVP); DEC-59 to DEC-62 added for DD-010; DEC-63 to DEC-66 for DD-011; DEC-67 to DEC-72 for DD-009
+- [x] DEC-01 to DEC-58 decided and recorded here (MVP); DEC-59 to DEC-62 added for DD-010; DEC-63 to DEC-66 for DD-011; DEC-67 to DEC-72 for DD-009; DEC-73 to DEC-77 for DD-012
 - [x] RACI reviewed and agreed by the owner (Finance books and owns the booking; Deal Desk clears)
 - [x] To-be process map reviewed by the owner; it matches the DD-005 Flows (parallel approvals, no placeholder check, separate Review and Blocked, Finance books) and the DD-008 outcomes
 - [x] Glossary terms link to DD-002, with no second definition anywhere else
