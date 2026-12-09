@@ -220,7 +220,7 @@ Each line maps to a responsibility or requirement in a Business Operations / Rev
 | DD-008 | Comparator & decision | MVP | Done |
 | DD-005 | Salesforce thin slice: gate, approvals, Flows | MVP | Done |
 | DD-013 | Portfolio (slim) | MVP | Done (pitch, interview Q&A and 30/60/90 plan deferred) |
-| DD-012 | Claude skills (plugin + evals) | Post-MVP | Built (`docs/skill_eval.md`) |
+| DD-012 | Claude skills (plugin + evals) | Post-MVP | Done (evals 6/6, `docs/skill_eval.md`) |
 | DD-010 | Booking queue & Finance export | Post-MVP | Done |
 | DD-011 | Analytics (dbt + Superset) | Post-MVP | Done |
 | DD-009 | n8n orchestration | Post-MVP | Done (`docs/e2e_run.md`) |
